@@ -16,13 +16,14 @@ function closeMenu(restore=false){
   document.body.classList.remove('drawer-open');main.inert=false;menu.inert=false;
   rail.inert=mobile.matches;
   rail.removeAttribute('role');rail.removeAttribute('aria-modal');
-  if(restore&&wasOpen&&mobile.matches)menu.focus()
+  if(restore&&wasOpen&&mobile.matches)requestAnimationFrame(()=>menu.focus({preventScroll:true}))
 }
 function openMenu(){
   if(!mobile.matches||rail.classList.contains('expanded'))return;
   rail.classList.add('expanded');menu.setAttribute('aria-expanded','true');backdrop.hidden=false;
   document.body.classList.add('drawer-open');main.inert=true;menu.inert=true;rail.inert=false;
-  rail.setAttribute('role','dialog');rail.setAttribute('aria-modal','true');drawerClose.focus()
+  rail.setAttribute('role','dialog');rail.setAttribute('aria-modal','true');
+  requestAnimationFrame(()=>{if(rail.classList.contains('expanded'))drawerClose.focus({preventScroll:true})})
 }
 menu.onclick=openMenu;drawerClose.onclick=()=>closeMenu(true);backdrop.onclick=()=>closeMenu(true);
 mobile.addEventListener('change',()=>closeMenu());closeMenu();
