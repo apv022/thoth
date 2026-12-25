@@ -10,15 +10,27 @@ def load_catalog():
 
 catalog=load_catalog() if (base/'catalog.json').exists() else {}
 
-def search(q):
+def search(q,category='',tradition='',language='',format=''):
     if not q: return {}
     db=sqlite3.connect((base/'search.db').resolve().as_uri()+'?mode=ro',uri=True)
     try:
+        constrained=any((category,tradition,language,format))
+        allowed=''
+        if constrained:
+            ids=[i for i,b in catalog.items() if
+                 (not language or b.get('language')==language) and
+                 (not format or b.get('format')==format) and
+                 (not (category or tradition) or any(
+                    (not category or c==category) and (not tradition or t==tradition)
+                    for c,t in b.get('tags',[])))]
+            if not ids:return {}
+            db.execute('CREATE TEMP TABLE allowed(book TEXT PRIMARY KEY)')
+            db.executemany('INSERT INTO allowed VALUES (?)',((i,) for i in ids))
+            allowed=' AND book IN (SELECT book FROM allowed)'
         if re.search('[\u3040-\u30ff\u3400-\u9fff]',q):
-            rows=db.execute('SELECT book,part,substr(body,max(1,instr(body,?)-40),120) FROM page WHERE instr(body,?) LIMIT 1500',(q,q))
+            rows=db.execute('SELECT book,part,substr(body,max(1,instr(body,?)-40),120) FROM page WHERE instr(body,?)'+allowed+' LIMIT 1500',(q,q))
         else:
-            rows=db.execute("""SELECT book,part,snippet(page,2,'‹','›','…',20)
-             FROM page WHERE page MATCH ? LIMIT 4000""",('"'+q.replace('"','""')+'"',))
+            rows=db.execute("SELECT book,part,snippet(page,2,'‹','›','…',20) FROM page WHERE page MATCH ?"+allowed+' LIMIT 4000',('"'+q.replace('"','""')+'"',))
         hits={}
         for i,n,s in rows:
             if i in catalog: hits.setdefault(i,[n,s])
@@ -64,7 +76,9 @@ class Reader(BaseHTTPRequestHandler):
             self.headers_for(len(raw),mime,True)
             return self.wfile.write(raw)
         elif path in ['/catalog','/search']:
-            data=list(catalog.values()) if path=='/catalog' else search(parse_qs(u.query).get('q',[''])[0].strip()[:128])
+            query=parse_qs(u.query)
+            data=list(catalog.values()) if path=='/catalog' else search(query.get('q',[''])[0].strip()[:128],
+                *(query.get(key,[''])[0][:128] for key in ('category','tradition','language','format')))
             raw=json.dumps(data,ensure_ascii=False).encode()
             self.headers_for(len(raw),'application/json')
             return self.wfile.write(raw)
