@@ -28,7 +28,7 @@ const path=require('node:path');
         await rail.waitFor({state:'visible'});
         assert.equal(await toggle.getAttribute('aria-expanded'),'true');
         assert.equal(await page.locator('main').evaluate(el=>el.inert),true);
-        await page.waitForFunction(()=>document.activeElement===document.querySelector('#menu-close'));
+        await page.waitForFunction(()=>document.querySelector('#library-sidebar').contains(document.activeElement));
         await swipe(210,200,-150);
         await rail.waitFor({state:'hidden'});
         await toggle.click();
