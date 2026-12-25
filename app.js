@@ -8,10 +8,71 @@ const languageName = code => (code||'und').split('; ').map(c=>{try{return langua
 const credits = b => [b.author||'No named author',b.translator && 'Translated by '+b.translator].filter(Boolean).join(' · ');
 let books=[], results=[], hits={}, book, frame, part, request=0, shown;
 const CATEGORY_ORDER=['Esotericism','Mysticism','Religion','Philosophy','Newton & science','Paganism & folklore','Economics & politics'];
-const menu=$('menu-toggle'), rail=document.querySelector('header');
-function closeMenu(){rail.classList.remove('expanded');menu.setAttribute('aria-expanded','false')}
-menu.onclick=()=>{const expanded=rail.classList.toggle('expanded');menu.setAttribute('aria-expanded',String(expanded))};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rail.classList.contains('expanded')){closeMenu();menu.focus()}});
+const menu=$('menu-toggle'), rail=$('library-sidebar'), mobile=matchMedia('(max-width:959px)');
+const drawerClose=$('menu-close'), backdrop=$('drawer-backdrop'), main=$('main');
+function closeMenu(restore=false){
+  const wasOpen=rail.classList.contains('expanded');
+  rail.classList.remove('expanded');menu.setAttribute('aria-expanded','false');backdrop.hidden=true;
+  document.body.classList.remove('drawer-open');main.inert=false;menu.inert=false;
+  rail.inert=mobile.matches;
+  rail.removeAttribute('role');rail.removeAttribute('aria-modal');
+  if(restore&&wasOpen&&mobile.matches)menu.focus()
+}
+function openMenu(){
+  if(!mobile.matches||rail.classList.contains('expanded'))return;
+  rail.classList.add('expanded');menu.setAttribute('aria-expanded','true');backdrop.hidden=false;
+  document.body.classList.add('drawer-open');main.inert=true;menu.inert=true;rail.inert=false;
+  rail.setAttribute('role','dialog');rail.setAttribute('aria-modal','true');drawerClose.focus()
+}
+menu.onclick=openMenu;drawerClose.onclick=()=>closeMenu(true);backdrop.onclick=()=>closeMenu(true);
+mobile.addEventListener('change',()=>closeMenu());closeMenu();
+document.addEventListener('keydown',e=>{
+  if(!rail.classList.contains('expanded'))return;
+  if(e.key==='Escape'){e.preventDefault();closeMenu(true)}
+  else if(e.key==='Tab'){
+    const items=[...rail.querySelectorAll('button:not(:disabled),a[href]')].filter(el=>el.getClientRects().length);
+    if(!items.length)return;
+    if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1).focus()}
+    else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0].focus()}
+  }
+});
+function selectedText(d){return Boolean(d.getSelection()?.toString().trim())}
+function interactive(target){return Boolean(target?.closest?.('input,textarea,select,button,a,summary,[contenteditable]:not([contenteditable="false"]),[role="textbox"]'))}
+function turn(delta){
+  if($('reading').hidden||!book||rail.classList.contains('expanded'))return;
+  const n=part+delta;if(n<0||n>=book.parts.length)return;
+  go(n)
+}
+function keys(e){
+  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||interactive(e.target)||selectedText(e.target?.ownerDocument||document)||selectedText(document)|| (frame&&selectedText(frame.contentDocument)))return;
+  if(!['ArrowLeft','ArrowRight'].includes(e.key)||$('reading').hidden||rail.classList.contains('expanded'))return;
+  e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)
+}
+document.addEventListener('keydown',keys);
+function swipeEvents(d,chapter=false){
+  let start=null;
+  const cancel=()=>{start=null};
+  d.addEventListener('touchstart',e=>{
+    cancel();if(!mobile.matches||e.touches.length!==1||interactive(e.target)||selectedText(d)||(window.visualViewport?.scale||1)>1.01)return;
+    const t=e.touches[0], drawer=rail.classList.contains('expanded'), edge=t.clientX<=24;
+    const onReader=chapter||Boolean(e.target.closest?.('#pdf-viewport'));
+    // Horizontal panning at PDF magnification must not turn a page.
+    if(!drawer&&!edge&&(!onReader||(!chapter&&$('pdf-zoom').value!=='100')))return;
+    start={x:t.clientX,y:t.clientY,id:t.identifier,at:Date.now(),kind:drawer?'drawer':edge?'edge':'page'}
+  },{passive:true});
+  d.addEventListener('touchmove',e=>{if(e.touches.length!==1||(window.visualViewport?.scale||1)>1.01)cancel()},{passive:true});
+  d.addEventListener('touchcancel',cancel,{passive:true});
+  d.addEventListener('touchend',e=>{
+    const begin=start;cancel();if(!begin||e.touches.length||selectedText(d)||Date.now()-begin.at>900)return;
+    const t=[...e.changedTouches].find(t=>t.identifier===begin.id);if(!t)return;
+    const dx=t.clientX-begin.x,dy=t.clientY-begin.y;
+    if(Math.abs(dx)<65||Math.abs(dx)<1.6*Math.abs(dy))return;
+    if(begin.kind==='drawer'){if(dx<0)closeMenu(true)}
+    else if(begin.kind==='edge'){if(dx>0)openMenu();else if(chapter)turn(1)}
+    else turn(dx<0?1:-1)
+  },{passive:true})
+}
+swipeEvents(document);
 document.documentElement.dataset.theme='dark';
 function recentIds(){try{const a=JSON.parse(localStorage.getItem('thoth-recent')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,8):[]}catch{return []}}
 function recentNav(){const c=$('recent-nav');c.replaceChildren();for(const i of recentIds()){
@@ -23,7 +84,7 @@ function categoryNames(){const found=new Set(books.flatMap(b=>b.tags.map(t=>t[0]
 function renderShelves(){const c=$('shelf-nav'), current=$('category').value, cats=categoryNames();
   if(!c.children.length)for(const [key,label] of [['','All books'],...cats.map(x=>[x,x])]){
     const n=key?books.filter(b=>b.tags.some(t=>t[0]===key)).length:books.length;
-    const btn=button('',()=>{if(!$('reading').hidden)$('back').click();$('category').value=key;traditions();filter();closeMenu();window.scrollTo(0,0)});
+    const btn=button('',()=>{if(!$('reading').hidden)$('back').click();$('category').value=key;traditions();filter();closeMenu(true);window.scrollTo(0,0)});
     btn.className='shelf-item';btn.dataset.shelf=key;btn.append(node('span',label),node('small',String(n)));
     c.append(btn)
   }
@@ -136,6 +197,8 @@ function go(n,focus,opening=false){
       d.documentElement.setAttribute('data-thoth-theme',pageTheme());
       const index=book.parts.indexOf(decodeURIComponent(d.location.pathname.split('/').slice(3).join('/')));
       if(index>=0)position(index);
+      d.addEventListener('keydown',keys);
+      swipeEvents(d,true);
       d.addEventListener('click',e=>{
         const a=e.target.closest('a');
         if(a && !a.href.startsWith(location.origin+'/epub/'+book.id+'/'))e.preventDefault();
@@ -199,7 +262,7 @@ function showDarkPdf(){
 $('pdf-prev').onclick=()=>go(part-1);
 $('pdf-next').onclick=()=>go(part+1);
 $('pdf-page').onchange=e=>go(Number(e.target.value||part+1)-1);
-$('pdf-zoom').onchange=e=>$('pdf-viewport').style.setProperty('--pdf-zoom',e.target.value+'%');
+$('pdf-zoom').onchange=e=>{const v=$('pdf-viewport');v.style.setProperty('--pdf-zoom',e.target.value+'%');v.classList.toggle('zoomed',e.target.value!=='100')};
 const marks=()=>JSON.parse(localStorage.getItem('marks:'+book.id)||'[]');
 function store(data){
   localStorage.setItem('marks:'+book.id,JSON.stringify(data));
