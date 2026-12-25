@@ -47,8 +47,8 @@ def fixtures(data):
     books.mkdir(parents=True)
     common = dict(author='',translator='',edition='Fixture',language='en',date='2026-01-01',
                   sha256='',source='http://localhost/',rights='Synthetic fixture',tags=[['Test','Test']])
-    entries = [dict(common, id='epub', title='Fixture EPUB', format='epub', parts=['first.xhtml','second.xhtml']),
-               dict(common, id='pdf', title='Fixture PDF', format='pdf', parts=['1','2'])]
+    entries = [dict(common, id='epub', title='Fixture EPUB', format='epub', tags=[['Esotericism','Test']], parts=['first.xhtml','second.xhtml']),
+               dict(common, id='pdf', title='Fixture PDF', format='pdf', tags=[['Religion','Test']], parts=['1','2'])]
     (data/'catalog.json').write_text(json.dumps(entries))
     (books/'pdf.pdf').write_bytes(fixture_pdf())
     with zipfile.ZipFile(books/'epub.epub', 'w') as out:
