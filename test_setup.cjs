@@ -15,10 +15,8 @@ const assert=require('node:assert/strict');
         const s=getComputedStyle(el);return [s.backgroundColor,s.color];
       });
       assert.notEqual(contrast[0],contrast[1]);
-      if(colorScheme==='dark'){
-        assert.equal(contrast[0],'rgb(20, 24, 26)');
-        assert.equal(contrast[1],'rgb(238, 243, 235)');
-      }
+      assert.equal(contrast[0],'rgb(16, 16, 16)');
+      assert.equal(contrast[1],'rgb(245, 245, 245)');
       assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'/icon.svg');
       await page.getByRole('searchbox',{name:'Search available books'}).fill('Plato');
       await page.waitForFunction(()=>document.querySelector('#count').textContent.includes('EPUB editions'));
