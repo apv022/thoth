@@ -1,5 +1,5 @@
 {
- "id":"thoth","name":"Thoth","version":"1.0.2","description":"Read and search the local Thoth library.",
+ "id":"thoth","name":"Thoth","version":"1.0.3","description":"Read and search the local Thoth library.",
  "exec":"thoth","ui":"/","paired_ui":true,"icon":"icon.svg","scopes":[],"runs_on":["any"],
  "actions":[
   {"name":"thoth.search","description":"Browse metadata or search full text in the local library.","effect":"read","input":{"type":"object","properties":{"query":{"type":"string"},"full":{"type":"boolean"},"language":{"type":"string"},"category":{"type":"string"},"offset":{"type":"integer"}}}},
