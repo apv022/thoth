@@ -1,42 +1,176 @@
-# Wireframes study workflow
+# Thoth Study
 
-Use Python 3.11+ from the Thoth checkout. Keep research in a separate directory.
-Thoth serves the same organizer as a standalone static export. The reader adds local
-edition links. An empty index is a normal first-run state.
+Thoth owns the JSON research graph, draft questions, jobs, checkpoint records,
+revision history, review decisions and canvas. Sol keeps them on the hosting
+computer in `$SOL_DIR/appdata/thoth/study/study.sqlite`, separate from both the app
+shell and books. No companion repository, account or model provider is needed.
 
-## Read locally
+## Start or upgrade
 
-```sh
-python3 study.py ../wireframes validate
-python3 study.py ../wireframes index
-python3 study.py ../wireframes export ../study-preview --drafts
-python3 -m http.server 8765 --bind 127.0.0.1 --directory ../study-preview
-```
-
-Open [the organizer](http://127.0.0.1:8765/study.html). Serve only a dedicated
-preview directory. Never serve a Git checkout or host library. The export writes only
-study.html, study.js, study.css and wireframes.json. Existing unrelated files remain
-untouched. The server is needed on reload. Following external links needs internet.
-Original pages may move or require institutional access. Section labels and edition
-IDs remain available offline. Text fragments depend on browser support.
-
-On a Sol host, the following previews drafts on the host and its paired UI.
-Only use it for material appropriate to all users of that library.
+Run in the Thoth checkout as the owner of the Sol node. Use install in place
+of update on a new host. These commands leave the book collection alone.
 
 ```sh
-python3 thoth.py update --app-only --study ../wireframes --study-drafts
+git pull --ff-only && python3 thoth.py update --app-only
+sol open thoth
 ```
 
-Omit --study-drafts for reviewed material. Omit both study flags to leave the
-installed index alone. The sync validates one file before atomic replacement, skips
-identical bytes and never copies a source directory, work queue, or book. It replaces
-the complete JSON snapshot when changed. Reload the local index after syncing.
-A running tab retains its last good graph on refresh failure. No background updates.
-The host serves the index through its existing private interface. A phone needs host
-connectivity. There is no remote service, analytics, cloud provider or model call.
-Browser storage is local to the origin and profile, unencrypted and cleared with site
-data. Use separate profiles on shared devices. Visiting a topic records the last
-question. Mark read and Save are independent. Use browser Back to return from a book.
+Choose **Study · Wireframes** in the sidebar or phone drawer. Start with the
+canvas or create a question under **Research passes**. A phone needs a connection
+to its host. The host can work without internet. External sources need connectivity.
+
+A previous library's wireframes.json is read on first use if present. The original
+file stays in place. Legacy standalone job files are separate working files. To
+add an optional local seed, supply a JSON file or directory containing it.
+
+```sh
+python3 thoth.py study import ~/Downloads/Thoth-study-seed.json --drafts
+# Equivalent combined app update and local import
+python3 thoth.py update --app-only --study ~/Downloads/Thoth-study-seed.json --study-drafts
+```
+
+Reload the local index. Use only trusted local files. Omit the draft flags for
+reviewed graphs. Identical imports are skipped. The merge accepts new records
+and extensions to untouched drafts that preserve every existing reading, link,
+title and category and append to the comparison and exercise. Other mismatches
+reject the whole import. Resolve by editing a copy outside Thoth, giving distinct
+records fresh IDs and updating references, then validate and import again.
+No import deletes a record, clears a pass or moves the library.
+
+## Draw a wireframe
+
+* Open **Canvas** and choose **Edit**. Double-click or double-tap blank space to
+  create a box. Drag the body to move it. Drag its gold handle onto another box
+  for a directed link. Select the originating box to edit the link label.
+* Drag empty space to pan. Pinch, use + and −, or use Ctrl/Command and the mouse
+  wheel to zoom. Fit recenters the layout. Scroll outside the drawing area.
+* For keyboard operation use Add, the box selector, the title and notes fields,
+  then the destination selector and Link. Unlink and Delete require confirmation.
+  Undo and Redo cover the current editing session. The canvas supports 300 boxes
+  and 600 links up to 1 MiB. Wait for Saved before navigating away.
+* Saves check a separate canvas revision. A conflict stops writes. Download
+  your layout before reloading to reconcile manually. The download includes
+  personal notes. Keep it private.
+* From a topic or its Citation choose **Add to canvas**. A typed reference opens
+  the original. Editing the card never changes a source or a reading.
+* **Draft from box** makes an explicit snapshot of the title, reference and up
+  to 12 outgoing labels, destination titles and references. Inspect it before
+  queuing. A worker sees this snapshot only on claiming the pass. It cannot
+  read the rest of the board, change positions or read personal notes. New
+  findings appear on the research side and can be added as linked boxes.
+
+Canvas notes live on the host. Topic annotations, saved topics, last visit and
+read flags remain in the current browser profile and can be cleared with site
+data. Neither category of notes is included in the research export. Anyone
+using the same browser profile can access its local notes. Host data is visible
+to the owner through Sol's private paired UI. There is no automatic graph push.
+
+## Ask and review
+
+1. Search for a topic, create a linked draft under Continue research or start
+   independently from Research passes. Queue 2–5 readings for a new question
+   or 1–5 for an existing one. One open job per question is allowed.
+2. Queuing records a request. An authorized worker must claim it. The app
+   never starts a paid job, sends a book to a provider or schedules a crawler.
+   Use Reload local index to see progress. Each pass shows times, worker ID,
+   checkpoints, changes and evidence. Resume returns failed or interrupted
+   work to the queue with staged results and checkpoints intact. The old
+   worker revision becomes invalid.
+3. Completion appends findings and records prior topic content. The new
+   comparison and exercise replace the prior wording in the draft. Check
+   quotations, page or verse, edition, rights, uncertainty and each URL
+   manually. Mark reviewed only after inspection. Reopen returns it to draft.
+   Approval is tied to the topic and edition digests. It is not a signature.
+   The UI shows the latest 200 activity records. The database keeps the log.
+4. Revisit a proposed link, create a new linked question and repeat deliberately.
+   No automatic recursion or network retrieval follows a citation.
+
+## Worker protocol
+
+The host CLI uses the current user's Sol profile. Run `python3 thoth.py study state`
+for owner data including revision, question IDs, graph and history. Keep that
+output private. To create or queue from the CLI pass a JSON object with the
+current state revision. The examples below assume an empty store.
+
+```sh
+python3 thoth.py study create '{"revision":0,"title":"What counts as evidence?","category":"Inquiry","parent":""}'
+# Substitute the returned question ID and current revision.
+python3 thoth.py study queue '{"revision":1,"topic":"q-REPLACE","limit":3}'
+python3 thoth.py study pending
+```
+
+Local workers call `python3 thoth.py study VERB - < request.json`. Use the same
+identity and transport for the entire claim. For a separately authorized Sol
+agent, the owner can instead grant only the following scopes. The credential
+is managed by Sol. Never paste it into a packet, page, repository or command log.
+
+```sh
+sol agent new studyworker --person self --days 1 \
+  --scope thoth.study_pending --scope thoth.study_claim \
+  --scope thoth.study_checkpoint --scope thoth.study_ingest \
+  --scope thoth.study_complete --scope thoth.study_fail
+sol do thoth.study_pending --as-agent studyworker --json
+sol do thoth.study_claim --args - --as-agent studyworker --json < claim.json
+sol do thoth.study_checkpoint --args - --as-agent studyworker --json < checkpoint.json
+sol do thoth.study_ingest --args - --as-agent studyworker --json < ingest.json
+sol do thoth.study_complete --args - --as-agent studyworker --json < complete.json
+# When finished
+sol agent revoke studyworker
+```
+
+Every worker request after pending includes `job` (the returned id) and
+`revision` (the current **job** revision). Use the new revision returned by
+each successful write. A new job starts at 1. Supply JSON on stdin, up to
+65536 bytes. No action accepts a local path or a network command.
+
+| Verb | Additional input and behavior |
+| --- | --- |
+| pending | Empty object. Returns up to 50 queued summaries. |
+| claim | Returns the question, current evidence, source metadata, checkpoints and any staged result. |
+| checkpoint | progress string, up to 1000 characters. At most 50 per job. |
+| ingest | result object under 60000 encoded bytes. Validates and stages without changing the live graph. |
+| complete | Revalidates and applies the staged delta atomically as draft. |
+| fail | reason string up to 500 characters. An owner may resume the job. |
+
+For example, a checkpoint packet has this shape.
+
+```json
+{"job":"p-REPLACE","revision":2,"progress":"Compared the section headings. Checking the cited edition next."}
+```
+
+The ingest envelope contains job, revision and result. The result has exactly
+five keys. Use sources for new edition records only, claims for new, uniquely
+identified passage readings, links for up to eight existing topic IDs, and
+tension and exercise for the revised comparison and study task. The owner
+chooses the topic, including the parent. The worker cannot set review status,
+overwrite a source, supply shell commands, import a directory or edit notes.
+Concurrent stale requests fail. After an uncertain response inspect owner state
+before repeating a write. Sol can log action activity. Sensitive result,
+progress and reason fields are marked secret in the manifest. Never include
+credentials, private text or personal details in work packets.
+
+## Evidence and export
+
+Use reviewed local editions and rights-cleared institutional sources. The
+existing Thoth read and search actions have separate scopes. Granting the
+study scopes does not grant book access. A local owner can explicitly verify
+a pinned Gutenberg edition against the digest and line fragments in the
+graph, one request per minute, with no redirects and an 8 MiB cap.
+
+```sh
+python3 thoth.py study verify-online 3283
+python3 thoth.py study export ~/study-preview --drafts
+python3 -m http.server 8765 --bind 127.0.0.1 --directory ~/study-preview
+```
+
+Open [the standalone organizer](http://127.0.0.1:8765/study.html). Use a fresh
+directory. Omit --drafts for a reviewed export. Only the research graph and
+viewer files are written. Serve only the preview directory. For a full private
+backup, stop Sol and copy the complete private study directory to secure storage.
+The JSON export excludes open questions, jobs, private layout and history.
+The older study.py commands still work on isolated, explicit export directories.
+Their scratch queue is independent of the host. Never put those files in Git.
+No command verifies the truth of a claim or grants redistribution rights.
 
 ## Version 1 contract
 
@@ -57,8 +191,8 @@ IDs when changing the subject. Arrays preserve display and reading order.
   manually by editor, place, publication date, pagination and variant readings.
 * A topic contains id, title (a question), category, claims, tension (where the
   readings conflict or comparison breaks down), exercise, links (ordered outgoing
-  topic IDs), status (draft or reviewed) and optional review digest. At least one
-  outgoing link is required. Start with two linked topics. Cycles support rereading.
+  topic IDs), status (draft or reviewed) and optional review digest. The first topic can
+  have an empty links array. Cycles support rereading.
 * Each claim is a passage node with globally unique id, source ID, anchor (canonical
   verse, section, folio or page), body (original paraphrase), kind (text, retelling,
   interpretation or study), confidence (high, moderate or low in the reading).
@@ -68,57 +202,3 @@ IDs when changing the subject. Arrays preserve display and reading order.
   eight permitted words on that line) for citation checking. Use at least two
   sources per question. A source's incoming claim links form its bibliography.
   URL routes use #topic/ID, #claim/ID and #source/ID.
-
-## Research loop
-
-```sh
-python3 study.py ../wireframes queue "What is life?"
-python3 study.py ../wireframes run --limit 2
-python3 study.py ../wireframes plan
-python3 study.py ../wireframes run --online --limit 1
-python3 study.py ../wireframes passage /path/to/authorized/library 3283 1
-python3 study.py ../wireframes check /path/to/verified-texts
-python3 study.py ../wireframes ingest /path/to/local-packets/reading.json
-python3 study.py ../wireframes review life
-python3 study.py ../wireframes export ../study-reviewed
-```
-
-1. Use one writer per checkout. Ignore .research.json in Git. This local job file
-   stores normalized questions, parent edges, attempts, timestamps, candidate
-   catalog links, reading lists, visited digests and the run log. Each run handles
-   1–5 jobs, saves after each and follows up to two question edges plus explicit
-   bibliography leads from the highest keyword match. Depth stops at three and
-   the frontier at 500 jobs. Candidates are leads, never evidence. Offline runs
-   stop at needs-reading. Use --online on a queued job to check at most one
-   unvisited, pinned Gutenberg text per job. Requests use a fixed host and path,
-   no redirects, 15-second socket timeout and 8 MiB cap. Failures back off for
-   120 then 240 seconds, then block. Inspect the source and log before resetting a
-   job to queued in the local file. An agent can read plan and select the next
-   batch. Only the explicit online worker retrieves research text.
-2. Read a lawful edition. The passage command prints a single linked section from
-   an authorized local read-only search index. Keep private text out of all shared
-   files, prompts and logs. Check scans visually, recording illegibility and
-   uncertain readings. No OCR score is inferred. For Gutenberg put the original
-   unmodified text bytes in a private scratch directory named by ID (no extension).
-   The check command compares all Gutenberg hashes and locators there. Other
-   institutional URLs need manual verification. No automatic imports into the
-   book catalog. Use the existing acquisition queue and rights review for additions.
-3. Prepare a JSON packet with keys sources (array of only new edition records,
-   possibly empty) and topic (one new draft referencing existing or new sources).
-   Ingest requires each cited Gutenberg text beside the packet. Keep the packet and
-   originals outside both repositories. For changes to approved topics use
-   `python3 study.py ../wireframes reopen life` before editing. Reopen every
-   affected topic first when changing a shared source.
-4. Compare the actual passages. Separate a historical author's voice from an
-   editor's gloss, a modern test, and your own question. Give reasons for lower
-   confidence. Do not infer influence from likeness, efficacy from reports, or
-   authorship from attribution. Avoid operational ritual instructions. Paraphrase
-   protected material. Check transliteration, anchor and rights with the source.
-5. A human uses review on each topic and confirms its ID after reading. Approval
-   covers that topic and its source records by content digest. This detects edits,
-   not reviewer identity. Normal export and sync reject drafts or invalid approvals.
-   Git publication remains manual. Never publish private notes, raw texts or work
-   queues. Do not publish draft previews. No command pushes or schedules a job.
-
-Run `python3 -m unittest test_study` and `python3 test_reader_themes.py` for synthetic
-schema, file isolation, navigation and browser checks.

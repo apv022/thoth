@@ -12,3 +12,8 @@ __pycache__/
 *.key
 wireframes.json
 .research.json
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+Thoth-study-seed.json
+private-canvas.json

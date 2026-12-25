@@ -69,7 +69,7 @@ class Reader(BaseHTTPRequestHandler):
             self.send_header('Content-Length',str(len(raw)))
             self.end_headers()
             return self.wfile.write(raw)
-        elif path in ['/study.html','/study.css','/study.js','/','/queue.tsv','/catalog.json','/app.js','/style.css','/epub-theme.css','/navigation.js']:
+        elif path in ['/board.js','/study.html','/study.css','/study.js','/','/queue.tsv','/catalog.json','/app.js','/style.css','/epub-theme.css','/navigation.js']:
             file=Path(path[1:] or 'index.html')
             if not file.is_file(): return self.send_error(404)
         elif path.startswith('/file/') and path[6:] in catalog:

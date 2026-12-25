@@ -108,6 +108,7 @@ function topic(t){
   notes.oninput=()=>{status.textContent=set(key,notes.value)?'Saved in this browser profile':'Unsaved'};
   page.append(el('h2','Work with the passages'),el('p',t.exercise),notes,status);
   trail(t);
+  if(workspace)researchPanel(t,actions);
 }
 function source(s){
   page.append(label(s.tradition),el('h1',s.title),el('p',s.language),el('p',s.quality+' · '+s.scope),
@@ -116,6 +117,112 @@ function source(s){
   page.append(el('h2','Cited passages'));
   for(const [c,t] of claims.values())if(c.source===s.id)page.append(item('claim/'+c.id,c.anchor,t.title));
 }
+let workspace=null;
+function when(value){return new Date(value).toLocaleString()}
+async function editStudy(op,args,destination){
+  try{
+    const r=await fetch('/study-edit',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({op,revision:workspace.revision,...args})});
+    if(!r.ok)throw Error();
+    await load();
+    if(destination)location.hash=destination;
+  }catch{alert('The edit could not be saved. Reload and check for another edit or an unfinished pass.')}
+}
+function newQuestion(parent=''){
+  const form=el('form','','draft-form'), title=el('input'),category=el('input');
+  title.placeholder='Your question';title.required=true;title.maxLength=300;
+  title.setAttribute('aria-label','New question');
+  category.placeholder='Category';category.value=topics.get(parent)?.category||'Inquiry';
+  category.maxLength=70;category.required=true;category.setAttribute('aria-label','Question category');
+  form.append(title,category,el('button',parent?'Add linked draft':'Create draft'));
+  form.onsubmit=e=>{e.preventDefault();editStudy('create',{title:title.value.trim(),category:category.value.trim(),parent},'work')};
+  return form;
+}
+function passControl(id){
+  const active=workspace.jobs.find(j=>j.topic===id&&j.status!=='completed');
+  if(active)return link('View '+active.status+' pass','#pass/'+active.id);
+  const row=el('div','','row'),limit=el('select');
+  limit.setAttribute('aria-label','Maximum readings');
+  for(let n=topics.has(id)?1:2;n<=5;n++)limit.add(new Option('Up to '+n+' reading'+(n===1?'':'s'),n,false,n===3));
+  row.append(limit,btn('Queue pass',()=>editStudy('queue',{topic:id,limit:Number(limit.value)},'work')));
+  return row;
+}
+function researchPanel(t,actions){
+  const reviewed=t.status==='reviewed';
+  actions.append(btn(reviewed?'Reopen draft':'Mark reviewed',()=>{
+    if(confirm(reviewed?'Return this topic to draft?':'Have you checked the passages, edition, rights and comparison? Approve this revision?'))
+      editStudy(reviewed?'reopen':'review',{topic:t.id});
+  }),link('Add to canvas','#canvas/topic/'+t.id));
+  page.append(el('h2','Continue research'),passControl(t.id),newQuestion(t.id));
+  for(const q of workspace.questions.filter(q=>q.parent===t.id))page.append(item('work',q.title,'Linked draft'));
+  for(const child of topics.values())if(child.links.includes(t.id)&&!t.links.includes(child.id))page.append(card(child));
+  for(const j of workspace.jobs.filter(j=>j.topic===t.id))page.append(jobCard(j));
+}
+function jobCard(j){return item('pass/'+j.id,j.title,j.status+' · '+when(j.updated)+' · '+(j.worker||'Awaiting worker'))}
+function workPage(){
+  page.append(label('Anchor / Private'),el('h1','Research passes'),newQuestion(),
+    el('p','Queue one question at a time. An authorized worker must claim it. Reload to see its progress.','muted'));
+  if(workspace.questions.length)page.append(el('h2','Draft questions'));
+  for(const q of [...workspace.questions].reverse()){
+    const a=el('article');
+    a.append(label(q.category),el('strong',q.title),el('p',when(q.created),'muted'));
+    if(q.parent)a.append(link('From '+topics.get(q.parent).title,'#topic/'+q.parent));
+    if(q.context)appendContext(a,q.context);
+    a.append(passControl(q.id));
+    page.append(a);
+  }
+  page.append(el('h2','Passes'));
+  for(const j of [...workspace.jobs].reverse())page.append(jobCard(j));
+  if(!workspace.jobs.length)page.append(el('p','No passes yet.'));
+  page.append(el('h2','Recent activity'));
+  for(const h of workspace.history.slice(0,40)){
+    const p=el('p',when(h.at)+' · '+h.actor+' · '+h.op+' · revision '+h.revision,'muted');
+    if(h.changes.topic&&topics.has(h.changes.topic))p.append(' ',link(topics.get(h.changes.topic).title,'#topic/'+h.changes.topic));
+    page.append(p);
+  }
+}
+function appendContext(parent,context){
+  parent.append(label('Shared canvas context'));
+  if(context.ref)parent.append(link(context.ref,'#'+context.ref));
+  for(const edge of context.edges){
+    const line=el('p',edge.label+' → ');
+    line.append(edge.ref?link(edge.title,'#'+edge.ref):edge.title);
+    parent.append(line);
+  }
+}
+function passPage(j){
+  page.append(link('← Research passes','#work'),label(j.status+' / '+j.id),el('h1',j.title),
+    el('p','Up to '+j.limit+' readings · '+(j.worker||'Awaiting worker')+' · updated '+when(j.updated),'muted'));
+  if(j.context)appendContext(page,j.context);
+  if(j.reason)page.append(el('p',j.reason));
+  if(['failed','running'].includes(j.status))page.append(btn('Resume pass',()=>{
+    if(confirm('Return to queue, retaining checkpoints and staged evidence? The current claim will expire.'))editStudy('resume',{job:j.id});
+  }));
+  if(j.result){
+    const r=j.result;
+    page.append(el('h2',j.status==='completed'?'Changes applied to draft':'Staged changes'),
+      el('p',r.claims.length+' readings · '+r.sources.length+' new edition records · '+r.links.length+' proposed links'));
+    if(j.before){
+      const old=el('details');
+      old.append(el('summary','Before this pass'),el('p',j.before.tension),el('p',j.before.exercise));
+      page.append(old);
+    }
+    page.append(el('p',r.tension,'lead'),el('p',r.exercise));
+    for(const c of r.claims){
+      const s=r.sources.find(x=>x.id===c.source)||sources.get(c.source);
+      const a=el('article');
+      a.append(label(s.tradition+' / '+c.kind+' / '+c.confidence),el('p',c.body),el('p',s.title+' · '+c.anchor,'muted'),external(s,c));
+      page.append(a);
+    }
+    for(const id of r.links)if(topics.has(id))page.append(card(topics.get(id)));
+  }
+  if(topics.has(j.topic))page.append(card(topics.get(j.topic)));
+  page.append(el('h2','Checkpoints and history'));
+  for(const h of workspace.history.filter(h=>h.changes.id===j.id)){
+    page.append(el('p',when(h.at)+' · '+h.actor+' · '+h.op+' · '+(h.changes.progress||h.changes.reason||''),'muted'));
+  }
+}
+
 function render(){
   if(!topics)return;
   const [route,id]=location.hash.slice(1).split('/');
@@ -125,11 +232,21 @@ function render(){
     if(a.hash===(location.hash||'#home'))a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   }
+  document.body.classList.toggle('drawing',route==='canvas'&&!!workspace);
+  if(workspace){
+    if(route==='work')return workPage();
+    if(route==='canvas')return openBoard(location.hash.slice(8));
+    if(route==='pass'){
+      const j=workspace.jobs.find(j=>j.id===id);
+      if(j)return passPage(j);
+    }
+  }
   if(route==='topic'&&topics.has(id))return topic(topics.get(id));
   if(route==='source'&&sources.has(id))return source(sources.get(id));
   if(route==='claim'&&claims.has(id)){
     const [c,t]=claims.get(id);
     page.append(label('Passage / '+id),el('h1',c.anchor),evidence(c),card(t));
+    if(workspace)page.append(link('Add to canvas','#canvas/claim/'+id));
     const s=sources.get(c.source);
     page.append(el('p',s.language+' · '+s.scope),el('p',s.quality,'muted'));
     return;
@@ -143,6 +260,8 @@ function render(){
     const all=[...topics.values()], last=topics.get(get('last'));
     const category=route==='category'?[...topics.values()].find(t=>encodeURIComponent(t.category)===id)?.category:'';
     page.append(label('Comparative study'),el('h1',category||(route==='saved'?'Saved questions':'Explore a question')));
+    if(workspace&&!search)page.append(el('div','','row'));
+    if(workspace&&!search)page.lastChild.append(link('Open canvas','#canvas'),link('New question or pass','#work'));
     if(last&&!search&&!category&&route!=='saved'){
       page.append(link('Resume · '+last.title,'#topic/'+last.id));
     }
@@ -170,7 +289,7 @@ query.oninput=()=>{
 };
 query.onkeydown=e=>{if(e.key==='Enter'){drawer(false);page.focus()}};
 function map(rows){
-  if(!Array.isArray(rows)||!rows.length)throw Error();
+  if(!Array.isArray(rows))throw Error();
   const result=new Map();
   for(const r of rows){
     if(typeof r.id!=='string'||!/^[a-z0-9][a-z0-9-]*$/.test(r.id)||result.has(r.id))throw Error();
@@ -180,9 +299,11 @@ function map(rows){
 }
 async function load(){
   try{
-    const r=await fetch('wireframes.json',{cache:'no-store'});
+    let r=await fetch(inReader?'/study-state':'wireframes.json',{cache:'no-store'});
+    const hosted=inReader&&r.status!==404;
+    if(inReader&&!hosted)r=await fetch('wireframes.json',{cache:'no-store'});
     if(!r.ok)throw Error();
-    const data=await r.json();
+    const payload=await r.json(),data=hosted?payload.graph:payload;
     if(data.version!==1)throw Error();
     const ss=map(data.sources), ts=map(data.topics), cs=new Map();
     for(const s of ss.values())external(s);
@@ -197,16 +318,18 @@ async function load(){
       try{books=new Map((await (await fetch('/catalog')).json()).map(b=>[b.id,b]))}
       catch{books=new Map()}
     }
+    workspace=hosted?payload:null;
     sources=ss;topics=ts;claims=cs;stale=false;
     const cats=new Set([...ts.values()].map(t=>t.category));
     $('menu').replaceChildren(link('All questions','#home'),...[...cats].map(c=>link(c,'#category/'+encodeURIComponent(c))),
       link('Source index','#sources'),link('★ Saved','#saved'));
+    if(workspace)$('menu').prepend(link('Canvas','#canvas'),link('Research passes','#work'));
     const drafts=[...ts.values()].filter(t=>t.status==='draft').length;
     $('summary').textContent=ts.size+' questions · '+ss.size+' sources'+(drafts?' · '+drafts+' drafts':'');
     render();
   }catch{
     if(topics){stale=true;render()}
-    else page.replaceChildren(el('h1','Study index unavailable'),el('p','Sync a validated Wireframes export locally, then reload. No books will be acquired.'),btn('Retry',load));
+    else page.replaceChildren(el('h1','Study index unavailable'),el('p','Check local storage and reload. No books will be acquired.'),btn('Retry',load));
   }
 }
 $('refresh').onclick=load;

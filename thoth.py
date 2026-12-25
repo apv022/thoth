@@ -199,6 +199,8 @@ def main():
     parser.add_argument('--sol-dir',type=Path,default=default_sol(),
                         help='Host Sol profile (defaults to SOL_DIR or the normal platform path)')
     tasks=parser.add_subparsers(dest='task',required=True)
+    study_task=tasks.add_parser('study',help='Manage local study work, imports and agent passes')
+    study_task.add_argument('options',nargs=argparse.REMAINDER)
     for task in ('install','update'):
         p=tasks.add_parser(task,help='Install the reader and fetch only missing/changed reviewed editions')
         p.add_argument('--app-only',action='store_true',help='Stage the reader without acquiring the whole catalog')
@@ -215,6 +217,13 @@ def main():
     # Sol appdata and any private import are not repository artifacts.
     os.umask(0o077)
     root,portable=choose_library(args.sol_dir.expanduser().resolve())
+    data=args.sol_dir.expanduser().resolve()/'appdata/thoth'
+    if args.task=='study':
+        import research
+        try:
+            return research.cli(data,root/'wireframes.json',args.options)
+        except (ValueError,KeyError,TypeError,OSError,RecursionError) as exc:
+            raise SystemExit(str(exc))
     if args.task=='import':
         for source in args.files:
             i,added=import_private(root,source)
@@ -230,10 +239,11 @@ def main():
     if args.study:
         if not args.app_only:
             parser.error('Use --app-only with --study to avoid acquiring books')
-        from study import sync as sync_study
-        initialize(root)
-        changed=sync_study(args.study.expanduser(),root,args.study_drafts)
-        print('Study updated' if changed else 'Study unchanged')
+        import study, research
+        source=args.study.expanduser()
+        graph=study.read(source/study.NAME if source.is_dir() else source)
+        result=research.transact(data,'import',dict(graph=graph,drafts=args.study_drafts),legacy=root/study.NAME)
+        print('Study updated' if result['changed'] else 'Study unchanged')
     os.chdir(SOURCE)
     install_shell(args.sol_dir.expanduser().resolve(),root,portable)
     if not args.app_only:

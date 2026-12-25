@@ -79,22 +79,32 @@ def check():
         stage(shell, portable=True)
         (shell/'library-root').write_text(str(data))
         addr=folder/'reader.sock'
-        proc=subprocess.Popen([str(shell/'thoth')],cwd=shell,env=dict(os.environ,SOL_APP_LISTEN='unix://'+str(addr)))
+        proc=subprocess.Popen([str(shell/'thoth')],cwd=shell,env=dict(os.environ,SOL_APP_LISTEN='unix://'+str(addr),SOL_APP_DATA=str(folder/'private')))
         try:
             for _ in range(150):
                 if addr.is_socket(): break
                 if proc.poll() is not None: raise RuntimeError('Sol socket host exited')
                 time.sleep(.025)
-            def request(path, authenticated=True):
+            def request(path, authenticated=True, body=None, agent=False):
                 c=http.client.HTTPConnection('localhost', timeout=25)
                 c.sock=socket.socket(socket.AF_UNIX)
                 c.sock.settimeout(25)
                 c.sock.connect(str(addr))
-                c.request('GET',path,headers={'Sol-Self':'1'} if authenticated else {})
+                headers={'Sol-Self':'1'} if authenticated else {}
+                if agent:headers['Sol-Agent']='fixture'
+                if body is not None:headers['Content-Type']='application/json'
+                c.request('GET' if body is None else 'POST',path,body,headers)
                 res=c.getresponse()
                 result=(res.status,res.getheader('Content-Type'),res.read())
                 c.close()
                 return result
+            for path in ('/study-state','/study-board'):
+                assert request(path,False)[0]==403
+                assert request(path,agent=True)[0]==403
+            assert request('/study-edit',body=b'{}',agent=True)[0]==403
+            assert request('/study-edit',False,b'{}')[0]==403
+            assert request('/study/study.sqlite')[0]==404
+            assert request('/_sol/actions/thoth.study_review',body=b'{}',agent=True)[0]==404
             assert request('/wireframes.json',False)[0]==403
             assert request('/%2e%2e/wireframes.json')[0]==404
             assert request('/.research.json')[0]==404
@@ -117,6 +127,13 @@ def check():
 
             class BrowserBridge(BaseHTTPRequestHandler):
                 """Stand in only for Sol's authenticated HTTP-to-socket bridge."""
+                def do_POST(self):
+                    size=int(self.headers.get('Content-Length',0))
+                    status,mime,payload=request(self.path,body=self.rfile.read(size))
+                    self.send_response(status)
+                    self.send_header('Content-Type',mime)
+                    self.end_headers()
+                    self.wfile.write(payload)
                 def do_GET(self):
                     if self.path=='/_sol/theme.css':
                         status,mime,payload=200,'text/css',b''

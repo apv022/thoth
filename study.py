@@ -18,7 +18,7 @@ from library_sync import reviewed_catalog
 HERE = Path(__file__).resolve().parent
 NAME = "wireframes.json"
 LIMIT = 8 * 1024**2
-ASSETS = ("study.html", "study.css", "study.js")
+ASSETS = ("study.html", "study.css", "study.js", "board.js")
 
 
 def require(ok, message):
@@ -127,7 +127,11 @@ def validate(data, drafts=False):
             p.scheme == "https"
             and re.fullmatch(r"[a-zA-Z0-9.-]+\.[A-Za-z]{2,}", p.netloc)
             and not re.search(r"[\s\\]|(?:^|/)\.\.(?:/|$)|%2e", url, re.I)
-            and p.path.strip("/"),
+            and p.path.strip("/")
+            and not p.hostname.endswith((".local", ".internal", ".localhost"))
+            and not re.search(
+                r"(?i)(token|password|api[_-]?key|credential|signature)=", p.query
+            ),
             "unsafe or missing citation URL",
         )
         key = (p.netloc.lower(), p.path.rstrip("/"), p.query)
@@ -156,7 +160,6 @@ def validate(data, drafts=False):
         links = t["links"]
         require(
             type(links) is list
-            and links
             and all(identifier(x) in topics and x != i for x in links)
             and len(links) == len(set(links)),
             "broken topic links " + i,

@@ -41,3 +41,29 @@ aside.open{display:flex}
 main{padding:1rem 1.1rem 5rem}
 article{padding:1rem}
 }
+.draft-form{display:grid;grid-template-columns:2fr 1fr auto;gap:.6rem;margin:1rem 0}
+.draft-form input,select{min-width:0}
+select{font:inherit;max-width:100%;border-radius:10px;color:inherit;background:#252525;border:1px solid var(--line);min-height:44px;padding:0 .6rem}
+button:disabled{opacity:.45;cursor:default}
+.drawing main{max-width:none;padding:0 2vw 3rem calc(248px + 2vw)}
+.board .row{gap:.5rem}
+.board .tools{margin:.75rem 0}
+.canvas-shell{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:1rem}
+.canvas-area,.inspector{min-width:0}
+.inspector{padding:1rem;background:#191919;border:1px solid var(--line);border-radius:14px}
+.inspector label{display:block;color:var(--quiet);font-size:.87rem}
+.inspector input,.inspector textarea{margin:.4rem 0 1rem;width:100%;color:white;font-size:1rem}
+.inspector .row,.edge-entry{margin-bottom:1rem}
+.inspector .row select{flex:1}
+#surface{display:block;touch-action:none;user-select:none;-webkit-user-select:none;width:100%;height:clamp(350px,60vh,840px);background:radial-gradient(#383838 .85px,transparent 1px) 0 0/22px 22px,#131313;border:1px solid var(--line);border-radius:14px;cursor:grab;stroke:none;fill:#fafafa}
+#surface line{stroke:#d6c49e;stroke-width:2}
+#surface .edge-label{text-anchor:middle;font-size:12px;paint-order:stroke;stroke:#101010;stroke-width:5px}
+#surface .box rect{stroke:#575757;stroke-width:1.5;fill:#222}
+#surface .active rect{stroke:var(--accent);fill:#29261f}
+#surface .box text{pointer-events:none;font-size:14px;font-weight:600}
+#surface .box .kind{font-size:10px;letter-spacing:1.5px;fill:#d6c49e}
+#surface .port{fill:#d6c49e}
+#surface [data-port]{cursor:crosshair}
+#surface .box .preview{fill:#bbb;font-size:12px;font-weight:400}
+@media(max-width:1050px){.canvas-shell{grid-template-columns:1fr}.draft-form{grid-template-columns:1fr}}
+@media(max-width:850px){.drawing main{padding:0 .8rem 4rem}.board .tools button{padding:.5rem .65rem;font-size:.9rem}#surface{height:48vh}.board .tools{gap:.35rem}.board .label{margin:0 0 0 auto}}

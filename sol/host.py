@@ -1,4 +1,4 @@
-"""Thoth's private Sol app socket and read-only actions."""
+"""Thoth private reader, owner study UI and scoped worker actions."""
 import os
 import socketserver
 from http.server import ThreadingHTTPServer
@@ -18,6 +18,13 @@ else:
     fetch.base = active_library(data) or data/'managed'
 fetch.books = fetch.base/'books'
 import reader
+import research
+os.umask(0o077)
+study_root=Path(os.environ.get('SOL_APP_DATA',fetch.base))
+
+def work(op,args,actor='owner'):
+    return research.transact(study_root,op,args,actor,reader.base/'wireframes.json')
+
 
 def action(name, args):
     if (reader.base/'catalog.json').is_file():
@@ -70,6 +77,7 @@ class SolReader(reader.Reader):
     def reply(self,status,data):
         raw=json.dumps(data,ensure_ascii=False).encode()
         self.send_response(status)
+        self.send_header('Cache-Control','private, no-store')
         self.send_header('Content-Type','application/json')
         self.send_header('Content-Length',str(len(raw)))
         self.end_headers()
@@ -86,25 +94,50 @@ class SolReader(reader.Reader):
 
     def do_GET(self):
         if not self.allowed(): return
+        if self.path in ('/study-state','/study-board'):
+            if self.headers.get('Sol-Agent'): return self.send_error(403)
+            try:
+                return self.reply(200,work('state' if self.path=='/study-state' else 'board',{}))
+            except (ValueError,TypeError,KeyError,OSError,sqlite3.Error,RecursionError):
+                return self.reply(409,{'error':'Cannot load the private study store. Check the legacy index.'})
         if not direct and self.path in MANAGEMENT_GET:
             return manage_get(self)
         super().do_GET()
 
     def do_POST(self):
         if not self.allowed(): return
+        if self.path=='/study-edit':
+            if self.headers.get('Sol-Agent') or self.headers.get_content_type()!='application/json':
+                return self.send_error(403)
+            try:
+                size=int(self.headers.get('Content-Length',0))
+                if not 0<size<=1100000: raise ValueError()
+                args=json.loads(self.rfile.read(size),object_pairs_hook=research.study.unique)
+                op=args.pop('op')
+                if op not in research.OWNER and op!='save': return self.send_error(403)
+                return self.reply(200,work(op,args))
+            except (ValueError,KeyError,TypeError,AttributeError,OSError,sqlite3.Error,RecursionError):
+                return self.reply(409,{'error':'Conflict or invalid edit. Reload to inspect current work.'})
         if not direct and self.path in MANAGEMENT_POST:
             return manage_post(self)
+        if not self.path.startswith('/_sol/actions/'): return self.send_error(404)
         name=self.path.removeprefix('/_sol/actions/')
         if name not in actions:
             return self.reply(404,{'error':{'code':'not_found','message':'Unknown action'}})
         try:
             size=int(self.headers.get('Content-Length',0))
             if not 0<=size<=65536: raise ValueError()
-            args=json.loads(self.rfile.read(size) or '{}')
+            args=json.loads(self.rfile.read(size) or '{}',object_pairs_hook=research.study.unique)
             if self.headers.get('Sol-Dry-Run')=='1':
                 return self.reply(200,{'description':actions[name]})
+            if name.startswith('thoth.study_'):
+                op=name.removeprefix('thoth.study_')
+                if op not in research.AGENT or type(args) is not dict: raise ValueError()
+                actor='sol:'+self.headers.get('Sol-Agent','person')
+                if self.headers.get('Sol-App'): actor+='@'+self.headers['Sol-App']
+                return self.reply(200,work(op,args,actor))
             self.reply(200,action(name,args))
-        except (KeyError,ValueError,TypeError,AttributeError):
+        except (KeyError,ValueError,TypeError,AttributeError,RecursionError,OSError,sqlite3.Error):
             self.reply(400,{'error':{'code':'bad_request','message':'Check edition, section and arguments'}})
 
 actions={a['name']:a['description'] for a in json.loads(Path('app.json').read_text())['actions']}

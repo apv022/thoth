@@ -13,7 +13,7 @@ the library lives under the host's private Sol appdata (usually
 `library/local/books`. See [publication and rights](PUBLICATION.md) before redistributing files.
 There is no account, CDN or public service required to read cached books.
 
-## Install on a Sol host (v1.0.5)
+## Install on a Sol host (v1.1.0)
 
 On the computer where books should live, install and start Sol. You need Git, Python 3.11+
 with SQLite FTS5, and Poppler (`pdftotext` and `pdftoppm`) for PDFs. On Ubuntu,
@@ -65,7 +65,7 @@ The source ledger preserves the archive links; additional leads are in [the queu
 
 Choose **Enter fullscreen** beside Actions to hide the library and read with compact page controls. Use **Exit fullscreen** or Escape to return. Where native fullscreen is unavailable, the reader fills the available app window. To focus on indexed PDF text, expand **Page text** before entering fullscreen.
 
-Thoth 1.0.5 uses a black desktop category sidebar, per-category cached edition counts, a slide-in left mobile sidebar (open with the floating menu button or rightward edge swipe; close with the close button, backdrop, leftward swipe or Escape) and recent books saved only in the current browser. Selecting a shelf scopes metadata and full-text search before the result limit is applied. The app and reading pages always use dark mode, irrespective of the device preference. In the reader, arrow buttons, unmodified keyboard arrows, and horizontal mobile swipes move between PDF pages or EPUB spine sections (not artificial EPUB pages). Vertical scrolling, text selection and pinch/zoom remain available. The original PDF remains accessible for exact colors and native viewer tools. Your existing highlights, reading positions, private library and book files are preserved when upgrading.
+Thoth 1.1.0 uses a black desktop category sidebar, per-category cached edition counts, a slide-in left mobile sidebar (open with the floating menu button or rightward edge swipe; close with the close button, backdrop, leftward swipe or Escape) and recent books saved only in the current browser. Selecting a shelf scopes metadata and full-text search before the result limit is applied. The app and reading pages always use dark mode, irrespective of the device preference. In the reader, arrow buttons, unmodified keyboard arrows, and horizontal mobile swipes move between PDF pages or EPUB spine sections (not artificial EPUB pages). Vertical scrolling, text selection and pinch/zoom remain available. The original PDF remains accessible for exact colors and native viewer tools. Your existing highlights, reading positions, private library and book files are preserved when upgrading.
 
 ### Jung and Hermetic alchemy editions
 
@@ -162,7 +162,7 @@ sol apps
 
 Open **Thoth** in Sol. The installer stages the UI, manifest and Python socket host and calls `sol app install`. It records the absolute local library path. Keep the extracted folder and Python interpreter in place. Rerun the installer after moving the library or updating Thoth. Sol manages the process. No standalone reader process is needed. The manifest declares paired UI support so the owner’s paired Sol devices can open the app on its host (on Sol versions supporting `paired_ui`). Requests still require the daemon’s verified `Sol-Self: 1` header. No public service, feed, folder, network or sharing permissions are requested. Highlights and reading positions are private to the browser origin. Installing does not copy books or synchronize them to other devices.
 
-The four read-only actions support Sol dry runs and JSON output. Search accepts optional query, language code, category, full-text flag and offset, with 25 results per page. Section numbers start at one. Run `sol do thoth.search --help` for generated options.
+The four book-reading actions support Sol dry runs and JSON output. Search accepts optional query, language code, category, full-text flag and offset, with 25 results per page. Section numbers start at one. Run `sol do thoth.search --help` for generated options.
 
 ```sh
 sol do thoth.search --query Plato --json
@@ -175,7 +175,7 @@ Run `python3 test_sol.py` on a Unix host to exercise the app's socket and caller
 
 ### Portable Sol installation
 
-See [the release guide](sol/RELEASE.md) for direct installation with Sol and first-run library import. To build your own portable directory and tarball run `python3 package_sol.py ../thoth` with a fresh destination, then `sol app install ../thoth`. The current app version is 1.0.5; data remains the separately pinned v1.0.0 ZIP format. Rebuilding the library changes the ZIP checksums; to use a rebuilt collection install directly from its checkout with `python3 install_sol.py`. No GitHub CLI is needed at runtime. The historical release filenames and checksums are not proof that release assets are currently available.
+See [the release guide](sol/RELEASE.md) for direct installation with Sol and first-run library import. To build your own portable directory and tarball run `python3 package_sol.py ../thoth` with a fresh destination, then `sol app install ../thoth`. The current app version is 1.1.0; data remains the separately pinned v1.0.0 ZIP format. Rebuilding the library changes the ZIP checksums; to use a rebuilt collection install directly from its checkout with `python3 install_sol.py`. No GitHub CLI is needed at runtime. The historical release filenames and checksums are not proof that release assets are currently available.
 
 Build application-only packages with `python3 package_sol.py /path/to/new/thoth`; do not publish personal or unverified book files.
 
@@ -197,16 +197,16 @@ The default acquisition catalog excludes works primarily devoted to Vodou/Voodoo
 
 ## Study · Wireframes
 
-Open **Study · Wireframes** above the shelves in the desktop sidebar or phone drawer.
-The organizer is a separate dark reading view. It works with no internet once a local
-index is present. Use **Source index** for editions and **Citation** for passage links.
-Private study notes, bookmarks and progress stay in the current browser profile.
+Open **Study · Wireframes** in the sidebar or phone drawer. Draw on the personal
+canvas or queue a bounded research pass. Thoth owns the graph, layout, drafts,
+jobs and history in the host's private appdata. A separate repository is optional.
+Browser annotations and bookmarks stay in that browser.
 
 ```sh
 git pull --ff-only && python3 thoth.py update --app-only
-# Optional local refresh from a separate reviewed checkout
-python3 thoth.py update --app-only --study ../wireframes
+# Optional one-time local seed
+python3 thoth.py study import ~/Downloads/Thoth-study-seed.json --drafts
 ```
 
-See [Study and research workflow](STUDY.md) for draft previews, a standalone
-organizer, the JSON schema, bounded discovery and human review.
+See [Study and research workflow](STUDY.md) for sketching, private storage,
+scoped agent actions, review, evidence validation and standalone export.
