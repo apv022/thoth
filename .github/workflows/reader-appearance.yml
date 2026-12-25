@@ -1,0 +1,37 @@
+name: Reader appearance
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: |
+          python3 test_library_sync.py
+          THOTH_TEST_CHROMIUM="$(command -v google-chrome)" python3 test_portable.py
+          mkdir -p /tmp/thoth-preview
+          THOTH_TEST_CHROMIUM="$(command -v google-chrome)" THOTH_TEST_SCREENSHOTS=/tmp/thoth-preview python3 test_reader_themes.py
+      - run: |
+          mkdir -p /tmp/thoth-deliverables
+          python3 package_sol.py /tmp/thoth-deliverables/thoth
+          git archive --format=tar.gz --prefix=thoth-source/ -o /tmp/thoth-deliverables/thoth-source.tar.gz HEAD LICENSE README.md PUBLICATION.md READING-LIST.md .gitignore catalog.json queue.tsv app.js index.html style.css epub-theme.css reader.py fetch.py build.py rights.py verify.py bundle.py thoth.py library_sync.py private_book_import.py install_sol.py package_sol.py sol sources
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thoth-sol-app-and-source
+          path: /tmp/thoth-deliverables/*.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thoth-reader-dark-pages
+          path: /tmp/thoth-preview/*.png
+          if-no-files-found: ignore
