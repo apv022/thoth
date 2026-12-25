@@ -1,14 +1,23 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <title>Thoth · Reading room</title>
 <link rel="stylesheet" href="/style.css">
-<main>
-<header><strong class="brand"><img src="/icon.svg" alt="" width="36" height="36">Thoth</strong><span>OFFLINE LIBRARY</span><a href="/queue.tsv" download>Acquisition queue ↓</a></header>
+<a class="skip-link" href="#main">Skip to reading room</a>
+<header>
+<div class="sidebar-top"><strong class="brand"><img src="/icon.svg" alt="" width="36" height="36">Thoth</strong><button id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar-panel" aria-label="Toggle library menu">☰</button></div>
+<div id="sidebar-panel"><nav id="shelf-nav" aria-label="Library categories"></nav>
+<h2 class="rail-label">Recent reading</h2><nav id="recent-nav" aria-label="Recently opened books"></nav>
+<div id="sidebar-tools"><a href="/queue.tsv" download>Acquisition queue ↓</a></div>
+<label class="rail-label" for="app-theme">App appearance</label><select id="app-theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></div>
+</header>
+<main id="main">
 <section id="browse">
-<h1>Reading room</h1>
+<h1 id="shelf-title">Reading room</h1>
+<p class="muted" id="shelf-description">Your private offline library.</p>
 <form id="filters">
 <input type="search" id="query" aria-label="Search" placeholder="Title, author, translator or topic…" maxlength="128">
 <label><input type="checkbox" id="full"> Search inside books</label>
