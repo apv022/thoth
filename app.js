@@ -7,6 +7,35 @@ const languages = new Intl.DisplayNames(['en'],{type:'language'});
 const languageName = code => (code||'und').split('; ').map(c=>{try{return languages.of(c)||c}catch{return c}}).join(' / ');
 const credits = b => [b.author||'No named author',b.translator && 'Translated by '+b.translator].filter(Boolean).join(' · ');
 let books=[], results=[], hits={}, book, frame, part, request=0, shown;
+const CATEGORY_ORDER=['Esotericism','Mysticism','Religion','Philosophy','Newton & science','Paganism & folklore','Economics & politics'];
+const menu=$('menu-toggle'), rail=document.querySelector('header');
+function closeMenu(){rail.classList.remove('expanded');menu.setAttribute('aria-expanded','false')}
+menu.onclick=()=>{const expanded=rail.classList.toggle('expanded');menu.setAttribute('aria-expanded',String(expanded))};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rail.classList.contains('expanded')){closeMenu();menu.focus()}});
+const appTheme=$('app-theme');
+const knownTheme=localStorage.getItem('app-theme');
+appTheme.value=['dark','light','system'].includes(knownTheme)?knownTheme:'dark';
+function applyAppTheme(){document.documentElement.dataset.theme=appTheme.value==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):appTheme.value}
+appTheme.onchange=()=>{localStorage.setItem('app-theme',appTheme.value);applyAppTheme()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyAppTheme);applyAppTheme();
+function recentIds(){try{const a=JSON.parse(localStorage.getItem('thoth-recent')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,8):[]}catch{return []}}
+function recentNav(){const c=$('recent-nav');c.replaceChildren();for(const i of recentIds()){
+  const b=books.find(x=>x.id===i);if(!b)continue;
+  const btn=button(b.title,()=>{closeMenu();openBook(b)});btn.className='recent-item';c.append(btn)
+}if(!c.children.length)c.append(node('p','No books opened yet.'))}
+function rememberRecent(b){localStorage.setItem('thoth-recent',JSON.stringify([b.id,...recentIds().filter(i=>i!==b.id)].slice(0,8)));recentNav()}
+function categoryNames(){const found=new Set(books.flatMap(b=>b.tags.map(t=>t[0])));return [...CATEGORY_ORDER,...[...found].filter(x=>!CATEGORY_ORDER.includes(x)).sort()]}
+function renderShelves(){const c=$('shelf-nav'), current=$('category').value, cats=categoryNames();
+  if(!c.children.length)for(const [key,label] of [['','All books'],...cats.map(x=>[x,x])]){
+    const n=key?books.filter(b=>b.tags.some(t=>t[0]===key)).length:books.length;
+    const btn=button('',()=>{if(!$('reading').hidden)$('back').click();$('category').value=key;traditions();filter();closeMenu();window.scrollTo(0,0)});
+    btn.className='shelf-item';btn.dataset.shelf=key;btn.append(node('span',label),node('small',String(n)));
+    c.append(btn)
+  }
+  for(const btn of c.querySelectorAll('button')){if(btn.dataset.shelf===current)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')}
+  $('shelf-title').textContent=current||'Reading room';
+  $('shelf-description').textContent=current?'Browse and search this collection.':'Your private offline library.';
+}
 function options(id, values) {
   $(id).replaceChildren(new Option('All '+({category:'categories',tradition:'traditions',language:'languages',format:'formats'})[id],''),
     ...[...new Set(values)].sort().map(v=>new Option(id==='language'?languageName(v):v,v)));
@@ -27,10 +56,11 @@ function addCards(){
 }
 async function filter(){
   const token=++request, q=$('query').value.trim();
-  hits={};
+  hits={};renderShelves();
   if($('full').checked && q){
     $('count').textContent='Searching passages…';
-    const response=await fetch('/search?q='+encodeURIComponent(q));
+    const query=new URLSearchParams({q,category:$('category').value,tradition:$('tradition').value,language:$('language').value,format:$('format').value});
+    const response=await fetch('/search?'+query);
     const data=await response.json();
     if(token!==request)return;
     hits=data;
@@ -72,7 +102,7 @@ systemDark.addEventListener('change',changePageTheme);
 let pdfGeneration=0;
 function openBook(b,n){
   if(!$('browse').hidden)scroll=window.scrollY;
-  book=b;
+  book=b;rememberRecent(b);closeMenu();
   $('reading').hidden=false;$('browse').hidden=true;
   $('title').textContent=b.title;
   $('info').textContent=[credits(b),b.edition,b.date,b.language,b.rights,'SHA-256 '+b.sha256].filter(Boolean).join(' · ');
@@ -260,7 +290,7 @@ $('cite').onclick=()=>{
 };
 fetch('/catalog').then(r=>r.json()).then(data=>{
   books=data;
-  options('category',books.flatMap(b=>b.tags.map(t=>t[0])));
+  options('category',categoryNames());recentNav();
   traditions();
   for(const key of ['format','language'])options(key,books.map(b=>b[key]));
   filter();
