@@ -1,0 +1,52 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ee;color:#183b34;font:16px/1.5 system-ui}
+main{max-width:1150px;margin:auto;padding:0 4% 4em}
+header,nav,form,#facets,#related{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid #bcbfae;padding:1rem 0}
+header strong{font: bold 2rem Georgia}
+header .brand{display:inline-flex;align-items:center;gap:.65rem;white-space:nowrap}
+header .brand img{display:block;flex:none;width:36px;height:36px}
+header span,small,#count{letter-spacing:.1em;font-size:.78rem;font-weight:600}
+header a{margin-left:0}header a:last-child{margin-left:auto}
+a{color:#185951}
+h1{font:clamp(2.5rem,6vw,4rem) Georgia;margin:.6em 0}
+button,select,input{font:inherit;border:1px solid #c3c7bb;border-radius:.35em;background:#fffefa;color:inherit;padding:.55em .8em;max-width:100%}
+button,select,summary{cursor:pointer}
+button:hover,form>button{background:#164b41;color:white}
+#query{flex:1;min-width:235px}
+#facets{width:100%}
+#facets select{max-width:min(100%,260px);font-size:.9em}
+#count{margin:2rem 0 1rem}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:1rem}
+article{border:1px solid #d9d6c9;border-top:3px solid #b26d46;background:#fffefa;border-radius:5px;padding:1.25rem;overflow-wrap:anywhere}
+article button{font:1.4rem/1.2 Georgia;display:block;text-align:left;padding:0;border:none;margin:.55em 0}
+article button:hover{color:#964326;background:none;text-decoration:underline}
+article div,#info,#related{font-size:.9em;color:#5a645e}
+article p{font:1rem/1.4 Georgia}
+small{color:#944627}
+nav,#more{margin-top:1rem}
+summary{font:1.5rem Georgia;margin:.75em 0}
+#info{overflow-wrap:anywhere}
+iframe{width:100%;height:72vh;border:1px solid #ddd7c9;background:white;margin-top:.8rem}
+#saved{max-height:28vh;overflow:auto}
+#saved button{margin:.35em;text-align:left}
+[hidden]{display:none!important}
+@media(max-width:650px){header span{display:none}nav,header a{font-size:.85rem}}
+#chapter{max-width:min(100%,24rem)}
+#home{margin-left:0}
+body:has(#home){background:var(--canvas,#f7f5ee);color:var(--label,#183b34)}
+body:has(#home) :is(article,button,select,input){background:var(--surface,#fffefa);color:var(--label,#183b34);border-color:var(--separator,#ccc)}
+body:has(#home) :is(a,article div,#info,small){color:var(--label, #183b34)}
+body:has(#home) button:hover{background:var(--tint,#e8a100);color:black}
+
+/* Apply appearance to the actual reading surface, separate from the Sol shell. */
+#reading[data-page-theme="dark"] iframe{background:#171a1d;border-color:#41464c}
+iframe.thoth-epub:not([data-ready]){visibility:hidden}
+#pdf-dark{margin-top:.8rem;padding:1rem;background:#171a1d;color:#eee;border:1px solid #41464c}
+#pdf-dark a{color:#9ed2ff}
+#pdf-dark :is(button,input,select){background:#25292d;color:#eee;border-color:#737c84}
+#pdf-page{width:5em}
+#pdf-viewport{overflow:auto;background:#171a1d;border-radius:.25rem}
+#pdf-viewport img{display:block;width:var(--pdf-zoom,100%);height:auto;margin:auto;filter:invert(1) hue-rotate(180deg)}
+#pdf-text summary{font:inherit;margin:.75rem 0}
+#pdf-text-body{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
