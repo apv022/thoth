@@ -28,13 +28,13 @@ const path=require('node:path');
         await rail.waitFor({state:'visible'});
         assert.equal(await toggle.getAttribute('aria-expanded'),'true');
         assert.equal(await page.locator('main').evaluate(el=>el.inert),true);
-        assert.equal(await page.locator('#menu-close').evaluate(el=>el===document.activeElement),true);
+        await page.waitForFunction(()=>document.activeElement===document.querySelector('#menu-close'));
         await swipe(210,200,-150);
         await rail.waitFor({state:'hidden'});
         await toggle.click();
         await page.keyboard.press('Escape');
         await rail.waitFor({state:'hidden'});
-        assert.equal(await toggle.evaluate(el=>el===document.activeElement),true);
+        await page.waitForFunction(()=>document.activeElement===document.querySelector('#menu-toggle'));
         await toggle.click();
       }
       const sidebar=page.locator('header');
