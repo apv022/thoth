@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<title>Thoth · Reading room</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+<header><strong class="brand"><img src="/icon.svg" alt="" width="36" height="36">Thoth</strong><span>OFFLINE LIBRARY</span><a href="/queue.tsv" download>Acquisition queue ↓</a></header>
+<section id="browse">
+<h1>Reading room</h1>
+<form id="filters">
+<input type="search" id="query" aria-label="Search" placeholder="Title, author, translator or topic…" maxlength="128">
+<label><input type="checkbox" id="full"> Search inside books</label>
+<button>Search</button>
+<div id="facets">
+<select id="category" aria-label="Category"></select><select id="tradition" aria-label="Tradition"></select><select id="language" aria-label="Language"></select><select id="format" aria-label="Format"></select>
+<button type="reset">Clear</button>
+</div></form>
+<p id="count" role="status">Opening catalog…</p>
+<div id="list"></div><button id="more" hidden>Show more</button>
+</section>
+<section id="reading" hidden>
+<nav><button id="back">← Library</button><button id="cite">Export citation</button><a id="download" download></a><a id="source" target="_blank" rel="noopener">Source ↗</a></nav>
+<details><summary id="title"></summary><p id="info"></p></details>
+<div id="related"></div>
+<nav aria-label="Reading appearance">
+<label for="reader-appearance">Page theme</label>
+<select id="reader-appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</nav>
+<section id="pdf-dark" hidden aria-label="Dark PDF reader">
+<nav aria-label="PDF page and zoom">
+<button id="pdf-prev" aria-label="Previous PDF page">←</button>
+<label for="pdf-page">Page</label><input id="pdf-page" type="number" min="1" value="1">
+<span id="pdf-count"></span>
+<button id="pdf-next" aria-label="Next PDF page">→</button>
+<label for="pdf-zoom">Zoom</label><select id="pdf-zoom"><option value="100">Fit width</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select>
+<a id="pdf-original" target="_blank" rel="noopener">Open original PDF ↗</a>
+</nav>
+<p id="pdf-status" role="status"></p>
+<div id="pdf-viewport"></div>
+<details id="pdf-text"><summary>Page text (when indexed)</summary><pre id="pdf-text-body"></pre></details>
+</section>
+<nav id="controls">
+<button id="prev">←</button><select id="chapter" aria-label="Section"></select><button id="next">→</button>
+<button id="highlight">Highlight selection</button><button id="notes">Highlights</button>
+</nav>
+<div id="saved" hidden></div>
+<div id="frame"></div>
+</section>
+</main>
+<script src="/app.js"></script>
+</html>
