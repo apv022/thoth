@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <title>Thoth · Reading room</title>
 <link rel="stylesheet" href="/style.css">
@@ -12,7 +12,7 @@
 <div id="sidebar-panel"><nav id="shelf-nav" aria-label="Library categories"></nav>
 <h2 class="rail-label">Recent reading</h2><nav id="recent-nav" aria-label="Recently opened books"></nav>
 <div id="sidebar-tools"><a href="/queue.tsv" download>Acquisition queue ↓</a></div>
-<label class="rail-label" for="app-theme">App appearance</label><select id="app-theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></div>
+</div>
 </header>
 <main id="main">
 <section id="browse">
@@ -33,10 +33,6 @@
 <nav><button id="back">← Library</button><button id="cite">Export citation</button><a id="download" download></a><a id="source" target="_blank" rel="noopener">Source ↗</a></nav>
 <details><summary id="title"></summary><p id="info"></p></details>
 <div id="related"></div>
-<nav aria-label="Reading appearance">
-<label for="reader-appearance">Page theme</label>
-<select id="reader-appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
-</nav>
 <section id="pdf-dark" hidden aria-label="Dark PDF reader">
 <nav aria-label="PDF page and zoom">
 <button id="pdf-prev" aria-label="Previous PDF page">←</button>
