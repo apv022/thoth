@@ -433,21 +433,6 @@
     "sha256": "e42e5a894a64c6a4ced03ad566798328bc662ab52dc65dda44e60b7c08a0405c"
   },
   {
-    "id": "thedoctrineandli00wattuoft",
-    "title": "The doctrine and literature of the kabalah",
-    "author": "Waite, Arthur Edward, 1857-1942",
-    "translator": "",
-    "date": "1902",
-    "edition": "London Theosophical Pub. Society",
-    "language": "en",
-    "source": "https://archive.org/details/thedoctrineandli00wattuoft",
-    "url": "https://archive.org/download/thedoctrineandli00wattuoft/thedoctrineandli00wattuoft.pdf",
-    "rights": "US public domain, published before 1930. Internet Archive imprint: 1902",
-    "lane": "esotericism",
-    "tradition": "Kabbalah",
-    "sha256": "079c700118d56985d99d4512b137b6204f8eecd05a6db93da486a4abb8ea7c7e"
-  },
-  {
     "id": "sepheryetzirahb00rittgoog",
     "title": "Sepher Yetzirah: The Bok of Formation, and the Thirty Two Paths of Wisdom ...",
     "author": "Anonymous",
@@ -1392,5 +1377,196 @@
     "sha256": "8c284f549815f62c1926fcbb4432cc3e464b448bc81a4fa100085557b95a1620",
     "lane": "esotericism",
     "tradition": "Alchemy"
+  },
+  {
+    "id": "blb-7174105",
+    "title": "De Arte Cabalistica: Libri Tres",
+    "author": "Johannes Reuchlin",
+    "translator": "",
+    "language": "la",
+    "date": "1517",
+    "edition": "Hagenau: Thomas Anshelm (March 1517); Badische Landesbibliothek Karlsruhe, 98 B 76192 RH",
+    "source": "https://digital.blb-karlsruhe.de/blbihd/content/titleinfo/7174105",
+    "rights": "Public domain in the USA. Also public domain in Canada: first edition 1517, Reuchlin died 1522. Institutional PDM 1.0. Credit Badische Landesbibliothek Karlsruhe, urn:nbn:de:bsz:31-271787.",
+    "url": "https://digital.blb-karlsruhe.de/blbihd/download/pdf/7174105",
+    "sha256": "7c018fde37e26decde7013f1f68a40de70d9342c6d7b5559177a943cc3791f47",
+    "tags": [
+      [
+        "Esotericism",
+        "Christian Cabala"
+      ],
+      [
+        "Esotericism",
+        "Kabbalah"
+      ]
+    ],
+    "lane": "esotericism",
+    "tradition": "Christian Cabala"
+  },
+  {
+    "id": "thedoctrineandli00wattuoft",
+    "title": "The Doctrine and Literature of the Kabalah",
+    "author": "Arthur Edward Waite",
+    "translator": "",
+    "language": "en",
+    "date": "1902",
+    "edition": "London: Theosophical Publishing Society (1902); University of Toronto Robarts Library",
+    "source": "https://archive.org/details/thedoctrineandli00wattuoft",
+    "rights": "Public domain in the USA. Also public domain in Canada: 1902 publication; Waite died 1942. Robarts Library marks NOT_IN_COPYRIGHT.",
+    "url": "https://archive.org/download/thedoctrineandli00wattuoft/thedoctrineandli00wattuoft.pdf",
+    "sha256": "079c700118d56985d99d4512b137b6204f8eecd05a6db93da486a4abb8ea7c7e",
+    "tags": [
+      [
+        "Esotericism",
+        "Hermetic Qabalah"
+      ],
+      [
+        "Esotericism",
+        "Kabbalah"
+      ],
+      [
+        "Esotericism",
+        "Christian Cabala"
+      ]
+    ],
+    "lane": "esotericism",
+    "tradition": "Hermetic Qabalah"
+  },
+  {
+    "id": "kabbaleoulaphilo00fran",
+    "title": "La Kabbale, ou La philosophie religieuse des Hébreux; bound with Papus, La Kabbale",
+    "author": "Adolphe Franck; Papus (Gérard Encausse)",
+    "translator": "",
+    "language": "fr",
+    "date": "1892",
+    "edition": "Paris: Hachette (Franck) and G. Carré (Papus), 1892; both historical books bound in one library scan",
+    "source": "https://archive.org/details/kabbaleoulaphilo00fran",
+    "rights": "Public domain in the USA. Also public domain in Canada: 1892 publications; Franck died 1893, Papus died 1916. University of California Libraries scan marks NOT_IN_COPYRIGHT.",
+    "url": "https://archive.org/download/kabbaleoulaphilo00fran/kabbaleoulaphilo00fran.pdf",
+    "sha256": "f8a69f23f6450e324bc97a60bae3eb2df5dad8297b4b77efe651118835bcda38",
+    "tags": [
+      [
+        "Esotericism",
+        "Jewish Kabbalah"
+      ],
+      [
+        "Esotericism",
+        "Hermetic Qabalah"
+      ],
+      [
+        "Esotericism",
+        "Kabbalah"
+      ]
+    ],
+    "lane": "esotericism",
+    "tradition": "Jewish Kabbalah"
+  },
+  {
+    "id": "qabbalahphilosop00myer",
+    "title": "Qabbalah: Philosophical Writings of Solomon Ibn Gabirol, with Selected Translations from the Zohar",
+    "author": "Isaac Myer",
+    "translator": "",
+    "language": "en",
+    "date": "1888",
+    "edition": "Philadelphia: Published by the author (1888), limited 350 copies; Harold B. Lee Library scan",
+    "source": "https://archive.org/details/qabbalahphilosop00myer",
+    "rights": "Public domain in the USA. Also public domain in Canada: 1888 publication; Myer died 1902. Complete historical volume, includes selected historical translations and comparative commentary, not whole Zohar.",
+    "url": "https://archive.org/download/qabbalahphilosop00myer/qabbalahphilosop00myer.pdf",
+    "sha256": "bcce695bb9618c316653820806210362ca4c081c4fb8471d26b161bb342d49cc",
+    "tags": [
+      [
+        "Esotericism",
+        "Jewish Kabbalah"
+      ],
+      [
+        "Esotericism",
+        "Kabbalah"
+      ],
+      [
+        "Esotericism",
+        "Hermetic Qabalah"
+      ]
+    ],
+    "lane": "esotericism",
+    "tradition": "Jewish Kabbalah"
+  },
+  {
+    "id": "numberstheiroccu00west",
+    "title": "Numbers: Their Occult Power and Mystic Virtue",
+    "author": "William Wynn Westcott",
+    "translator": "",
+    "language": "en",
+    "date": "1890",
+    "edition": "London: Theosophical Publishing Society (1890); Indiana University Library",
+    "source": "https://archive.org/details/numberstheiroccu00west",
+    "rights": "Public domain in the USA. Also public domain in Canada: 1890 publication; Westcott died 1925. Historical Indiana University Library scan; predecessor to later expanded editions.",
+    "url": "https://archive.org/download/numberstheiroccu00west/numberstheiroccu00west.pdf",
+    "sha256": "d4a09c28b0b5facbc373261456cdb533ceb4ff68d45292bf2801f6e3f4970245",
+    "tags": [
+      [
+        "Esotericism",
+        "Hermetic Qabalah"
+      ],
+      [
+        "Esotericism",
+        "Kabbalah"
+      ]
+    ],
+    "lane": "esotericism",
+    "tradition": "Hermetic Qabalah"
+  },
+  {
+    "id": "bub_gb_gjiIPd4GqV4C",
+    "title": "Conclusiones Nongentae (Nine Hundred Conclusions)",
+    "author": "Giovanni Pico della Mirandola; with Angelo Poliziano",
+    "translator": "",
+    "language": "la",
+    "date": "1532",
+    "edition": "Johann Petrejus (1532), complete 900 theses plus Poliziano Panepistemon; BNC Rome historical scan",
+    "source": "https://archive.org/details/bub_gb_gjiIPd4GqV4C",
+    "rights": "Public domain in the USA. Also public domain in Canada: 1532 historical edition; Pico and Poliziano both died 1494. National Central Library of Rome Public Domain Mark.",
+    "url": "https://archive.org/download/bub_gb_gjiIPd4GqV4C/bub_gb_gjiIPd4GqV4C.pdf",
+    "sha256": "82b50d884448fda08674c42f334e21796f812be4773ae30e515bec3c6bfe7b3b",
+    "tags": [
+      [
+        "Esotericism",
+        "Christian Cabala"
+      ],
+      [
+        "Esotericism",
+        "Kabbalah"
+      ],
+      [
+        "Esotericism",
+        "Hermeticism"
+      ]
+    ],
+    "lane": "esotericism",
+    "tradition": "Christian Cabala"
+  },
+  {
+    "id": "bub_gb_lS_ozB8_LlQC",
+    "title": "Liber de Verbo Mirifico (On the Wonder-Working Word)",
+    "author": "Johannes Reuchlin",
+    "translator": "",
+    "language": "la",
+    "date": "1514",
+    "edition": "1514 edition; National Central Library of Rome historical scan",
+    "source": "https://archive.org/details/bub_gb_lS_ozB8_LlQC",
+    "rights": "Public domain in the USA. Also public domain in Canada: 1514 edition; Reuchlin died 1522. National Central Library of Rome Public Domain Mark.",
+    "url": "https://archive.org/download/bub_gb_lS_ozB8_LlQC/bub_gb_lS_ozB8_LlQC.pdf",
+    "sha256": "c2a25be23500cb9bebd2500f0ffc08266b30aa98d39d647369f13c2fc6b0392b",
+    "tags": [
+      [
+        "Esotericism",
+        "Christian Cabala"
+      ],
+      [
+        "Esotericism",
+        "Kabbalah"
+      ]
+    ],
+    "lane": "esotericism",
+    "tradition": "Christian Cabala"
   }
 ]
