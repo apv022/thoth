@@ -29,9 +29,9 @@ def stage(folder, portable=False, library=None):
     page = folder/'index.html'
     source=page.read_text()
     if portable:
-        source=source.replace('<header>','<header><a href="/library">Get books</a>')
-    page.write_text(source.replace('<header>', '<header><a id="home" hidden>← Sol</a>')
-        .replace('<main>', '<link rel="stylesheet" href="/_sol/theme.css"><main>')
+        source=source.replace('<div id="sidebar-tools">','<div id="sidebar-tools"><a href="/library">Get books</a>')
+    page.write_text(source.replace('<div id="sidebar-tools">', '<div id="sidebar-tools"><a id="home" hidden>← Sol</a>')
+        .replace('<main id="main">', '<link rel="stylesheet" href="/_sol/theme.css"><main id="main">')
         .replace('<script src="/app.js"></script>', '''<script src="/app.js"></script>
 <script src="/navigation.js"></script>'''))
     shutil.copyfile(root/'sol/navigation.js', folder/'navigation.js')
