@@ -60,6 +60,21 @@ python3 thoth.py update --shelf Sikh
 
 The source ledger preserves the archive links; additional leads are in [the queue](queue.tsv). Copyright for the historical scans was reviewed using the original publication dates and creator dates, not the date supplied by an uploader. The Canadian term extension on 30 December 2022 did not revive already expired protection ([CIPO guide](https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/guide-copyright?wbdisable=true)). Exact modern translations, modern commentary and later re-editions require their own review.
 
+
+### Jung and Hermetic alchemy editions
+
+The **Jung** shelf contains the early English *Psychology of the Unconscious* (1916 Hinkle), *Collected Papers on Analytical Psychology* (1920 second edition reprint edited by Long), *The Theory of Psychoanalysis* (1915), *Psychological Types* (1923 Baynes PDF and 1921 original German EPUB), and *The Psychology of Dementia Praecox* (1909 Peterson and Brill PDF). James Oppenheim's 1925 *The Psychology of Jung* is a historical introduction, not a work by Jung. These historical editions were checked against their actual imprint or original public library metadata. Jung died in 1961; the named translators/editors' copyrights also expired in Canada before the 2022 term extension. Later revised texts, modern translations, and the posthumous *Red Book* are not automatic downloads; see [the acquisition queue](queue.tsv).
+
+The restored **Alchemy** shelf includes Cornell's 1920 *Splendor Solis* (J.K., attributed Julius Kohn; original 22 monochrome allegorical plates, seven treatises and notes). It is an illustrated scan, not a modern color edition. The original Cornell scan explicitly identifies the restrictions as none known in the U.S.; [Wellcome's manuscript catalogue](https://wellcomecollection.org/works/qwhc3byd) establishes anonymous 1920 publication, and [its catalogued Kohn record](https://wellcomecollection.org/works/w6wyf6p8) gives death in 1934. The scan is pinned by SHA-256.
+
+To acquire just Jung:
+
+```sh
+python3 thoth.py update --shelf Jung
+```
+
+A normal `python3 thoth.py update` also downloads any missing catalogued Hermetic works, preserving cached and private books.
+
 ### Private imports
 
 ```sh
