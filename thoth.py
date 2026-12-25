@@ -45,8 +45,15 @@ def install_shell(sol_dir,root,portable):
     print('Thoth is installed. Open it in Sol Apps; verified books appear as they are cached.',flush=True)
 
 
-def sync(root,index=SOURCE/'catalog.json',fetcher=None,pause=time.sleep):
+def sync(root,index=SOURCE/'catalog.json',fetcher=None,pause=time.sleep,shelf=None):
     rows=reviewed_catalog(index)
+    if shelf:
+        wanted=shelf.strip().casefold()
+        if not wanted:
+            raise SystemExit('Shelf must not be empty.')
+        rows={i:row for i,row in rows.items() if any(wanted in str(tag).casefold() for pair in row.get('tags',[]) for tag in pair)}
+        if not rows:
+            raise SystemExit('No reviewed editions on that shelf.')
     if not rows:
         raise SystemExit('Reviewed source catalog is missing or empty.')
     counts=Counter()
@@ -81,6 +88,7 @@ def main():
     for task in ('install','update'):
         p=tasks.add_parser(task,help='Install the reader and fetch only missing/changed reviewed editions')
         p.add_argument('--app-only',action='store_true',help='Stage the reader without acquiring the whole catalog')
+        p.add_argument('--shelf',help='Acquire only matching catalog category/tradition (e.g. Sikh)')
     imp=tasks.add_parser('import',help='Import owner-provided private books; deduplicate by SHA-256')
     imp.add_argument('files',nargs='+',type=Path)
     bundle=tasks.add_parser('import-bundle',help='Import a checksummed private book bundle and preserve its originals')
@@ -102,8 +110,8 @@ def main():
     os.chdir(SOURCE)
     install_shell(args.sol_dir.expanduser().resolve(),root,portable)
     if not args.app_only:
-        print('Acquiring reviewed sources. First full install may transfer about 2.2 GB; later runs verify and reuse local copies. Check edition rights for your jurisdiction.',flush=True)
-        sync(root)
+        print('Acquiring reviewed sources. First full install may transfer several GB; later runs verify and reuse local copies. Check edition rights for your jurisdiction.',flush=True)
+        sync(root,shelf=args.shelf)
 
 
 if __name__=='__main__':
