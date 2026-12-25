@@ -81,7 +81,8 @@ def permitted_url(url, archive=False):
         p = urllib.parse.urlsplit(url)
         host = p.hostname or ''
         return (p.scheme == 'https' and (host in PG_HOSTS or
-                (archive and (host=='archive.org' or host.endswith('.archive.org'))))
+                (archive and (host=='archive.org' or host.endswith('.archive.org') or
+                 (host=='digital.blb-karlsruhe.de' and bool(re.fullmatch(r'/blbihd/download/pdf/[0-9]+',p.path))))))
                 and p.username is None and p.password is None and p.port in (None,443))
     except (ValueError,TypeError):
         return False
