@@ -95,4 +95,5 @@ iframe.thoth-epub:not([data-ready]){visibility:hidden}
   iframe.thoth-epub{margin-top:.45rem;height:max(65vh,calc(100dvh - 12rem))}
 }
 
-#swipe-edge{display:none}\n@media(max-width:959px){#swipe-edge{display:block;position:fixed;inset:0 auto 0 0;width:18px;z-index:18;touch-action:pan-y pinch-zoom}body.drawer-open #swipe-edge{display:none}}\n
+#swipe-edge{display:none}
+@media(max-width:959px){#swipe-edge{display:block;position:fixed;inset:0 auto 0 0;width:18px;z-index:18;touch-action:pan-y pinch-zoom}body.drawer-open #swipe-edge{display:none}}
