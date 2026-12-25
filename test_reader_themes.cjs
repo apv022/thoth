@@ -64,9 +64,12 @@ const path=require('node:path');
       assert.equal(await epub.locator('html').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(23, 26, 29)');
       assert.equal(await text.evaluate(el=>getComputedStyle(el).color),'rgb(229, 232, 235)');
       assert.equal(await epub.locator('img').evaluate(el=>getComputedStyle(el).filter),'none');
-      await page.locator('#reader-actions summary').click();\n      await text.evaluate(el=>{const range=el.ownerDocument.createRange(); range.selectNodeContents(el); el.ownerDocument.getSelection().addRange(range);});
+      await page.locator('#reader-actions summary').click();
+      await text.evaluate(el=>{const range=el.ownerDocument.createRange(); range.selectNodeContents(el); el.ownerDocument.getSelection().addRange(range);});
       await page.getByRole('button',{name:'Highlight selection'}).click();
-      assert.equal(await epub.locator('html').evaluate(el=>el.ownerDocument.defaultView.CSS.highlights.get('saved').size),1);\n      await page.locator('#reader-actions summary').click();\n      if(label==='mobile'){const bounds=await page.locator('#controls').evaluate(el=>[...el.children].map(x=>{const r=x.getBoundingClientRect();return [r.top,r.height,r.width]})); assert.equal(new Set(bounds.map(x=>x[0])).size,1);assert.ok(bounds.every(x=>x[1]>=44&&x[2]>=44)); const b=await page.locator('#frame iframe').boundingBox();assert.ok(b.height>=viewport.height*.65);}
+      assert.equal(await epub.locator('html').evaluate(el=>el.ownerDocument.defaultView.CSS.highlights.get('saved').size),1);
+      await page.locator('#reader-actions summary').click();
+      if(label==='mobile'){const bounds=await page.locator('#controls').evaluate(el=>[...el.children].map(x=>{const r=x.getBoundingClientRect();return [r.top,r.height,r.width]})); assert.equal(new Set(bounds.map(x=>x[0])).size,1);assert.ok(bounds.every(x=>x[1]>=44&&x[2]>=44)); const b=await page.locator('#frame iframe').boundingBox();assert.ok(b.height>=viewport.height*.65);}
       await page.emulateMedia({colorScheme:'light'});
       assert.equal(await theme(),'dark');
       assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(16, 16, 16)');
