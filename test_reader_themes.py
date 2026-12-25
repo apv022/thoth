@@ -100,7 +100,8 @@ def check():
             assert request('/pdf-page/pdf?page=999999999')[0]==400
             assert request('/pdf-page/epub?page=1')[0]==404
             assert request('/file/pdf')[2]==fixture_pdf()
-            assert b'reader-appearance' in request('/')[2]
+            assert b'reader-appearance' not in request('/')[2]
+            assert b"const pageTheme=()=> 'dark'" in request('/app.js')[2]
             assert b'/icon.svg' in request('/')[2]
             assert request('/icon.svg')[0:2] == (200, 'image/svg+xml')
             assert b'<svg' in request('/icon.svg')[2]
