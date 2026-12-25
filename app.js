@@ -12,12 +12,7 @@ const menu=$('menu-toggle'), rail=document.querySelector('header');
 function closeMenu(){rail.classList.remove('expanded');menu.setAttribute('aria-expanded','false')}
 menu.onclick=()=>{const expanded=rail.classList.toggle('expanded');menu.setAttribute('aria-expanded',String(expanded))};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rail.classList.contains('expanded')){closeMenu();menu.focus()}});
-const appTheme=$('app-theme');
-const knownTheme=localStorage.getItem('app-theme');
-appTheme.value=['dark','light','system'].includes(knownTheme)?knownTheme:'dark';
-function applyAppTheme(){document.documentElement.dataset.theme=appTheme.value==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):appTheme.value}
-appTheme.onchange=()=>{localStorage.setItem('app-theme',appTheme.value);applyAppTheme()};
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyAppTheme);applyAppTheme();
+document.documentElement.dataset.theme='dark';
 function recentIds(){try{const a=JSON.parse(localStorage.getItem('thoth-recent')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,8):[]}catch{return []}}
 function recentNav(){const c=$('recent-nav');c.replaceChildren();for(const i of recentIds()){
   const b=books.find(x=>x.id===i);if(!b)continue;
@@ -80,24 +75,7 @@ for(const id of ['language','format','tradition','full'])$(id).onchange=filter;
 $('query').oninput=()=>{if(!$('full').checked)filter()};
 $('more').onclick=addCards;
 let scroll;
-const appearance = $('reader-appearance');
-const systemDark = matchMedia('(prefers-color-scheme: dark)');
-const pageTheme = () => appearance.value==='system' ? (systemDark.matches?'dark':'light') : appearance.value;
-const savedAppearance = localStorage.getItem('reader-appearance');
-appearance.value=['system','light','dark'].includes(savedAppearance) ? savedAppearance : 'system';
-function changePageTheme(){
-  const current=pageTheme();
-  const previous=$('reading').dataset.pageTheme;
-  $('reading').dataset.pageTheme=current;
-  if(!book||$('reading').hidden||current===previous)return;
-  if(book.format==='pdf')go(part);
-  else frame?.contentDocument?.documentElement?.setAttribute('data-thoth-theme',current);
-}
-appearance.onchange=()=>{
-  localStorage.setItem('reader-appearance',appearance.value);
-  changePageTheme();
-};
-systemDark.addEventListener('change',changePageTheme);
+const pageTheme=()=> 'dark';
 
 let pdfGeneration=0;
 function openBook(b,n){
