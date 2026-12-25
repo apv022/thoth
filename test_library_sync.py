@@ -75,6 +75,13 @@ def check():
             calls.append(r['id']);shutil.copyfile(first,path)
         assert sync(root,index,fetch_first,pause=lambda _:None)=={'downloaded':1}
         assert sync(root,index,fetch_first,pause=lambda _:None)=={'cached':1}
+        # Shelf-only updates must not touch other editions. A nonmatching shelf fails safely.
+        assert sync(root,index,fetch_first,pause=lambda _:None,shelf='fixture')=={'cached':1}
+        try:
+            sync(root,index,fetch_first,pause=lambda _:None,shelf='Sikh')
+            raise AssertionError('unmatched shelf unexpectedly succeeded')
+        except SystemExit as exc:
+            assert 'No reviewed editions' in str(exc)
         assert calls==['123']
         # Imported owner-provided material remains local, and exact duplicates
         # are not added twice even when presented with a different filename.
