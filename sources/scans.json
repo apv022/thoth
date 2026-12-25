@@ -1347,5 +1347,50 @@
     "sha256": "6254e6c7d529b05b5ed3dd6b6d89d2eb07d9aa51202306132dff2fb39be695a1",
     "lane": "esotericism",
     "tradition": "Grimoires"
+  },
+  {
+    "id": "b33016306",
+    "title": "Secrets merveilleux de la magie naturelle et cabalistique du Petit Albert",
+    "author": "Anonymous (Petit Albert)",
+    "translator": "",
+    "language": "fr",
+    "date": "1765",
+    "edition": "Lyon: les Hoirs de Béringos (1765), complete historical print with plates",
+    "source": "https://archive.org/details/b33016306",
+    "rights": "Public domain in the USA. Also public domain in Canada: 1765 anonymous historical publication; Wellcome Library Public Domain Mark. Historical edition distinct from 1997 combined modern compilation.",
+    "url": "https://archive.org/download/b33016306/b33016306.pdf",
+    "sha256": "afc81d515b1c1d1cdf5f09592426ef02424e0f85ef58966271d2f4f2fbb08aca",
+    "lane": "esotericism",
+    "tradition": "Grimoires"
+  },
+  {
+    "id": "in.ernet.dli.2015.200311",
+    "title": "The Book of the Sacred Magic of Abra-Melin the Mage",
+    "author": "Attributed to Abraham of Worms",
+    "translator": "S. L. MacGregor Mathers",
+    "language": "en",
+    "date": "1898",
+    "edition": "London: John M. Watkins (1898); Salar Jung Museum, Digital Library of India, complete first edition in three books",
+    "source": "https://archive.org/details/in.ernet.dli.2015.200311",
+    "rights": "Public domain in the USA. Also public domain in Canada: 1898 historical translation; Mathers died 1918. Digital Library of India source scan; original title page verified. Distinct from modern Steven Guth translation.",
+    "url": "https://archive.org/download/in.ernet.dli.2015.200311/2015.200311.The-Book.pdf",
+    "sha256": "aa58930d03b051f9c6dbd1161fe99c53a240558d405b7ed717704a1712015ca7",
+    "lane": "esotericism",
+    "tradition": "Grimoires"
+  },
+  {
+    "id": "triumphalchariot00basirich",
+    "title": "The Triumphal Chariot of Antimony",
+    "author": "Attributed to Basil Valentine; Theodor Kerckring",
+    "translator": "Edited by Arthur Edward Waite",
+    "language": "en",
+    "date": "1893",
+    "edition": "London: James Elliott (1893); English edition with Kerckring commentary, University of California Libraries",
+    "source": "https://archive.org/details/triumphalchariot00basirich",
+    "rights": "Public domain in the USA. Also public domain in Canada: 1893 historical English edition; editor Waite died 1942, Kerckring died 1693. University of California Libraries labels NOT_IN_COPYRIGHT.",
+    "url": "https://archive.org/download/triumphalchariot00basirich/triumphalchariot00basirich.pdf",
+    "sha256": "8c284f549815f62c1926fcbb4432cc3e464b448bc81a4fa100085557b95a1620",
+    "lane": "esotericism",
+    "tradition": "Alchemy"
   }
 ]
