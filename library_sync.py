@@ -152,7 +152,7 @@ def index_managed(row,file):
         for field in ('title','author','translator','language'):
             if norm(meta.get(field))!=norm(row.get(field)):
                 raise ValueError('Edition metadata changed; review its source first')
-        meta.update(tags=row['tags'])
+        meta.update(tags=row['tags'],edition=row.get('edition',meta['edition']))
         if row.get('related'):
             meta['related']=row['related']
     if not pages:
