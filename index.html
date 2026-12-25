@@ -32,7 +32,7 @@
 <div id="list"></div><button id="more" hidden>Show more</button>
 </section>
 <section id="reading" hidden>
-<nav><button id="back">← Library</button><button id="cite">Export citation</button><a id="download" download></a><a id="source" target="_blank" rel="noopener">Source ↗</a></nav>
+<nav id="reader-top"><button id="back">← Library</button><details id="reader-actions"><summary aria-label="Reader actions">Actions ⋯</summary><div class="reader-actions-panel"><button id="cite">Export citation</button><a id="download" download></a><a id="source" target="_blank" rel="noopener">Source ↗</a><div id="epub-actions"><button id="highlight">Highlight selection</button><button id="notes">Highlights</button></div></div></details></nav>
 <details><summary id="title"></summary><p id="info"></p></details>
 <div id="related"></div>
 <section id="pdf-dark" hidden aria-label="Dark PDF reader">
@@ -50,7 +50,6 @@
 </section>
 <nav id="controls">
 <button id="prev" aria-label="Previous EPUB section">←</button><select id="chapter" aria-label="Section"></select><button id="next" aria-label="Next EPUB section">→</button>
-<button id="highlight">Highlight selection</button><button id="notes">Highlights</button>
 </nav>
 <div id="saved" hidden></div>
 <div id="frame"></div>
