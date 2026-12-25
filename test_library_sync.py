@@ -7,6 +7,9 @@ from pathlib import Path
 import shutil
 import sqlite3
 import tempfile
+import threading
+import time
+from urllib.error import HTTPError
 import zipfile
 
 from library_sync import acquire, digest, import_private, initialize, read_catalog, sync_one
@@ -142,5 +145,56 @@ def check():
         print('Empty and existing Sol profiles, progressive incremental sync, private dedup/import/bundle and retained source tests passed')
 
 
+
+def check_parallel():
+    with tempfile.TemporaryDirectory() as temp:
+        root=Path(temp)
+        source=root/'source';source.mkdir()
+        index=source/'catalog.json'
+        entries=[]
+        files={}
+        for i in range(201,205):
+            book=source/f'{i}.epub'
+            make_epub(book,'Parallel reviewed fixture. '*8,edition=str(i))
+            files[str(i)]=book
+            entries.append(dict(id=str(i),format='epub',title='Reviewed fixture',
+                author='Fixture Author',translator='',language='en',sha256=digest(book),
+                rights='Public domain in the USA.',tags=[['Test','Parallel']]))
+        index.write_text(json.dumps(entries))
+        starts=[]
+        active=0
+        peak=0
+        guard=threading.Lock()
+
+        def fetch(row,path):
+            nonlocal active,peak
+            with guard:
+                starts.append(time.monotonic())
+                active+=1
+                peak=max(peak,active)
+            try:
+                time.sleep(1.2)
+                shutil.copyfile(files[row['id']],path)
+            finally:
+                with guard:
+                    active-=1
+
+        lib=root/'library'
+        assert sync(lib,index,fetch,workers=4)=={'downloaded':4}
+        assert len(starts)==4 and 1<peak<=4
+        assert all(b-a>=0.95 for a,b in zip(starts,starts[1:]))
+        assert sync(lib,index,lambda *_: (_ for _ in ()).throw(AssertionError('unexpected refetch')),workers=4)=={'cached':4}
+        assert len(read_catalog(lib))==4
+        rate_calls=[]
+        def rate_limited(row,path):
+            rate_calls.append(row['id'])
+            raise HTTPError('https://gutenberg.pglaf.org/',429,'Too Many Requests',{'Retry-After':'30'},None)
+        assert sync(root/'limited',index,rate_limited,workers=4)=={'failed':1}
+        assert len(rate_calls)==1 and len(read_catalog(root/'limited'))==0
+        print('Parallel acquisition, pacing, cache reuse and 429 cancellation passed')
+
+
 if __name__=='__main__':
     check()
+
+    check_parallel()
