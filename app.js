@@ -15,15 +15,16 @@ function closeMenu(restore=false){
   rail.classList.remove('expanded');menu.setAttribute('aria-expanded','false');backdrop.hidden=true;
   document.body.classList.remove('drawer-open');main.inert=false;menu.inert=false;
   rail.inert=mobile.matches;
-  rail.removeAttribute('role');rail.removeAttribute('aria-modal');
+  rail.removeAttribute('role');rail.removeAttribute('aria-modal');rail.removeAttribute('tabindex');
   if(restore&&wasOpen&&mobile.matches)requestAnimationFrame(()=>menu.focus({preventScroll:true}))
 }
 function openMenu(){
   if(!mobile.matches||rail.classList.contains('expanded'))return;
   rail.classList.add('expanded');menu.setAttribute('aria-expanded','true');backdrop.hidden=false;
   document.body.classList.add('drawer-open');main.inert=true;menu.inert=true;rail.inert=false;
-  rail.setAttribute('role','dialog');rail.setAttribute('aria-modal','true');
-  requestAnimationFrame(()=>{if(rail.classList.contains('expanded'))drawerClose.focus({preventScroll:true})})
+  rail.setAttribute('role','dialog');rail.setAttribute('aria-modal','true');rail.tabIndex=-1;
+  const focusDrawer=()=>{if(rail.classList.contains('expanded')&&!rail.contains(document.activeElement)){drawerClose.focus({preventScroll:true});if(!rail.contains(document.activeElement))rail.focus({preventScroll:true})}};
+  requestAnimationFrame(focusDrawer);setTimeout(focusDrawer,220)
 }
 menu.onclick=openMenu;drawerClose.onclick=()=>closeMenu(true);backdrop.onclick=()=>closeMenu(true);
 mobile.addEventListener('change',()=>closeMenu());closeMenu();
@@ -33,6 +34,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='Tab'){
     const items=[...rail.querySelectorAll('button:not(:disabled),a[href]')].filter(el=>el.getClientRects().length);
     if(!items.length)return;
+    if(!items.includes(document.activeElement)){e.preventDefault();(e.shiftKey?items.at(-1):items[0]).focus();return}
     if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1).focus()}
     else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0].focus()}
   }
