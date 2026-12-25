@@ -156,7 +156,7 @@ function openBook(b,n){
   }
   $('saved').hidden=true;
   $('reading').dataset.pageTheme=pageTheme();
-  $('controls').hidden=b.format==='pdf';
+  $('controls').hidden=b.format==='pdf';\n  $('epub-actions').hidden=b.format==='pdf';$('reader-actions').open=false;
   if(b.format==='epub') $('chapter').replaceChildren(...b.parts.map((_,i)=>
     new Option((i+1)+' / '+b.parts.length+(b.headings?.[i]?' · '+b.headings[i]:''),i)));
   const remembered=localStorage.getItem('position:'+b.id);
