@@ -154,7 +154,8 @@ def check():
             assert status == 303 and headers['Location'] == '/'
             assert (data/'v1.0.0'/'books'/'pdf.pdf').is_file()
             assert not (data/'v1.0.0'/'not-a-book.py').exists()
-            assert b'reader-appearance' in request('/')[2]
+            assert b'shelf-nav' in request('/')[2] and b'reader-appearance' not in request('/')[2]
+            assert b"const pageTheme=()=> 'dark'" in request('/app.js')[2]
             assert request('/icon.svg')[2] == (shell/'icon.svg').read_bytes()
             assert request('/file/pdf',headers={})[0] == 403
             assert request('/file/pdf')[2] == (source/'books'/'pdf.pdf').read_bytes()
