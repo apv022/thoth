@@ -1,0 +1,12 @@
+/library/local/
+__pycache__/
+/Thoth*.zip*
+/library/
+/Thoth*.zip*
+*.sqlite
+*.sqlite3
+*.db
+.env
+.env.*
+*.pem
+*.key
