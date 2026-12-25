@@ -1017,5 +1017,50 @@
     "lane": "religion",
     "sha256": "846f65a6ae09603c365b72805677dfb106d6d2a01598370e88a3c96e61e25d0e",
     "related": ""
+  },
+  {
+    "id": "psychological_types",
+    "title": "Psychological Types; or, The Psychology of Individuation",
+    "author": "C. G. Jung",
+    "translator": "H. Godwin Baynes",
+    "language": "en",
+    "date": "1923",
+    "edition": "London: Kegan Paul, Trench, Trubner; New York: Harcourt, Brace; 1923 translation as identified by source catalogue and DPLA",
+    "source": "https://archive.org/details/psychological_types",
+    "rights": "Public domain in the USA. First English translation published 1923; Jung died 1961 and Baynes died 1943, public domain in Canada under pre-2022 term. DPLA marks the historical 1923 edition PDM.",
+    "url": "https://archive.org/download/psychological_types/psychological_types_text.pdf",
+    "sha256": "430cabfa68483094be29df2e4b0c0f772f7bbfe5b4ce0968d7b4db1cf69c03b6",
+    "lane": "philosophy",
+    "tradition": "Jung"
+  },
+  {
+    "id": "psychologyofdeme00junguoft",
+    "title": "The Psychology of Dementia Praecox",
+    "author": "C. G. Jung",
+    "translator": "Frederick Peterson; A. A. Brill",
+    "language": "en",
+    "date": "1909",
+    "edition": "New York: Journal of Nervous and Mental Disease Publishing Company, 1909 authorized translation and introduction; historic clinical terminology",
+    "source": "https://archive.org/details/psychologyofdeme00junguoft",
+    "rights": "Public domain in the USA. Printed and copyrighted 1909; Jung died 1961, Peterson 1938, Brill 1948; copyright expired in Canada before the 2022 extension.",
+    "url": "https://archive.org/download/psychologyofdeme00junguoft/psychologyofdeme00junguoft.pdf",
+    "sha256": "e3a52ed498b1dea40141ac6ae3fd3bf6b75cd9e1cb6f9bf639a152a3084413be",
+    "lane": "philosophy",
+    "tradition": "Jung"
+  },
+  {
+    "id": "cu31924012366021",
+    "title": "Splendor Solis · Alchemical Treatises of Solomon Trismosin (1920 illustrated English edition)",
+    "author": "Solomon Trismosin (attributed)",
+    "translator": "J.K. (attributed Julius Kohn)",
+    "language": "en",
+    "date": "1920",
+    "edition": "London: Kegan Paul, Trench, Trubner. Cornell University Library scan, 156 PDF pages, seven treatises, 22 allegorical plates from Harley MS 3469; historic monochrome reproduction, introduction and notes by J.K.",
+    "source": "https://archive.org/details/cu31924012366021",
+    "rights": "Public domain in the USA. 1920 publication; Cornell scan states no known U.S. restrictions. Wellcome records anonymous publication (https://wellcomecollection.org/works/qwhc3byd) and dates attributed Julius Kohn to 1934 (https://wellcomecollection.org/works/w6wyf6p8); Canadian pre-extension term expired.",
+    "url": "https://archive.org/download/cu31924012366021/cu31924012366021.pdf",
+    "sha256": "884aec62a568d55b9577d43bcad29c4b8d2cd41589fac5df9b3d3704aa64ef34",
+    "lane": "esotericism",
+    "tradition": "Alchemy"
   }
 ]
