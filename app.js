@@ -19,7 +19,7 @@ function closeMenu(restore=false){
   if(restore&&wasOpen&&mobile.matches)requestAnimationFrame(()=>menu.focus({preventScroll:true}))
 }
 function openMenu(){
-  if(!mobile.matches||rail.classList.contains('expanded'))return;
+  if(immersion||!mobile.matches||rail.classList.contains('expanded'))return;
   rail.classList.add('expanded');menu.setAttribute('aria-expanded','true');backdrop.hidden=false;
   document.body.classList.add('drawer-open');main.inert=true;menu.inert=true;rail.inert=false;
   rail.setAttribute('role','dialog');rail.setAttribute('aria-modal','true');rail.tabIndex=-1;
@@ -39,6 +39,105 @@ document.addEventListener('keydown',e=>{
     else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0].focus()}
   }
 });
+// Keep the same document, selection and zoom. A text range follows reflow
+// across widths, while an image position scales with the rendered PDF.
+const reader=$('reading'), fullscreen=$('fullscreen');
+let immersion=null;
+function readingPoint(){
+  const d=frame?.contentDocument;
+  if(d){
+    const scroller=d.scrollingElement;
+    if(!scroller)return null;
+    const x=scroller.clientWidth/2,y=16;
+    const caret=d.caretPositionFromPoint?.(x,y);
+    let range;
+    if(caret){
+      range=d.createRange();range.setStart(caret.offsetNode,caret.offset);range.collapse(true);
+    }else range=d.caretRangeFromPoint?.(x,y);
+    const top=range?.getClientRects()[0]?.top;
+    const offset=scroller.scrollTop;
+    return ()=>{
+      const moved=range?.getClientRects()[0]?.top;
+      scroller.scrollTop=offset && Number.isFinite(moved-top)?scroller.scrollTop+moved-top:offset;
+    };
+  }
+  const text=$('pdf-text');
+  if(text.open){
+    const y=immersion?text.scrollTop:Math.max(0,-text.getBoundingClientRect().top);
+    return ()=>{
+      if(immersion)text.scrollTop=y;
+      else if(y>0)window.scrollBy(0,text.getBoundingClientRect().top+y);
+    };
+  }
+  const viewport=$('pdf-viewport'), image=viewport.firstElementChild;
+  if(!image||!image.offsetWidth)return null;
+  const x=viewport.scrollLeft/image.offsetWidth;
+  const y=(immersion?viewport.scrollTop:Math.max(0,-image.getBoundingClientRect().top))/image.offsetWidth;
+  return ()=>{
+    viewport.scrollLeft=x*image.offsetWidth;
+    if(immersion)viewport.scrollTop=y*image.offsetWidth;
+    else if(y>0)window.scrollBy(0,image.getBoundingClientRect().top+y*image.offsetWidth);
+  };
+}
+function readingSurface(){
+  return frame?.contentDocument||($('pdf-text').open?$('pdf-text'):$('pdf-viewport').firstElementChild);
+}
+function readingOffset(surface){
+  if(surface===$('pdf-text'))return surface.scrollTop;
+  return (surface?.scrollingElement||$('pdf-viewport')).scrollTop;
+}
+function setImmersive(active){
+  document.documentElement.classList.toggle('immersive',active);
+  fullscreen.title=active?'Exit fullscreen':'Enter fullscreen';
+  fullscreen.setAttribute('aria-label',fullscreen.title);
+  fullscreen.focus({preventScroll:true});
+}
+async function leaveFullscreen(fromBack=false){
+  if(!immersion)return;
+  const previous=immersion, restore=readingPoint();
+  const surface=readingSurface();
+  const unchanged=previous.surface===surface && previous.top===readingOffset(surface)
+    && previous.pan===$('pdf-viewport').scrollLeft;
+  immersion=null;
+  if(document.fullscreenElement===reader)await document.exitFullscreen().catch(()=>{});
+  setImmersive(false);
+  window.scrollTo(0,previous.scroll);
+  if(unchanged){
+    if(frame?.contentDocument?.scrollingElement)frame.contentDocument.scrollingElement.scrollTop=previous.offset;
+    else $('pdf-viewport').scrollLeft=previous.left;
+  }else restore?.();
+  if(!fromBack&&history.state?.thothFullscreen&&previous.entry===history.length){
+    window.addEventListener('popstate',()=>setTimeout(()=>{history.scrollRestoration=previous.scrollRestoration},0),{once:true});
+    history.back();
+  }else if(previous.scrollRestoration)history.scrollRestoration=previous.scrollRestoration;
+}
+fullscreen.onclick=async()=>{
+  if(immersion)return leaveFullscreen();
+  const restore=readingPoint();
+  const session=immersion={scroll:window.scrollY,left:$('pdf-viewport').scrollLeft,
+    surface:readingSurface(),
+    offset:frame?.contentDocument?.scrollingElement?.scrollTop};
+  try{
+    session.scrollRestoration=history.scrollRestoration;
+    history.scrollRestoration='manual';
+    history.pushState({thothFullscreen:true},'');
+    session.entry=history.length;
+  }catch{/* Embedded hosts may restrict history. */}
+  setImmersive(true);
+  restore?.();
+  session.pan=$('pdf-viewport').scrollLeft;
+  session.top=readingOffset(session.surface);
+  if(document.fullscreenEnabled && reader.requestFullscreen){
+    try{
+      await reader.requestFullscreen({navigationUI:'hide'});
+      if(!immersion&&document.fullscreenElement===reader)await document.exitFullscreen();
+    }catch{/* Keep the in-app view when the host rejects native fullscreen. */}
+  }
+};
+document.addEventListener('fullscreenchange',()=>{
+  if(!document.fullscreenElement)leaveFullscreen();
+});
+window.addEventListener('popstate',()=>leaveFullscreen(true));
 function selectedText(d){return Boolean(d.getSelection()?.toString().trim())}
 function interactive(target){return Boolean(target?.closest?.('input,textarea,select,button,a,summary,[contenteditable]:not([contenteditable="false"]),[role="textbox"]'))}
 function turn(delta){
@@ -47,6 +146,7 @@ function turn(delta){
   go(n)
 }
 function keys(e){
+  if(immersion&&e.key==='Escape'){e.preventDefault();leaveFullscreen();return}
   if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"]')||selectedText(e.target?.ownerDocument||document)||selectedText(document)|| (frame&&selectedText(frame.contentDocument)))return;
   if(!['ArrowLeft','ArrowRight'].includes(e.key)||$('reading').hidden||rail.classList.contains('expanded'))return;
   e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)
@@ -56,12 +156,12 @@ function swipeEvents(d,chapter=false){
   let start=null;
   const cancel=()=>{start=null};
   d.addEventListener('touchstart',e=>{
-    cancel();if(!mobile.matches||e.touches.length!==1||selectedText(d)||(window.visualViewport?.scale||1)>1.01)return;
-    const t=e.touches[0], drawer=rail.classList.contains('expanded'), edge=t.clientX+(chapter?(frame?.getBoundingClientRect().left||0):0)<=24;
+    cancel();if((!mobile.matches&&!immersion)||e.touches.length!==1||selectedText(d)||(window.visualViewport?.scale||1)>1.01)return;
+    const t=e.touches[0], drawer=rail.classList.contains('expanded'), edge=!immersion&&t.clientX+(chapter?(frame?.getBoundingClientRect().left||0):0)<=24;
     if(!drawer&&!edge&&interactive(e.target))return;
-    const onReader=chapter||Boolean(e.target.closest?.('#pdf-viewport'));
+    const text=chapter||Boolean(e.target.closest?.('#pdf-text-body'));
     // Horizontal panning at PDF magnification must not turn a page.
-    if(!drawer&&!edge&&(!onReader||(!chapter&&$('pdf-zoom').value!=='100')))return;
+    if(!drawer&&!edge&&!text&&(!e.target.closest?.('#pdf-viewport')||$('pdf-zoom').value!=='100'))return;
     start={x:t.clientX,y:t.clientY,id:t.identifier,at:Date.now(),kind:drawer?'drawer':edge?'edge':'page'}
   },{passive:true});
   d.addEventListener('touchmove',e=>{if(e.touches.length!==1||(window.visualViewport?.scale||1)>1.01)cancel()},{passive:true});
@@ -236,7 +336,8 @@ function showDarkPdf(){
   $('pdf-prev').disabled=page===1;
   $('pdf-next').disabled=page===book.parts.length;
   $('pdf-original').href='/file/'+id+'#page='+page;
-  $('pdf-text').open=false;
+  if(!immersion)$('pdf-text').open=false;
+  $('pdf-text').scrollTop=0;
   $('pdf-text-body').textContent='';
   $('pdf-status').textContent='Rendering page '+page+'…';
   const image=new Image();
@@ -263,6 +364,7 @@ function showDarkPdf(){
       if(generation===pdfGeneration)target.textContent='No indexed text for this page.';
     }
   };
+  if($('pdf-text').open)$('pdf-text').ontoggle();
 }
 $('pdf-prev').onclick=()=>go(part-1);
 $('pdf-next').onclick=()=>go(part+1);

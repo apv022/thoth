@@ -86,6 +86,7 @@ iframe.thoth-epub:not([data-ready]){visibility:hidden}
 #epub-actions{display:grid;gap:.4rem}
 #controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:.45rem;max-width:36rem}
 #controls button{width:44px;padding:0}
+#controls>*{height:44px;padding-block:0}
 #chapter{width:100%;max-width:none;min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:959px){
   body:has(#reading[hidden]){touch-action:pan-y pinch-zoom}
@@ -97,3 +98,30 @@ iframe.thoth-epub:not([data-ready]){visibility:hidden}
 
 #swipe-edge{display:none}
 @media(max-width:959px){#swipe-edge{display:block;position:fixed;inset:0 auto 0 0;width:18px;z-index:18;touch-action:pan-y pinch-zoom}body.drawer-open #swipe-edge{display:none}}
+
+#fullscreen svg{pointer-events:none}
+#fullscreen{touch-action:manipulation;display:grid;place-items:center;width:44px;height:44px;margin-left:auto;padding:0}
+#fullscreen path:last-child,.immersive #fullscreen path:first-child{display:none}
+.immersive #fullscreen path:last-child{display:block}
+html.immersive{overflow:hidden;overscroll-behavior:none}
+.immersive :is(.skip-link,#library-sidebar,#swipe-edge,#menu-toggle,#back,#reader-actions,#related,#saved,#pdf-original),
+.immersive #reading>details,.immersive #pdf-dark :is(label,details:not([open])),.immersive #pdf-status:empty{display:none}
+.immersive #reading{
+  position:fixed;inset:0;z-index:40;height:100vh;height:100dvh;background:#171a1d;
+  padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+  display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:minmax(0,1fr) auto auto;gap:4px;
+}
+.immersive #reader-top,.immersive #pdf-dark{display:contents}
+.immersive #fullscreen{grid-area:3/2;align-self:center}
+.immersive :is(#controls,#pdf-dark nav){grid-area:3/1;min-width:0;margin:0 auto;width:100%;max-width:32rem;gap:4px;flex-wrap:nowrap;justify-content:center}
+.immersive #reading :is(button,select,input){height:44px;padding:0 6px;background:transparent;border-color:transparent}
+.immersive #reading button{width:44px;flex:none}
+.immersive #reading button:hover{background:var(--thoth-hover)}
+.immersive #pdf-count{white-space:nowrap;font-size:.85rem;color:var(--thoth-muted)}
+.immersive #pdf-page{width:4.5em}
+.immersive #pdf-zoom{max-width:7em}
+.immersive #pdf-status{grid-area:2/1/3/-1;margin:0;font-size:.85rem}
+.immersive :is(#frame,#pdf-viewport,#pdf-text){grid-area:1/1/2/-1;min-height:0;min-width:0;overscroll-behavior:contain}
+.immersive #frame:empty,.immersive #pdf-dark:has(#pdf-text[open]) #pdf-viewport{display:none}
+.immersive #pdf-text{overflow:auto;touch-action:pan-y pinch-zoom}
+.immersive #reading iframe{display:block;margin:0;border:none;width:100%;height:100%}

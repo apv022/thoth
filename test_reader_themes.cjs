@@ -12,6 +12,7 @@ const path=require('node:path');
       const swipe=async(x,y,dx,dy=0)=>{
         await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
         for(let i=1;i<=5;i++)await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*i/5,y:y+dy*i/5}]});
+        await page.waitForTimeout(120); // Lift without flinging. Chromium consumes the next tap to stop a fling.
         await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
       };
       const errors=[];
@@ -96,6 +97,67 @@ const path=require('node:path');
         await epub.getByText('Second chapter').waitFor();
       }
       assert.equal(await theme(),'dark');
+      const mobile=label==='mobile';
+      const activate=button=>mobile?button.tap():button.click();
+      const enter=async()=>{
+        await activate(page.getByRole('button',{name:'Enter fullscreen'}));
+        await page.getByRole('button',{name:'Exit fullscreen'}).waitFor();
+        if(!mobile)await page.waitForFunction(()=>document.fullscreenElement?.id==='reading');
+        for(const id of ['library-sidebar','menu-toggle','reader-actions','back','title','swipe-edge']){
+          assert.equal(await page.locator('#'+id).isVisible(),false,id);
+        }
+      };
+      const exited=async()=>{
+        await page.waitForFunction(()=>!document.fullscreenElement&&!history.state?.thothFullscreen&&!document.documentElement.classList.contains('immersive'));
+        assert.ok(await page.locator('#back').isVisible());
+      };
+      const fits=async selector=>{
+        const rect=await page.locator(selector).boundingBox();
+        const {width,height}=page.viewportSize();
+        assert.ok(rect&&rect.x>=0&&rect.y>=0&&rect.x+rect.width<=width+1&&rect.y+rect.height<=height+1,selector+JSON.stringify(rect));
+      };
+      if(mobile)await page.evaluate(()=>Object.defineProperty(document,'fullscreenEnabled',{value:false}));
+      await page.waitForFunction(()=>document.querySelector('iframe')?.dataset.ready==='');
+      const offset=()=>epub.locator('html').evaluate(el=>el.scrollTop);
+      await epub.locator('html').evaluate(el=>el.scrollTop=420);
+      assert.equal(await offset(),420);
+      await enter();
+      for(const selector of ['iframe','#prev','#chapter','#next','#fullscreen'])await fits(selector);
+      assert.ok(await offset()>0);
+      await epub.locator('p').nth(10).evaluate(el=>el.ownerDocument.getSelection().selectAllChildren(el));
+      await page.keyboard.press('ArrowLeft');
+      assert.equal(await page.locator('#chapter').inputValue(),'1');
+      await epub.locator('html').evaluate(el=>el.ownerDocument.getSelection().removeAllRanges());
+      if(process.env.THOTH_TEST_SCREENSHOTS)await page.screenshot({path:path.join(process.env.THOTH_TEST_SCREENSHOTS,label+'-fullscreen.png')});
+      if(mobile){
+        const pinch=async distance=>client.send('Input.dispatchTouchEvent',{
+          type:distance===0?'touchEnd':distance===30?'touchStart':'touchMove',
+          touchPoints:distance?[{id:1,x:190-distance,y:300},{id:2,x:190+distance,y:300}]:[]
+        });
+        for(const distance of [30,50,75,100,125,0])await pinch(distance);
+        await page.waitForFunction(()=>visualViewport.scale>1);
+        assert.equal(await page.locator('#chapter').inputValue(),'1');
+        await client.send('Emulation.setPageScaleFactor',{pageScaleFactor:1});
+        await page.setViewportSize({width:844,height:390});
+        await fits('iframe');await fits('#fullscreen');
+        await page.setViewportSize(viewport);
+        await page.goBack();
+      }else{
+        await epub.locator('body').evaluate(el=>el.ownerDocument.defaultView.focus());
+        await page.keyboard.press('Escape');
+      }
+      await exited();
+      assert.equal(await offset(),420);
+      await enter();
+      if(mobile)await swipe(80,120,180);
+      else await page.keyboard.press('ArrowLeft');
+      await text.waitFor();
+      await activate(page.locator('#fullscreen'));
+      await exited();
+      assert.equal(await page.locator('#chapter').inputValue(),'0');
+      await page.reload();
+      await page.locator('#list').getByRole('button',{name:'Fixture EPUB'}).click();
+      await text.waitFor();
       await page.reload();
       await page.locator('#list').getByRole('button',{name:'Fixture PDF'}).click();
       assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('thoth-recent')).includes('epub')));
@@ -111,7 +173,26 @@ const path=require('node:path');
       if(process.env.THOTH_TEST_SCREENSHOTS)await page.screenshot({path:path.join(process.env.THOTH_TEST_SCREENSHOTS,label+'-text-pdf.png')});
       await page.getByText('Page text (when indexed)').click();
       await page.locator('#pdf-text-body').getByText('Text PDF',{exact:true}).waitFor();
-      await page.getByRole('button',{name:'Next PDF page'}).click();
+      if(mobile)await page.evaluate(()=>Object.defineProperty(document,'fullscreenEnabled',{value:false}));
+      await enter();
+      await fits('#pdf-text-body');
+      assert.equal(await image.isVisible(),false);
+      await activate(page.locator('#pdf-next'));
+      await page.getByText('No indexed text for this page.').waitFor();
+      await activate(page.locator('#pdf-prev'));
+      await page.locator('#pdf-text-body').getByText('Text PDF',{exact:true}).waitFor();
+      await activate(page.locator('#fullscreen'));
+      await exited();
+      await page.locator('#pdf-text summary').click();
+      await enter();
+      for(const selector of ['#pdf-viewport','#pdf-prev','#pdf-next','#pdf-page','#pdf-zoom','#fullscreen'])await fits(selector);
+      if(mobile)await swipe(300,130,-170);
+      else await page.keyboard.press('ArrowRight');
+      await rendered();
+      assert.equal(await image.getAttribute('alt'),'PDF page 2 of 2');
+      await activate(page.locator('#fullscreen'));
+      await exited();
+      assert.equal(await page.evaluate(()=>localStorage.getItem('position:pdf')),'1');
       await rendered();
       await page.locator('#pdf-page').focus();
       await page.keyboard.press('ArrowLeft'); // editing controls must not flip pages
@@ -141,8 +222,25 @@ const path=require('node:path');
       await page.emulateMedia({colorScheme:'light'});
       await rendered();
       assert.equal(await page.locator('#pdf-dark').isVisible(),true);
+      await enter();
+      if(mobile){
+        await page.setViewportSize({width:844,height:390});
+        await fits('#pdf-viewport');await fits('#fullscreen');
+        await swipe(450,130,170);
+        assert.equal(await page.locator('#pdf-page').inputValue(),'2');
+      }
+      await page.locator('#pdf-viewport').evaluate(el=>el.scrollTo(100,230));
+      await activate(page.locator('#fullscreen'));
+      await exited();
+      assert.equal(await page.locator('#pdf-zoom').inputValue(),'150');
+      assert.ok(await page.locator('#pdf-viewport').evaluate(el=>el.scrollLeft>0));
+      assert.ok(await page.evaluate(()=>window.scrollY>0));
+      await page.reload();
+      await page.locator('#list').getByRole('button',{name:'Fixture PDF'}).click();
+      await rendered();
+      assert.equal(await page.locator('#pdf-page').inputValue(),'2');
       assert.deepEqual(errors,[]);
-      console.log(label+': Sol staged EPUB contrast, navigation & highlights; text + scanned PDF previews, zoom, page text and original fallback passed');
+      console.log(label+': Fullscreen, resume, Sol staged EPUB contrast, navigation & highlights; text + scanned PDF previews, zoom, page text and original fallback passed');
       await page.close();
     }
   }finally{await browser.close()}

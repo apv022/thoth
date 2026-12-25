@@ -13,7 +13,7 @@ the library lives under the host's private Sol appdata (usually
 `library/local/books`. See [publication and rights](PUBLICATION.md) before redistributing files.
 There is no account, CDN or public service required to read cached books.
 
-## Install on a Sol host (v1.0.4)
+## Install on a Sol host (v1.0.5)
 
 On the computer where books should live, install and start Sol. You need Git, Python 3.11+
 with SQLite FTS5, and Poppler (`pdftotext` and `pdftoppm`) for PDFs. On Ubuntu,
@@ -63,7 +63,9 @@ The source ledger preserves the archive links; additional leads are in [the queu
 
 ### Reading room navigation
 
-Thoth 1.0.4 uses a black desktop category sidebar, per-category cached edition counts, a slide-in left mobile sidebar (open with the floating menu button or rightward edge swipe; close with the close button, backdrop, leftward swipe or Escape) and recent books saved only in the current browser. Selecting a shelf scopes metadata and full-text search before the result limit is applied. The app and reading pages always use dark mode, irrespective of the device preference. In the reader, arrow buttons, unmodified keyboard arrows, and horizontal mobile swipes move between PDF pages or EPUB spine sections (not artificial EPUB pages). Vertical scrolling, text selection and pinch/zoom remain available. The original PDF remains accessible for exact colors and native viewer tools. Your existing highlights, reading positions, private library and book files are preserved when upgrading.
+Choose **Enter fullscreen** beside Actions to hide the library and read with compact page controls. Use **Exit fullscreen** or Escape to return. Where native fullscreen is unavailable, the reader fills the available app window. To focus on indexed PDF text, expand **Page text** before entering fullscreen.
+
+Thoth 1.0.5 uses a black desktop category sidebar, per-category cached edition counts, a slide-in left mobile sidebar (open with the floating menu button or rightward edge swipe; close with the close button, backdrop, leftward swipe or Escape) and recent books saved only in the current browser. Selecting a shelf scopes metadata and full-text search before the result limit is applied. The app and reading pages always use dark mode, irrespective of the device preference. In the reader, arrow buttons, unmodified keyboard arrows, and horizontal mobile swipes move between PDF pages or EPUB spine sections (not artificial EPUB pages). Vertical scrolling, text selection and pinch/zoom remain available. The original PDF remains accessible for exact colors and native viewer tools. Your existing highlights, reading positions, private library and book files are preserved when upgrading.
 
 ### Jung and Hermetic alchemy editions
 
@@ -173,7 +175,7 @@ Run `python3 test_sol.py` on a Unix host to exercise the app's socket and caller
 
 ### Portable Sol installation
 
-See [the release guide](sol/RELEASE.md) for direct installation with Sol and first-run library import. To build your own portable directory and tarball run `python3 package_sol.py ../thoth` with a fresh destination, then `sol app install ../thoth`. The current app version is 1.0.4; data remains the separately pinned v1.0.0 ZIP format. Rebuilding the library changes the ZIP checksums; to use a rebuilt collection install directly from its checkout with `python3 install_sol.py`. No GitHub CLI is needed at runtime. The historical release filenames and checksums are not proof that release assets are currently available.
+See [the release guide](sol/RELEASE.md) for direct installation with Sol and first-run library import. To build your own portable directory and tarball run `python3 package_sol.py ../thoth` with a fresh destination, then `sol app install ../thoth`. The current app version is 1.0.5; data remains the separately pinned v1.0.0 ZIP format. Rebuilding the library changes the ZIP checksums; to use a rebuilt collection install directly from its checkout with `python3 install_sol.py`. No GitHub CLI is needed at runtime. The historical release filenames and checksums are not proof that release assets are currently available.
 
 Build application-only packages with `python3 package_sol.py /path/to/new/thoth`; do not publish personal or unverified book files.
 
