@@ -12,7 +12,7 @@ Clone the public source with `git clone https://github.com/apv022/thoth.git` and
 python3 thoth.py install
 ```
 
-This stages the reader immediately, then acquires the reviewed source catalog into the host's private Sol appdata. The initial full acquisition is about 2.2 GiB and may take a while; the reading room is usable progressively as books finish. Check rights for your jurisdiction before acquiring. No public Sol service is created. The source catalog is metadata, not redistributed books. Source outages, changed editions, checksum mismatches or rate limits remain pending rather than silently substituting content.
+This stages the reader immediately, then acquires the reviewed source catalog into the host's private Sol appdata. The initial full acquisition is several GiB and may take a while; the reading room is usable progressively as books finish. Check rights for your jurisdiction before acquiring. No public Sol service is created. The source catalog is metadata, not redistributed books. Source outages, changed editions, checksum mismatches or rate limits remain pending rather than silently substituting content.
 
 After updating the source checkout:
 
@@ -20,7 +20,19 @@ After updating the source checkout:
 python3 thoth.py update
 ```
 
-The same private library is reused. Every managed file is checked against its recorded checksum; only missing, corrupted or changed source revisions are fetched. Pinned scanned PDFs must match their reviewed SHA-256 exactly. Regenerated Gutenberg EPUBs must retain the previously reviewed ID, explicit U.S. public-domain statement, title, author, translator and language; the downloaded checksum and source catalog checksum are recorded separately. Existing archives, user-imported books and good cached editions are not removed. `--app-only` skips the bulk acquisition. A prior direct-install library path is retained; prior portable `v1.0.0`/selected caches are adopted in place.
+The same private library is reused. Every managed file is checked against its recorded checksum; only missing, corrupted or changed source revisions are fetched. Pinned scanned PDFs must match their reviewed SHA-256 exactly. Regenerated Gutenberg EPUBs must retain the previously reviewed ID, explicit U.S. public-domain statement, title, author, translator and language; the downloaded checksum and source catalog checksum are recorded separately. Existing archives, user-imported books and good cached editions are not removed. `--app-only` skips the bulk acquisition. `--shelf Sikh` limits acquisition to editions tagged with a matching category or tradition, while preserving every other cached and private book. A prior direct-install library path is retained; prior portable `v1.0.0`/selected caches are adopted in place.
+
+
+### Sikh collection
+The Sikh shelf includes all six volumes of Max Arthur Macauliffe's 1909 *The Sikh Religion* (historical English translations alongside biographies, not a complete English Guru Granth Sahib); 1899 Gurmukhi and 1927 Devanagari scripture witnesses; a 1925 original Punjabi play by Bhai Vir Singh; two Suraj Prakash manuscript witnesses; Cunningham's 1849 history and Trumpp's partial 1877 translation (historically contested). The manuscript witnesses and aged printed scans have uneven OCR, damaged or obscured pages and historical pagination; they are not a verified 1,430-ang modern edition. PDF images remain authoritative for the facsimiles. New scans carry checked edition evidence and pinned SHA-256 digests. The full modern English translation, a complete verified Gurmukhi digital edition, and several newer Bhai Vir Singh reprints remain rights/provenance review leads rather than automatic downloads.
+
+To install or update only this shelf:
+
+```sh
+python3 thoth.py update --shelf Sikh
+```
+
+The source ledger preserves the archive links; additional leads are in [the queue](queue.tsv). Copyright for the historical scans was reviewed using the original publication dates and creator dates, not the date supplied by an uploader. The Canadian term extension on 30 December 2022 did not revive already expired protection ([CIPO guide](https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/guide-copyright?wbdisable=true)). Exact modern translations, modern commentary and later re-editions require their own review.
 
 ### Private imports
 
