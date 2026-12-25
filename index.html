@@ -7,8 +7,10 @@
 <title>Thoth · Reading room</title>
 <link rel="stylesheet" href="/style.css">
 <a class="skip-link" href="#main">Skip to reading room</a>
-<header>
-<div class="sidebar-top"><strong class="brand"><img src="/icon.svg" alt="" width="36" height="36">Thoth</strong><button id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar-panel" aria-label="Toggle library menu">☰</button></div>
+<button id="menu-toggle" type="button" aria-expanded="false" aria-controls="library-sidebar" aria-label="Open library sidebar">☰</button>
+<div id="drawer-backdrop" hidden aria-hidden="true"></div>
+<header id="library-sidebar" aria-label="Library sidebar">
+<div class="sidebar-top"><strong class="brand"><img src="/icon.svg" alt="" width="36" height="36">Thoth</strong><button id="menu-close" type="button" aria-label="Close library sidebar">×</button></div>
 <div id="sidebar-panel"><nav id="shelf-nav" aria-label="Library categories"></nav>
 <h2 class="rail-label">Recent reading</h2><nav id="recent-nav" aria-label="Recently opened books"></nav>
 <div id="sidebar-tools"><a href="/queue.tsv" download>Acquisition queue ↓</a></div>
@@ -47,7 +49,7 @@
 <details id="pdf-text"><summary>Page text (when indexed)</summary><pre id="pdf-text-body"></pre></details>
 </section>
 <nav id="controls">
-<button id="prev">←</button><select id="chapter" aria-label="Section"></select><button id="next">→</button>
+<button id="prev" aria-label="Previous EPUB section">←</button><select id="chapter" aria-label="Section"></select><button id="next" aria-label="Next EPUB section">→</button>
 <button id="highlight">Highlight selection</button><button id="notes">Highlights</button>
 </nav>
 <div id="saved" hidden></div>
