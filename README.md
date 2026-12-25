@@ -13,7 +13,7 @@ the library lives under the host's private Sol appdata (usually
 `library/local/books`. See [publication and rights](PUBLICATION.md) before redistributing files.
 There is no account, CDN or public service required to read cached books.
 
-## Install on a Sol host (v1.0.2)
+## Install on a Sol host (v1.0.3)
 
 On the computer where books should live, install and start Sol. You need Git, Python 3.11+
 with SQLite FTS5, and Poppler (`pdftotext` and `pdftoppm`) for PDFs. On Ubuntu,
@@ -60,6 +60,10 @@ python3 thoth.py update --shelf Sikh
 
 The source ledger preserves the archive links; additional leads are in [the queue](queue.tsv). Copyright for the historical scans was reviewed using the original publication dates and creator dates, not the date supplied by an uploader. The Canadian term extension on 30 December 2022 did not revive already expired protection ([CIPO guide](https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/guide-copyright?wbdisable=true)). Exact modern translations, modern commentary and later re-editions require their own review.
 
+
+### Reading room navigation
+
+Thoth 1.0.3 uses a black desktop category sidebar, per-category cached edition counts, a mobile expandable menu and recent books saved only in the current browser. Selecting a shelf scopes metadata and full-text search before the result limit is applied. The app's dark/light/system appearance is separate from the actual reader page theme. Your existing highlights, reading positions, private library and book files are preserved when upgrading.
 
 ### Jung and Hermetic alchemy editions
 
@@ -169,7 +173,7 @@ Run `python3 test_sol.py` on a Unix host to exercise the app's socket and caller
 
 ### Portable Sol installation
 
-See [the release guide](sol/RELEASE.md) for direct installation with Sol and first-run library import. To build your own portable directory and tarball run `python3 package_sol.py ../thoth` with a fresh destination, then `sol app install ../thoth`. The current app version is 1.0.2; data remains the separately pinned v1.0.0 ZIP format. Rebuilding the library changes the ZIP checksums; to use a rebuilt collection install directly from its checkout with `python3 install_sol.py`. No GitHub CLI is needed at runtime. The historical release filenames and checksums are not proof that release assets are currently available.
+See [the release guide](sol/RELEASE.md) for direct installation with Sol and first-run library import. To build your own portable directory and tarball run `python3 package_sol.py ../thoth` with a fresh destination, then `sol app install ../thoth`. The current app version is 1.0.3; data remains the separately pinned v1.0.0 ZIP format. Rebuilding the library changes the ZIP checksums; to use a rebuilt collection install directly from its checkout with `python3 install_sol.py`. No GitHub CLI is needed at runtime. The historical release filenames and checksums are not proof that release assets are currently available.
 
 Build application-only packages with `python3 package_sol.py /path/to/new/thoth`; do not publish personal or unverified book files.
 
