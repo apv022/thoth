@@ -23,7 +23,7 @@ required. Run this as the same OS user who owns the running Sol node:
 ```sh
 git clone https://github.com/apv022/thoth.git
 cd thoth
-python3 thoth.py install
+python3 thoth.py install --app-only
 ```
 
 Check `sol apps` on the host. If the host has a desktop browser, `sol open thoth` opens the
@@ -31,16 +31,17 @@ local app. From a separate device paired to the same Sol identity, choose **Apps
 and its host location. Paired access needs a Sol version supporting `paired_ui` and a reachable
 host; it does not download the whole library onto the phone or publish a public service.
 
-This stages the reader immediately, then acquires the reviewed source catalog into the host's private Sol appdata. The initial full acquisition is several GiB and may take a while; the reading room is usable progressively as books finish. Check rights for your jurisdiction before acquiring. No public Sol service is created. The source catalog is metadata, not redistributed books. Source outages, changed editions, checksum mismatches or rate limits remain pending rather than silently substituting content.
+For a first read, choose **Get books**, find one EPUB and check the rights in your jurisdiction before downloading it. Open the cached edition and search for a phrase with **Search inside books**. You can also [import your own book](#private-imports). The command above stages the reader without downloading the collection.
 
-From the existing source checkout on the host, update the reader and acquire only missing or
-changed editions:
+### Optional full collection
+
+Run the following from the same checkout only if you want the full catalog. The first acquisition can transfer several GiB. Check local rights first. You can read as books arrive. Later runs acquire missing or changed editions.
 
 ```sh
 git pull --ff-only && python3 thoth.py update
 ```
 
-For a quick installation without the multi-GiB download, use `python3 thoth.py install --app-only`.
+To refresh just the reader, use `python3 thoth.py update --app-only`.
 For a focused shelf, use `python3 thoth.py update --shelf Sikh`; this retains other cached books.
 You can open the reading room while acquisition runs. If you stop it, rerun the update to resume.
 
