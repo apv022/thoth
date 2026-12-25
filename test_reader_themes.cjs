@@ -7,7 +7,13 @@ const path=require('node:path');
   const browser=await chromium.launch({executablePath:process.env.THOTH_TEST_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox']});
   try{
     for(const [label,viewport] of [['desktop',{width:1000,height:960}],['mobile',{width:390,height:844}]]){
-      const page=await browser.newPage({viewport,colorScheme:'dark'});
+      const page=await browser.newPage({viewport,colorScheme:'dark',hasTouch:label==='mobile',isMobile:label==='mobile'});
+      const client=await page.context().newCDPSession(page);
+      const swipe=async(x,y,dx,dy=0)=>{
+        await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+        for(let i=1;i<=5;i++)await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*i/5,y:y+dy*i/5}]});
+        await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      };
       const errors=[];
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto(process.argv[2]);
@@ -15,7 +21,22 @@ const path=require('node:path');
       await page.waitForFunction(()=>document.querySelector('header .brand img')?.naturalWidth>0);
       assert.equal(await page.locator('header .brand img').getAttribute('src'),'/icon.svg');
       const toggle=page.locator('#menu-toggle');
-      if(label==='mobile')await toggle.click();
+      if(label==='mobile'){
+        const rail=page.locator('#library-sidebar');
+        assert.equal(await rail.isVisible(),false);
+        await swipe(8,220,180);
+        await rail.waitFor({state:'visible'});
+        assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+        assert.equal(await page.locator('main').evaluate(el=>el.inert),true);
+        assert.equal(await page.locator('#menu-close').evaluate(el=>el===document.activeElement),true);
+        await swipe(210,200,-150);
+        await rail.waitFor({state:'hidden'});
+        await toggle.click();
+        await page.keyboard.press('Escape');
+        await rail.waitFor({state:'hidden'});
+        assert.equal(await toggle.evaluate(el=>el===document.activeElement),true);
+        await toggle.click();
+      }
       const sidebar=page.locator('header');
       assert.equal(await sidebar.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(7, 7, 7)');
       await page.locator('#shelf-nav [data-shelf="Esotericism"]').click();
@@ -53,6 +74,19 @@ const path=require('node:path');
       if(process.env.THOTH_TEST_SCREENSHOTS)await page.screenshot({path:path.join(process.env.THOTH_TEST_SCREENSHOTS,label+'-epub.png')});
       await epub.getByRole('link',{name:'Next in book'}).click();
       await epub.getByText('Second chapter').waitFor();
+      await page.locator('#prev').click();
+      await text.waitFor();
+      await epub.locator('body').evaluate(el=>el.ownerDocument.defaultView.focus());
+      await page.keyboard.press('ArrowRight');
+      await epub.getByText('Second chapter').waitFor();
+      if(label==='mobile'){
+        const b=await page.locator('#frame iframe').boundingBox();
+        await swipe(b.x+b.width*.25,b.y+Math.min(140,b.height*.3),b.width*.5);
+        await text.waitFor();
+        const b2=await page.locator('#frame iframe').boundingBox();
+        await swipe(b2.x+b2.width*.75,b2.y+Math.min(140,b2.height*.3),-b2.width*.5);
+        await epub.getByText('Second chapter').waitFor();
+      }
       assert.equal(await theme(),'dark');
       await page.reload();
       await page.locator('#list').getByRole('button',{name:'Fixture PDF'}).click();
@@ -71,9 +105,27 @@ const path=require('node:path');
       await page.locator('#pdf-text-body').getByText('Text PDF',{exact:true}).waitFor();
       await page.getByRole('button',{name:'Next PDF page'}).click();
       await rendered();
+      await page.locator('#pdf-page').focus();
+      await page.keyboard.press('ArrowLeft'); // editing controls must not flip pages
+      assert.equal(await image.getAttribute('alt'),'PDF page 2 of 2');
+      await page.locator('#pdf-page').blur();
+      await page.keyboard.press('ArrowLeft');
+      await rendered();
+      assert.equal(await image.getAttribute('alt'),'PDF page 1 of 2');
+      if(label==='mobile'){
+        await image.scrollIntoViewIfNeeded();
+        const box=await image.boundingBox();
+        const y=Math.max(90,Math.min(viewport.height-100,box.y+120));
+        await swipe(box.x+box.width*.75,y,-box.width*.5);
+        await rendered();
+      }else{
+        await page.keyboard.press('ArrowRight');
+        await rendered();
+      }
       assert.equal(await image.getAttribute('alt'),'PDF page 2 of 2');
       if(process.env.THOTH_TEST_SCREENSHOTS)await page.screenshot({path:path.join(process.env.THOTH_TEST_SCREENSHOTS,label+'-scan-pdf.png')});
       await page.locator('#pdf-zoom').selectOption('150');
+      assert.equal(await page.locator('#pdf-viewport').evaluate(el=>el.classList.contains('zoomed')),true);
       assert.equal(await page.locator('#pdf-viewport').evaluate(el=>el.style.getPropertyValue('--pdf-zoom')),'150%');
       assert.match(await page.getByRole('link',{name:/Open original PDF/}).getAttribute('href'),/#page=2$/);
       await page.emulateMedia({colorScheme:'dark'});
