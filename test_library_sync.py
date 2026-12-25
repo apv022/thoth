@@ -1,0 +1,139 @@
+"""Offline tests for incremental source acquisition and private imports."""
+import hashlib
+import sys
+import json
+import os
+from pathlib import Path
+import shutil
+import sqlite3
+import tempfile
+import zipfile
+
+from library_sync import acquire, digest, import_private, initialize, read_catalog, sync_one
+from private_book_import import import_bundle
+from test_reader_themes import fixture_pdf
+from thoth import choose_library, install_shell, sync
+
+
+def make_epub(path,text,title='Reviewed fixture',edition='123'):
+    with zipfile.ZipFile(path,'w') as z:
+        z.writestr('mimetype','application/epub+zip',compress_type=zipfile.ZIP_STORED)
+        z.writestr('META-INF/container.xml','''<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="content.opf"/></rootfiles></container>''')
+        z.writestr('content.opf',f'''<package xmlns="http://www.idpf.org/2007/opf">
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>{title}</dc:title><dc:creator>Fixture Author</dc:creator>
+<dc:language>en</dc:language><dc:date>1900-01-01</dc:date><dc:identifier>https://www.gutenberg.org/ebooks/{edition}</dc:identifier>
+<dc:rights>Public domain in the USA.</dc:rights></metadata><manifest><item id="one" href="first.xhtml"/></manifest>
+<spine><itemref idref="one"/></spine></package>''')
+        z.writestr('first.xhtml','<html><head></head><body><h1>Chapter one</h1><p>'+text+'</p></body></html>')
+
+
+def check():
+    with tempfile.TemporaryDirectory() as temp:
+        tmp=Path(temp)
+        sol_dir=tmp/'sol'
+        root,portable=choose_library(sol_dir)
+        assert root==sol_dir/'appdata/thoth/managed' and portable
+        initialize(root)
+        assert choose_library(sol_dir)==(root,True)
+        old_sol=tmp/'old-sol'
+        old=old_sol/'appdata/thoth/v1.0.0'
+        initialize(old)
+        assert choose_library(old_sol)==(old,True)
+        selected_sol=tmp/'selected-sol'
+        selected=selected_sol/'appdata/thoth/selected'
+        initialize(selected)
+        assert choose_library(selected_sol)==(selected,True)
+        direct_sol=tmp/'direct-sol'; marker=direct_sol/'apps/thoth/library-root'
+        marker.parent.mkdir(parents=True)
+        marker.write_text(str(old))
+        assert choose_library(direct_sol)==(old,False)
+        # Re-stage with a fake Sol CLI, while checking its actual install entry
+        # point and not touching a real Sol profile.
+        fake=tmp/'fakebin';fake.mkdir()
+        executable=fake/'sol'
+        executable.write_text('#!'+sys.executable+'\nimport json,pathlib,os,sys\nassert sys.argv[1:3]==["app","install"]\np=pathlib.Path(sys.argv[3]); assert json.loads((p/"app.json").read_text())["paired_ui"] is True\nout=pathlib.Path(os.environ["SOL_DIR"]); out.mkdir(parents=True,exist_ok=True); (out/"staged").write_text((p/"library-root").read_text() if (p/"library-root").exists() else "portable")\n')
+        executable.chmod(0o700)
+        path=os.environ['PATH'];os.environ['PATH']=str(fake)+os.pathsep+path
+        try:
+            install_shell(sol_dir,root,True)
+            assert (sol_dir/'staged').read_text()=='portable'
+            install_shell(direct_sol,old,False)
+            assert (direct_sol/'staged').read_text()==str(old)
+        finally:
+            os.environ['PATH']=path
+
+        first=tmp/'first.epub';second=tmp/'second.epub'
+        make_epub(first,'Original verified section. '*12)
+        make_epub(second,'Updated verified section. '*12)
+        row=dict(id='123',format='epub',title='Reviewed fixture',author='Fixture Author',
+                 translator='',language='en',sha256=digest(first),
+                 rights='Public domain in the USA.',tags=[['Test','Fixture']])
+        index=tmp/'catalog.json'
+        index.write_text(json.dumps([row]))
+        calls=[]
+        def fetch_first(r,path):
+            calls.append(r['id']);shutil.copyfile(first,path)
+        assert sync(root,index,fetch_first,pause=lambda _:None)=={'downloaded':1}
+        assert sync(root,index,fetch_first,pause=lambda _:None)=={'cached':1}
+        assert calls==['123']
+        # Imported owner-provided material remains local, and exact duplicates
+        # are not added twice even when presented with a different filename.
+        private=tmp/'private.epub';make_epub(private,'Owner provided original section. '*10,title='Owner fixture',edition='99')
+        i,added=import_private(root,private,{'title':'Private fixture','author':'Owner','source':'local provenance'})
+        assert i.startswith('local-') and added
+        duplicate=tmp/'duplicate.epub';shutil.copyfile(private,duplicate)
+        assert import_private(root,duplicate)==(i,False)
+        assert next(b for b in read_catalog(root) if b['id']==i)['source']==''
+        assert json.loads(index.read_text())==[row]
+        # Updated source digest refreshes only that edition.
+        row['sha256']=digest(second);index.write_text(json.dumps([row]))
+        def fetch_second(r,path):
+            calls.append(r['id']);shutil.copyfile(second,path)
+        assert sync(root,index,fetch_second,pause=lambda _:None)=={'downloaded':1}
+        assert sync(root,index,fetch_second,pause=lambda _:None)=={'cached':1}
+        assert calls==['123','123'] and len(read_catalog(root))==2
+        with sqlite3.connect(root/'search.db') as db:
+            body=db.execute('SELECT body FROM page WHERE book=?',('123',)).fetchone()[0]
+            assert 'Updated verified section' in body
+            assert db.execute('SELECT count(*) FROM page WHERE book=?',(i,)).fetchone()[0]>0
+        # An invalid source never replaces the previous verified edition.
+        row['sha256']='0'*64
+        def broken(r,path): path.write_bytes(b'not an EPUB')
+        try:sync_one(root,row,broken);raise AssertionError('invalid accepted')
+        except zipfile.BadZipFile:pass
+        assert digest(root/'books/123.epub')==digest(second)
+        # Individual portable acquisition uses the same managed source path.
+        row['sha256']=digest(second);index.write_text(json.dumps([row]))
+        d=tmp/'portable-data';d.mkdir()
+        acquired=acquire(d,'123',index,fetch_second)
+        assert acquired==d/'selected'
+        assert acquire(d,'123',index,fetch_second)==acquired
+        # Private bundle: verify all paths/digests, preserve original Markdown,
+        # and import synthetic PDF without touching public metadata.
+        pdf_bytes=fixture_pdf();original=b'Private original markdown\n'
+        manifest={'schema':'thoth-private-import-v1',
+                  'books':[{'path':'books/fixture.pdf','size':len(pdf_bytes),
+                    'sha256':hashlib.sha256(pdf_bytes).hexdigest(),'metadata':{'title':'Private PDF'}}],
+                  'sources':[{'path':'sources/original.md','size':len(original),
+                    'sha256':hashlib.sha256(original).hexdigest()}]}
+        bundle=tmp/'private.zip'
+        with zipfile.ZipFile(bundle,'w') as z:
+            z.writestr('manifest.json',json.dumps(manifest))
+            z.writestr('books/fixture.pdf',pdf_bytes);z.writestr('sources/original.md',original)
+        outcome=import_bundle(root,bundle)
+        assert len(outcome)==1 and outcome[0][1]
+        assert import_bundle(root,bundle)==[(outcome[0][0],False)]
+        retained=list((root/'import-sources').glob('*-original.md'))
+        assert len(retained)==1 and retained[0].read_bytes()==original
+        invalid=tmp/'invalid.zip'
+        with zipfile.ZipFile(invalid,'w') as z:
+            z.writestr('manifest.json',json.dumps(manifest))
+            z.writestr('books/fixture.pdf',b'corrupted');z.writestr('sources/original.md',original)
+        try:import_bundle(root,invalid);raise AssertionError('invalid bundle accepted')
+        except ValueError:pass
+        assert len(read_catalog(root))==3
+        print('Empty and existing Sol profiles, progressive incremental sync, private dedup/import/bundle and retained source tests passed')
+
+
+if __name__=='__main__':
+    check()
