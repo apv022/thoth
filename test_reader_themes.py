@@ -69,6 +69,11 @@ def check():
         folder=Path(tmp)
         data=folder/'data'
         fixtures(data)
+        from test_study import fixture
+        from study import validate
+        wireframes=fixture()
+        validate(wireframes,True)
+        (data/'wireframes.json').write_text(json.dumps(wireframes))
         shell=folder/'sol-app'
         shell.mkdir()
         stage(shell, portable=True)
@@ -90,6 +95,9 @@ def check():
                 result=(res.status,res.getheader('Content-Type'),res.read())
                 c.close()
                 return result
+            assert request('/wireframes.json',False)[0]==403
+            assert request('/%2e%2e/wireframes.json')[0]==404
+            assert request('/.research.json')[0]==404
             assert request('/pdf-page/pdf?page=1',False)[0]==403
             for n in range(1, 3):
                 status,mime,raw=request(f'/pdf-page/pdf?page={n}')

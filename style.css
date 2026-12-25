@@ -125,3 +125,5 @@ html.immersive{overflow:hidden;overscroll-behavior:none}
 .immersive #frame:empty,.immersive #pdf-dark:has(#pdf-text[open]) #pdf-viewport{display:none}
 .immersive #pdf-text{overflow:auto;touch-action:pan-y pinch-zoom}
 .immersive #reading iframe{display:block;margin:0;border:none;width:100%;height:100%}
+#study-link{display:flex;justify-content:space-between;text-decoration:none;font-weight:600;padding:.65rem .7rem;border:1px solid var(--thoth-line);border-radius:10px;font-size:.91rem}
+#study-link:hover{background:var(--thoth-hover)}

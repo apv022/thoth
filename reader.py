@@ -57,7 +57,19 @@ class Reader(BaseHTTPRequestHandler):
         if path == '/icon.svg':
             file = Path('icon.svg') if Path('icon.svg').is_file() else Path('sol/icon.svg')
             if not file.is_file(): return self.send_error(404)
-        elif path in ['/','/queue.tsv','/catalog.json','/app.js','/style.css','/epub-theme.css','/navigation.js']:
+        elif path == '/wireframes.json':
+            file=base/'wireframes.json'
+            if file.is_symlink() or not file.is_file() or file.stat().st_size>8*1024**2:
+                return self.send_error(404)
+            self.send_response(200)
+            self.send_header('Content-Type','application/json')
+            self.send_header('Cache-Control','private, no-store')
+            self.send_header('X-Content-Type-Options','nosniff')
+            raw=file.read_bytes()
+            self.send_header('Content-Length',str(len(raw)))
+            self.end_headers()
+            return self.wfile.write(raw)
+        elif path in ['/study.html','/study.css','/study.js','/','/queue.tsv','/catalog.json','/app.js','/style.css','/epub-theme.css','/navigation.js']:
             file=Path(path[1:] or 'index.html')
             if not file.is_file(): return self.send_error(404)
         elif path.startswith('/file/') and path[6:] in catalog:

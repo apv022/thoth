@@ -194,3 +194,19 @@ Thoth's application code is licensed under the [GNU Affero General Public Licens
 ## Collection selection
 
 The default acquisition catalog excludes works primarily devoted to Vodou/Voodoo, Vodun, Juju, Obeah, related ritual magic, general African history, African Christianity (including Ethiopian Christianity), and Rastafari. Ancient Egyptian religion and esotericism remain included, as do unrelated regional folktales and economics, philosophy and other books irrespective of author identity. The Ethiopian Christianity entry *Vida de Takla Haymanot* (Gutenberg 28692) was removed from the default catalog and source selection; no other title/tag matches were found. General U.S. Black social history, abolition histories and slavery autobiographies are outside this collection's reading scope. Twelve such works (including *Up from Slavery*, Gutenberg 2376) were removed from the default selection. Selection is by subject, not an author's background; works principally devoted to political economy or labor remain, as do unrelated philosophical and interdisciplinary titles. This is a catalog selection policy, not an instruction to delete or alter any user's existing or private books.
+
+## Study · Wireframes
+
+Open **Study · Wireframes** above the shelves in the desktop sidebar or phone drawer.
+The organizer is a separate dark reading view. It works with no internet once a local
+index is present. Use **Source index** for editions and **Citation** for passage links.
+Private study notes, bookmarks and progress stay in the current browser profile.
+
+```sh
+git pull --ff-only && python3 thoth.py update --app-only
+# Optional local refresh from a separate reviewed checkout
+python3 thoth.py update --app-only --study ../wireframes
+```
+
+See [Study and research workflow](STUDY.md) for draft previews, a standalone
+organizer, the JSON schema, bounded discovery and human review.

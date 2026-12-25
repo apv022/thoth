@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>Study · Wireframes</title>
+<link rel="stylesheet" href="study.css">
+<header><button id="toggle" aria-controls="rail" aria-expanded="false">☰ Browse</button><strong>Wireframes</strong><a id="library" href="/" hidden>← Thoth</a></header>
+<aside id="rail">
+<a class="brand" href="#home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 34 18 18 34 2 18Z M18 2V34M2 18H34M10 10 26 26M10 26 26 10"/></svg>Wireframes</a>
+<input id="query" type="search" placeholder="Search study index" aria-label="Search Wireframes" maxlength="120">
+<nav id="menu" aria-label="Study filters"></nav>
+<div id="bottom"><p id="summary"></p><button id="refresh">Reload local index</button></div>
+</aside>
+<main id="page" tabindex="-1" aria-live="polite">Opening local index…</main>
+<script src="study.js"></script>
+</html>

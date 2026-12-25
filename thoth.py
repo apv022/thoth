@@ -202,6 +202,8 @@ def main():
     for task in ('install','update'):
         p=tasks.add_parser(task,help='Install the reader and fetch only missing/changed reviewed editions')
         p.add_argument('--app-only',action='store_true',help='Stage the reader without acquiring the whole catalog')
+        p.add_argument('--study',type=Path,help='Copy a validated local Wireframes checkout only with --app-only')
+        p.add_argument('--study-drafts',action='store_true',help='Include unreviewed topics for local study')
         p.add_argument('--shelf',help='Acquire only matching catalog category/tradition (e.g. Sikh)')
         p.add_argument('--workers',type=int,choices=range(1,5),default=4,
                        help='Simultaneous fetches (1–4; default 4; one transactional writer)')
@@ -223,6 +225,15 @@ def main():
         outcomes=import_bundle(root,args.file)
         print('Imported',sum(added for _,added in outcomes),'new books;',sum(not added for _,added in outcomes),'already present',flush=True)
         return
+    if args.study_drafts and not args.study:
+        parser.error('--study-drafts requires --study')
+    if args.study:
+        if not args.app_only:
+            parser.error('Use --app-only with --study to avoid acquiring books')
+        from study import sync as sync_study
+        initialize(root)
+        changed=sync_study(args.study.expanduser(),root,args.study_drafts)
+        print('Study updated' if changed else 'Study unchanged')
     os.chdir(SOURCE)
     install_shell(args.sol_dir.expanduser().resolve(),root,portable)
     if not args.app_only:

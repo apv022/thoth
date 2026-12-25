@@ -18,13 +18,14 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: |
           python3 test_library_sync.py
+          python3 -m unittest test_study
           THOTH_TEST_CHROMIUM="$(command -v google-chrome)" python3 test_portable.py
           mkdir -p /tmp/thoth-preview
           THOTH_TEST_CHROMIUM="$(command -v google-chrome)" THOTH_TEST_SCREENSHOTS=/tmp/thoth-preview python3 test_reader_themes.py
       - run: |
           mkdir -p /tmp/thoth-deliverables
           python3 package_sol.py /tmp/thoth-deliverables/thoth
-          git archive --format=tar.gz --prefix=thoth-source/ -o /tmp/thoth-deliverables/thoth-source.tar.gz HEAD LICENSE README.md PUBLICATION.md READING-LIST.md .gitignore catalog.json queue.tsv app.js index.html style.css epub-theme.css reader.py fetch.py build.py rights.py verify.py bundle.py thoth.py library_sync.py private_book_import.py install_sol.py package_sol.py sol sources
+          git archive --format=tar.gz --prefix=thoth-source/ -o /tmp/thoth-deliverables/thoth-source.tar.gz HEAD LICENSE README.md PUBLICATION.md READING-LIST.md .gitignore catalog.json queue.tsv app.js index.html style.css epub-theme.css study.py study.css study.html study.js STUDY.md reader.py fetch.py build.py rights.py verify.py bundle.py thoth.py library_sync.py private_book_import.py install_sol.py package_sol.py sol sources
       - uses: actions/upload-artifact@v4
         with:
           name: thoth-sol-app-and-source

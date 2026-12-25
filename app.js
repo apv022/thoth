@@ -444,5 +444,8 @@ fetch('/catalog').then(r=>r.json()).then(data=>{
   filter();
   const requested=new URLSearchParams(location.search).get('book');
   const chosen=requested&&books.find(b=>b.id===requested);
-  if(chosen)openBook(chosen);
+  if(chosen){
+    const page=Number(new URLSearchParams(location.search).get('page'));
+    openBook(chosen,Number.isInteger(page)&&page>0&&page<=chosen.parts.length?page-1:undefined);
+  }
 });
