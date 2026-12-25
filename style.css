@@ -19,7 +19,7 @@ header .brand img{display:block;flex:none;width:36px;height:36px;border-radius:8
 .rail-label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:650;color:#a8a8a8;margin:.85rem .7rem .1rem;padding:0}
 #sidebar-tools{display:grid;gap:.2rem;margin-top:.5rem}
 #sidebar-tools a{font-size:.86rem;padding:.65rem .7rem;border-radius:10px;color:#dcdcdc;text-decoration:none}
-#menu-toggle{display:none;color:#eee;background:#181818;border:1px solid #444;width:44px;height:44px;padding:0}
+#menu-toggle,#menu-close{display:none;color:#eee;background:#181818;border:1px solid #444;width:44px;height:44px;padding:0}
 main{max-width:1200px;margin:auto;padding:1.6rem clamp(16px,4vw,48px) 4rem;min-width:0;overflow-wrap:anywhere}
 h1{font-weight:750;font-size:clamp(1.7rem,4vw,2.45rem);line-height:1.2;letter-spacing:-.04em;margin:.25rem 0 .45rem}
 .muted{color:var(--thoth-muted);margin:0 0 1.15rem}
@@ -53,7 +53,17 @@ iframe{width:100%;height:72vh;border:1px solid var(--thoth-line);background:whit
 #saved button{margin:.35rem;text-align:left}
 #chapter{max-width:min(100%,24rem)}
 @media(min-width:960px){body{padding-left:var(--thoth-rail)}header{position:fixed;inset:0 auto 0 0;width:var(--thoth-rail);overflow:hidden}#sidebar-panel{overflow-y:auto;padding-bottom:env(safe-area-inset-bottom,0)}}
-@media(max-width:959px){header{position:sticky;top:0;z-index:20;padding:.65rem 1rem;border-right:0;border-bottom:1px solid #333;gap:.5rem}#menu-toggle{display:block}header:not(.expanded) #sidebar-panel{display:none}#sidebar-panel{max-height:65vh;overflow:auto}#shelf-nav{grid-template-columns:repeat(2,minmax(0,1fr))}#recent-nav{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding-top:1rem}#filters{gap:.5rem}#filters>input{flex-basis:100%}#facets select{flex:1 1 120px}nav a{font-size:.9rem}#pdf-dark{padding:.65rem}}
+@media(max-width:959px){
+  body.drawer-open{overflow:hidden}
+  header{position:fixed;inset:0 auto 0 0;width:min(82vw,300px);z-index:31;overflow:hidden;transform:translateX(-100%);visibility:hidden;transition:transform .18s ease,visibility .18s;padding:max(1rem,env(safe-area-inset-top)) 1rem max(1rem,env(safe-area-inset-bottom));touch-action:pan-y pinch-zoom}
+  header.expanded{transform:none;visibility:visible}
+  #menu-toggle{display:block;position:fixed;left:max(.75rem,env(safe-area-inset-left));bottom:max(.75rem,env(safe-area-inset-bottom));z-index:21;box-shadow:0 2px 12px #0008;border-radius:50%}
+  #menu-close{display:block;flex:none;font-size:1.5rem}
+  #drawer-backdrop{position:fixed;inset:0;background:#0009;z-index:30;touch-action:pan-y}
+  #sidebar-panel{overflow-y:auto;padding-bottom:env(safe-area-inset-bottom,0)}
+  main{padding-top:1rem;padding-bottom:5rem}#filters{gap:.5rem}#filters>input{flex-basis:100%}#facets select{flex:1 1 120px}nav a{font-size:.9rem}#pdf-dark{padding:.65rem}
+}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
 /* Apply appearance to the actual reading surface, separate from the Sol shell. */
 #reading[data-page-theme="dark"] iframe{background:#171a1d;border-color:#41464c}
 iframe.thoth-epub:not([data-ready]){visibility:hidden}
@@ -62,6 +72,7 @@ iframe.thoth-epub:not([data-ready]){visibility:hidden}
 #pdf-dark :is(button,input,select){background:#25292d;color:#eee;border-color:#737c84}
 #pdf-page{width:5em}
 #pdf-viewport{overflow:auto;background:#171a1d;border-radius:.25rem}
+#pdf-viewport:not(.zoomed){touch-action:pan-y pinch-zoom}
 #pdf-viewport img{display:block;width:var(--pdf-zoom,100%);height:auto;margin:auto;filter:invert(1) hue-rotate(180deg)}
 #pdf-text summary{font:inherit;margin:.75rem 0}
 #pdf-text-body{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
