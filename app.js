@@ -44,7 +44,7 @@ function turn(delta){
   go(n)
 }
 function keys(e){
-  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||interactive(e.target)||selectedText(e.target?.ownerDocument||document)||selectedText(document)|| (frame&&selectedText(frame.contentDocument)))return;
+  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"]')||selectedText(e.target?.ownerDocument||document)||selectedText(document)|| (frame&&selectedText(frame.contentDocument)))return;
   if(!['ArrowLeft','ArrowRight'].includes(e.key)||$('reading').hidden||rail.classList.contains('expanded'))return;
   e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)
 }
