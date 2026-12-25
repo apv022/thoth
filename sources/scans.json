@@ -1001,5 +1001,21 @@
     "lane": "religion",
     "sha256": "784302cd5767a553cdc1a2c20242460eade0e14f1437ea3cc44034e657a7c3a0",
     "related": ""
+  },
+  {
+    "id": "sggs-1430-gurmukhi",
+    "title": "ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ · Sri Guru Granth Sahib — all 1,430 angs (Gurmukhi)",
+    "author": "Sikh Gurus and Bhagats",
+    "translator": "",
+    "date": "1708",
+    "language": "pa",
+    "edition": "Original Gurbani, 1,430 angs in standard page order, without index; digitally typeset 2008 by Kulbir S. Thind; no modern translation or commentary. Physical page count and first, middle, final ang numbers visually checked; not a line-by-line scholarly collation.",
+    "source": "https://archive.org/details/1GuruGranthSahibJi1430PageOrignal",
+    "rights": "Public domain in the USA. Ancient original Gurbani, also public domain in Canada. Exact Gurmukhi-only file indexed by Wikimedia Commons as public domain: https://commons.wikimedia.org/wiki/File:1_Guru_Granth_Sahib_Ji_1430_(IA_1GuruGranthSahibJi1430PageOrignal).pdf ; preserve attribution to Kulbir S. Thind for digital typesetting.",
+    "url": "https://archive.org/download/1GuruGranthSahibJi1430PageOrignal/1%20guru-granth-sahib-ji-1430-page-orignal.pdf",
+    "tradition": "Gurbani",
+    "lane": "religion",
+    "sha256": "846f65a6ae09603c365b72805677dfb106d6d2a01598370e88a3c96e61e25d0e",
+    "related": ""
   }
 ]
