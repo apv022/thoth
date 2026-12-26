@@ -1,0 +1,2583 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "psy-aristotle",
+      "title": "Aristotle · Nicomachean Ethics, English edition with J. A. Smith introduction",
+      "tradition": "Ancient Greek ethics",
+      "language": "English",
+      "url": "https://www.gutenberg.org/cache/epub/8438/pg8438-images.html",
+      "catalog": "8438",
+      "quality": "Public digital transcription; printed edition and translation should be checked for close readings",
+      "rights": "Project Gutenberg identifies this edition as US public domain; check local rights; original paraphrase only",
+      "scope": "Books II and VIII"
+    },
+    {
+      "id": "psy-symposium",
+      "title": "Plato · Symposium, Benjamin Jowett translation",
+      "tradition": "Ancient Greek philosophy",
+      "language": "English",
+      "url": "https://www.gutenberg.org/cache/epub/1600/pg1600-images.html",
+      "catalog": "1600",
+      "quality": "Public digital transcription; printed edition and translation should be checked for close readings",
+      "rights": "Project Gutenberg identifies this edition as US public domain; check local rights; original paraphrase only",
+      "scope": "Diotima's speech, 201d–212a"
+    },
+    {
+      "id": "psy-hume",
+      "title": "David Hume · A Treatise of Human Nature (1739–1740), Project Gutenberg edition",
+      "tradition": "Early modern philosophy",
+      "language": "English",
+      "url": "https://www.gutenberg.org/cache/epub/4705/pg4705-images.html",
+      "catalog": "4705",
+      "quality": "Public digital transcription; printed edition and translation should be checked for close readings",
+      "rights": "Project Gutenberg identifies this edition as US public domain; check local rights; original paraphrase only",
+      "scope": "Book II, Part I, pride and humility"
+    },
+    {
+      "id": "psy-freud",
+      "title": "Sigmund Freud · Three Contributions to the Theory of Sex, A. A. Brill translation, 1920 reprint",
+      "tradition": "Psychoanalysis",
+      "language": "English",
+      "url": "https://www.gutenberg.org/cache/epub/14969/pg14969-images.html",
+      "catalog": "14969",
+      "quality": "Public digital transcription; printed edition and translation should be checked for close readings",
+      "rights": "Project Gutenberg identifies this edition as US public domain; check local rights; original paraphrase only",
+      "scope": "Essay I, opening distinction; historical terminology flagged"
+    },
+    {
+      "id": "psy-jung",
+      "title": "C. G. Jung · Psychology of the Unconscious, Beatrice M. Hinkle translation, 1916",
+      "tradition": "Analytical psychology",
+      "language": "English",
+      "url": "https://www.gutenberg.org/cache/epub/65903/pg65903-images.html",
+      "catalog": "65903",
+      "quality": "Public digital transcription; printed edition and translation should be checked for close readings",
+      "rights": "Project Gutenberg identifies this edition as US public domain; check local rights; original paraphrase only",
+      "scope": "Title, translator's note and Part II on libido; historical framework"
+    },
+    {
+      "id": "psy-jung-method",
+      "title": "C. G. Jung · Collected Papers on Analytical Psychology, edited Constance E. Long, 1920",
+      "tradition": "Analytical psychology",
+      "language": "English",
+      "url": "https://www.gutenberg.org/cache/epub/48225/pg48225-images.html",
+      "catalog": "48225",
+      "quality": "Public digital transcription; printed edition and translation should be checked for close readings",
+      "rights": "Project Gutenberg identifies this edition as US public domain; check local rights; original paraphrase only",
+      "scope": "Chapter II, the association method, Lecture I"
+    },
+    {
+      "id": "psy-james-habit",
+      "title": "William James · Principles of Psychology, vol. 1, 1890",
+      "tradition": "Foundational psychology",
+      "language": "English",
+      "url": "https://www.gutenberg.org/cache/epub/57628/pg57628-images.html",
+      "catalog": "57628",
+      "quality": "Public digital transcription; printed edition and translation should be checked for close readings",
+      "rights": "Project Gutenberg identifies this edition as US public domain; check local rights; original paraphrase only",
+      "scope": "Chapter IV, Habit"
+    },
+    {
+      "id": "psy-james-emotion",
+      "title": "William James · Principles of Psychology, vol. 2, 1890",
+      "tradition": "Foundational psychology",
+      "language": "English",
+      "url": "https://www.gutenberg.org/cache/epub/57634/pg57634-images.html",
+      "catalog": "57634",
+      "quality": "Public digital transcription; printed edition and translation should be checked for close readings",
+      "rights": "Project Gutenberg identifies this edition as US public domain; check local rights; original paraphrase only",
+      "scope": "Chapter XXV, Emotions"
+    },
+    {
+      "id": "psy-darwin",
+      "title": "Charles Darwin · The Descent of Man, and Selection in Relation to Sex, 1871–1874 edition",
+      "tradition": "Evolutionary history",
+      "language": "English",
+      "url": "https://www.gutenberg.org/cache/epub/2300/pg2300-images.html",
+      "catalog": "2300",
+      "quality": "Public digital transcription; printed edition and translation should be checked for close readings",
+      "rights": "Project Gutenberg identifies this edition as US public domain; check local rights; original paraphrase only",
+      "scope": "Part II on sexual selection; chapters XIX–XX on humans"
+    },
+    {
+      "id": "psy-darwin-emotion",
+      "title": "Charles Darwin · Expression of the Emotions in Man and Animals, 1872",
+      "tradition": "Evolutionary history",
+      "language": "English",
+      "url": "https://www.gutenberg.org/cache/epub/1227/pg1227-images.html",
+      "catalog": "1227",
+      "quality": "Public digital transcription; printed edition and translation should be checked for close readings",
+      "rights": "Project Gutenberg identifies this edition as US public domain; check local rights; original paraphrase only",
+      "scope": "Chapter I, general principles of expression"
+    },
+    {
+      "id": "psy-ellis",
+      "title": "Havelock Ellis · Studies in the Psychology of Sex, vol. 1",
+      "tradition": "Historical sexology",
+      "language": "English",
+      "url": "https://www.gutenberg.org/cache/epub/13610/pg13610-images.html",
+      "catalog": "13610",
+      "quality": "Public digital transcription; printed edition and translation should be checked for close readings",
+      "rights": "Project Gutenberg identifies this edition as US public domain; check local rights; original paraphrase only",
+      "scope": "Preface and three historical studies"
+    },
+    {
+      "id": "psy-lebon",
+      "title": "Gustave Le Bon · The Crowd: A Study of the Popular Mind, Project Gutenberg translation",
+      "tradition": "Historical social psychology",
+      "language": "English",
+      "url": "https://www.gutenberg.org/cache/epub/445/pg445-images.html",
+      "catalog": "445",
+      "quality": "Public digital transcription; printed edition and translation should be checked for close readings",
+      "rights": "Project Gutenberg identifies this edition as US public domain; check local rights; original paraphrase only",
+      "scope": "Book I, chapters I–II"
+    },
+    {
+      "id": "psy-wollstonecraft",
+      "title": "Mary Wollstonecraft · A Vindication of the Rights of Woman, 1792, Project Gutenberg edition",
+      "tradition": "Early modern social philosophy",
+      "language": "English",
+      "url": "https://www.gutenberg.org/cache/epub/3420/pg3420-images.html",
+      "catalog": "3420",
+      "quality": "Public digital transcription; printed edition and translation should be checked for close readings",
+      "rights": "Project Gutenberg identifies this edition as US public domain; check local rights; original paraphrase only",
+      "scope": "Chapter II, the prevailing opinion of sexual character"
+    },
+    {
+      "id": "psy-james-religion",
+      "title": "William James · Varieties of Religious Experience, 1902",
+      "tradition": "Foundational psychology",
+      "language": "English",
+      "url": "https://www.gutenberg.org/cache/epub/621/pg621-images.html",
+      "catalog": "621",
+      "quality": "Public digital transcription; printed edition and translation should be checked for close readings",
+      "rights": "Project Gutenberg identifies this edition as US public domain; check local rights; original paraphrase only",
+      "scope": "Lecture I and Lectures VI–VII"
+    },
+    {
+      "id": "psy-meta-sim",
+      "title": "Zell, Krizan & Teeter (2015) · Evaluating gender similarities and differences using metasynthesis",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25581005/",
+      "catalog": "",
+      "quality": "Metasynthesis of 106 meta-analyses; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-mate45",
+      "title": "Walter et al. (2020) · Sex Differences in Mate Preferences Across 45 Countries: A Large-Scale Replication",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32196435/",
+      "catalog": "",
+      "quality": "Preregistered cross-national self-report study; abstract and accessible journal summary",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-speeddate",
+      "title": "Eastwick & Finkel (2008) · Sex differences in mate preferences revisited",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18211175/",
+      "catalog": "",
+      "quality": "Speed-dating and longitudinal study; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-sexdrive",
+      "title": "Frankenbach et al. (2022) · Sex drive: Theoretical conceptualization and meta-analytic review of gender differences",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36227317/",
+      "catalog": "",
+      "quality": "Meta-analysis, 211 studies, 856 effects; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-sexdrive-debate",
+      "title": "Conley & Yang (2024) · Can sociocultural and contextual factors explain gender differences in sex drive?",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38358685/",
+      "catalog": "",
+      "quality": "Published commentary on meta-analysis; abstract, hypothesis not a new pooled estimate",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-sexdrive-reply",
+      "title": "Frankenbach et al. (2024) · Gender differences in sex drive: Reply to Conley and Yang",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39172391/",
+      "catalog": "",
+      "quality": "Published reply; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-status",
+      "title": "Anderson, Hildreth & Howland (2015) · Is the desire for status a fundamental human motive?",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25774679/",
+      "catalog": "",
+      "quality": "Empirical literature review; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-belong",
+      "title": "Baumeister & Leary (1995) · The need to belong",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7777651/",
+      "catalog": "",
+      "quality": "Empirical literature review; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-sdt",
+      "title": "Ryan & Deci (2000) · Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11392867/",
+      "catalog": "",
+      "quality": "Theory/evidence synthesis; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-rank",
+      "title": "Cheng et al. (2013) · Two ways to the top: dominance and prestige",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23163747/",
+      "catalog": "",
+      "quality": "Two studies on task-group rank and attention; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-attachment",
+      "title": "Del Giudice (2011) · Sex differences in romantic attachment: a meta-analysis",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21239594/",
+      "catalog": "",
+      "quality": "113 samples, 66,132 respondents; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-brain-review",
+      "title": "Eliot et al. (2021) · Dump the dimorphism: Comprehensive synthesis of human brain studies reveals few male-female differences beyond size",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33621637/",
+      "catalog": "",
+      "quality": "Review of imaging/postmortem literature; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-brain-comment",
+      "title": "DeCasien et al. (2022) · Sex differences in the human brain: a roadmap for more careful analysis and interpretation of a biological reality",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35883159/",
+      "catalog": "",
+      "quality": "Published methods commentary; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-testosterone-context",
+      "title": "Dreher et al. (2016) · Testosterone causes both prosocial and antisocial status-enhancing behaviors in human males",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27671627/",
+      "catalog": "",
+      "quality": "Double-blind randomized study, n=40; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-testosterone-null",
+      "title": "Does a single dose of testosterone increase willingness to compete, confidence, and risk-taking in men? (2024)",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39531812/",
+      "catalog": "",
+      "quality": "Two randomized placebo-controlled experiments; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-fatherhood",
+      "title": "Gettler et al. (2011) · Longitudinal evidence that fatherhood decreases testosterone in human males",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21911391/",
+      "catalog": "",
+      "quality": "Longitudinal Philippines cohort, n=624; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-cycle-desire",
+      "title": "Roney & Simmons (2013) · Hormonal predictors of sexual motivation in natural menstrual cycles",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23601091/",
+      "catalog": "",
+      "quality": "Saliva and daily diary observational study; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-cycle-mood",
+      "title": "Romans et al. (2012) · Mood and the menstrual cycle: a review of prospective data studies",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23036262/",
+      "catalog": "",
+      "quality": "Systematic review, 47 studies; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-bigfive",
+      "title": "Schmitt et al. (2008) · Sex differences in Big Five personality traits across 55 cultures",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18179326/",
+      "catalog": "",
+      "quality": "Cross-cultural self-report, n=17,637; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-culture",
+      "title": "Heine & Buchtel (2009) · Personality: the universal and the culturally specific",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19035827/",
+      "catalog": "",
+      "quality": "Cross-cultural research review; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-impulsivity",
+      "title": "Cross, Copping & Campbell (2011) · Sex differences in impulsivity: a meta-analysis",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21219058/",
+      "catalog": "",
+      "quality": "Meta-analysis, 277 studies; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-agency",
+      "title": "Moskowitz, Suh & Desaulniers (1994) · Situational influences on gender differences in agency and communion",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8189350/",
+      "catalog": "",
+      "quality": "20-day event sampling study; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-leadership",
+      "title": "Paustian-Underdahl, Walker & Woehr (2014) · Gender and perceptions of leadership effectiveness",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24773399/",
+      "catalog": "",
+      "quality": "95 studies, 99 samples; meta-analysis abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-social-roles",
+      "title": "Wood & Eagly (2002) · A cross-cultural analysis of the behavior of women and men",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12206191/",
+      "catalog": "",
+      "quality": "Cross-cultural literature synthesis; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-child-emotion",
+      "title": "Chaplin & Aldao (2013) · Gender differences in emotion expression in children: a meta-analytic review",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23231534/",
+      "catalog": "",
+      "quality": "166 studies, 21,709 participants; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-child-aggression",
+      "title": "Card et al. (2008) · Direct and indirect aggression during childhood and adolescence",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18826521/",
+      "catalog": "",
+      "quality": "148 studies; meta-analysis abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-partner-aggression",
+      "title": "Archer (2000) · Sex differences in aggression between heterosexual partners",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10989615/",
+      "catalog": "",
+      "quality": "Meta-analysis abstract; sample and outcome measures vary",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-evolution",
+      "title": "Buss & Schmitt (1993) · Sexual strategies theory: an evolutionary perspective on human mating",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8483982/",
+      "catalog": "",
+      "quality": "Theory paper with six sources of behavioral data; public abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-selfesteem",
+      "title": "Kling et al. (1999) · Gender differences in self-esteem: a meta-analysis",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10414226/",
+      "catalog": "",
+      "quality": "Two quantitative analyses; abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-ask",
+      "title": "Huang et al. (2017) · It doesn't hurt to ask: Question-asking increases liking",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28447835/",
+      "catalog": "",
+      "quality": "Live conversational studies; abstract; speed-dating component observational",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-perspective",
+      "title": "Eyal, Steffel & Epley (2018) · Perspective mistaking",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29620401/",
+      "catalog": "",
+      "quality": "25 experiments, public abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-face",
+      "title": "Barrett et al. (2019) · Emotional Expressions Reconsidered: Challenges to Inferring Emotion From Human Facial Movements",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31313636/",
+      "catalog": "",
+      "quality": "Research review; abstract and open PMC article summary",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-heuristics",
+      "title": "Tversky & Kahneman (1974) · Judgment under Uncertainty: Heuristics and Biases",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17835457/",
+      "catalog": "",
+      "quality": "Classic research review; public abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-paternal-care",
+      "title": "Geary (2000) · Evolution and proximate expression of human paternal investment",
+      "tradition": "Empirical psychology",
+      "language": "English",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10668350/",
+      "catalog": "",
+      "quality": "Review; public abstract",
+      "rights": "Public bibliographic link; original paraphrase only; no redistribution of article",
+      "scope": "Public abstract, evidence bounded to reported design and conclusions"
+    },
+    {
+      "id": "psy-competition",
+      "title": "When do we observe a gender gap in competition entry? (2022), Journal of Economic Behavior & Organization 198:139–163",
+      "tradition": "Behavioral economics",
+      "language": "English",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0167268122001251",
+      "catalog": "",
+      "quality": "Meta-analysis, 110 studies, 409 effects; abstract",
+      "rights": "Open-access article; original paraphrase only",
+      "scope": "Tournament entry vs task context"
+    },
+    {
+      "id": "psy-maslow",
+      "title": "A. H. Maslow · A Theory of Human Motivation, 1943",
+      "tradition": "Historical motivation theory",
+      "language": "English",
+      "url": "https://psychclassics.yorku.ca/Maslow/motivation",
+      "catalog": "",
+      "quality": "Digital transcription hosted by York University; historical theoretical essay",
+      "rights": "Public reading link; original paraphrase only; no redistribution",
+      "scope": "Sections on physiological, safety, love and esteem needs; relative ordering"
+    },
+    {
+      "id": "psy-carnegie",
+      "title": "Dale Carnegie Training · How to Become More Social at Work",
+      "tradition": "Popular practical psychology",
+      "language": "English",
+      "url": "https://www.dalecarnegie.com/en/dalecarnegieprinciples/how-to-be-social-at-work",
+      "catalog": "",
+      "quality": "Official training article; practice advice, not an efficacy trial",
+      "rights": "Public reading link; original paraphrase only; no redistribution",
+      "scope": "Section on showing genuine interest; full original book not supplied"
+    },
+    {
+      "id": "psy-kahneman-pop",
+      "title": "Daniel Kahneman · Thinking, Fast and Slow, 2011 (publisher description)",
+      "tradition": "Popular science",
+      "language": "English",
+      "url": "https://www.penguinrandomhouse.com/books/89308/thinking-fast-and-slow-by-daniel-kahneman/",
+      "catalog": "",
+      "quality": "Authorized publisher description only, not the book itself",
+      "rights": "Public reading link; original paraphrase only; no redistribution",
+      "scope": "About the book: two-process framework; no claim of reading unprovided chapters"
+    },
+    {
+      "id": "psy-os-method",
+      "title": "OpenStax Psychology 2e · 2.3 Analyzing Findings",
+      "tradition": "Open psychology textbook",
+      "language": "English",
+      "url": "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings",
+      "catalog": "",
+      "quality": "University-level OER textbook, secondary synthesis",
+      "rights": "Open textbook (CC BY 4.0); attribution via edition link; original paraphrase only",
+      "scope": "2.3 Analyzing Findings"
+    },
+    {
+      "id": "psy-os-learning",
+      "title": "OpenStax Psychology 2e · 6.3 Operant Conditioning",
+      "tradition": "Open psychology textbook",
+      "language": "English",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning",
+      "catalog": "",
+      "quality": "University-level OER textbook, secondary synthesis",
+      "rights": "Open textbook (CC BY 4.0); attribution via edition link; original paraphrase only",
+      "scope": "6.3 Operant Conditioning"
+    },
+    {
+      "id": "psy-os-modeling",
+      "title": "OpenStax Psychology 2e · 6.4 Observational Learning",
+      "tradition": "Open psychology textbook",
+      "language": "English",
+      "url": "https://openstax.org/books/psychology-2e/pages/6-4-observational-learning-modeling",
+      "catalog": "",
+      "quality": "University-level OER textbook, secondary synthesis",
+      "rights": "Open textbook (CC BY 4.0); attribution via edition link; original paraphrase only",
+      "scope": "6.4 Observational Learning"
+    },
+    {
+      "id": "psy-os-development",
+      "title": "OpenStax Psychology 2e · 9.3 Stages of Development",
+      "tradition": "Open psychology textbook",
+      "language": "English",
+      "url": "https://openstax.org/books/psychology-2e/pages/9-3-stages-of-development",
+      "catalog": "",
+      "quality": "University-level OER textbook, secondary synthesis",
+      "rights": "Open textbook (CC BY 4.0); attribution via edition link; original paraphrase only",
+      "scope": "9.3 Stages of Development"
+    },
+    {
+      "id": "psy-os-motivation",
+      "title": "OpenStax Psychology 2e · 10.1 Motivation",
+      "tradition": "Open psychology textbook",
+      "language": "English",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-1-motivation",
+      "catalog": "",
+      "quality": "University-level OER textbook, secondary synthesis",
+      "rights": "Open textbook (CC BY 4.0); attribution via edition link; original paraphrase only",
+      "scope": "10.1 Motivation"
+    },
+    {
+      "id": "psy-os-emotion",
+      "title": "OpenStax Psychology 2e · 10.4 Emotion",
+      "tradition": "Open psychology textbook",
+      "language": "English",
+      "url": "https://openstax.org/books/psychology-2e/pages/10-4-emotion",
+      "catalog": "",
+      "quality": "University-level OER textbook, secondary synthesis",
+      "rights": "Open textbook (CC BY 4.0); attribution via edition link; original paraphrase only",
+      "scope": "10.4 Emotion"
+    },
+    {
+      "id": "psy-os-personality",
+      "title": "OpenStax Psychology 2e · 11.7 Trait Theorists",
+      "tradition": "Open psychology textbook",
+      "language": "English",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-7-trait-theorists",
+      "catalog": "",
+      "quality": "University-level OER textbook, secondary synthesis",
+      "rights": "Open textbook (CC BY 4.0); attribution via edition link; original paraphrase only",
+      "scope": "11.7 Trait Theorists"
+    },
+    {
+      "id": "psy-os-social",
+      "title": "OpenStax Psychology 2e · 12.1 What Is Social Psychology?",
+      "tradition": "Open psychology textbook",
+      "language": "English",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology",
+      "catalog": "",
+      "quality": "University-level OER textbook, secondary synthesis",
+      "rights": "Open textbook (CC BY 4.0); attribution via edition link; original paraphrase only",
+      "scope": "12.1 What Is Social Psychology?"
+    },
+    {
+      "id": "psy-os-self",
+      "title": "OpenStax Psychology 2e · 12.2 Self-Presentation",
+      "tradition": "Open psychology textbook",
+      "language": "English",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-2-self-presentation",
+      "catalog": "",
+      "quality": "University-level OER textbook, secondary synthesis",
+      "rights": "Open textbook (CC BY 4.0); attribution via edition link; original paraphrase only",
+      "scope": "12.2 Self-Presentation"
+    },
+    {
+      "id": "psy-os-persuasion",
+      "title": "OpenStax Psychology 2e · 12.3 Attitudes and Persuasion",
+      "tradition": "Open psychology textbook",
+      "language": "English",
+      "url": "https://openstax.org/books/psychology-2e/pages/12-3-attitudes-and-persuasion",
+      "catalog": "",
+      "quality": "University-level OER textbook, secondary synthesis",
+      "rights": "Open textbook (CC BY 4.0); attribution via edition link; original paraphrase only",
+      "scope": "12.3 Attitudes and Persuasion"
+    }
+  ],
+  "topics": [
+    {
+      "id": "psy-q-start",
+      "title": "What makes a person act, feel and choose?",
+      "category": "Psychology · Shared fundamentals",
+      "claims": [
+        {
+          "id": "psy-claim-start-1",
+          "source": "psy-sdt",
+          "anchor": "Abstract: autonomy, competence and relatedness",
+          "body": "Self-determination theory links autonomous motivation and wellbeing to social conditions that support three basic psychological needs. This is a research program, not an infallible checklist.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-start-2",
+          "source": "psy-os-social",
+          "anchor": "12.1: Situational and dispositional influences",
+          "body": "Social psychology asks how the situation and the person jointly shape cognition, feelings and conduct. Inferring a permanent trait from one behaviour risks confusing the two.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-start-3",
+          "source": "psy-darwin",
+          "anchor": "Part II: sexual selection; introductory discussion",
+          "body": "Darwin explains how differential reproductive success can shape inherited traits. A proposed ultimate evolutionary function is not automatically a person's conscious or immediate motive.",
+          "kind": "interpretation",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-test",
+        "psy-q-needs",
+        "psy-q-development",
+        "psy-q-traits",
+        "psy-q-emotion",
+        "psy-q-evolution",
+        "psy-q-male-map",
+        "psy-q-female-map",
+        "psy-q-social",
+        "psy-q-relationships",
+        "psy-q-history",
+        "psy-q-compare-final"
+      ],
+      "tension": "A single motive cannot account for every action. Biological constraints, learned contingencies, opportunity, incentives and reflective goals answer different parts of the same question. Keep individual explanations separate from population statistics.",
+      "exercise": "Choose one fictional behaviour (joining a club, declining an offer, changing a habit). Sketch five plausible explanations: organism, learning, situation, meaning, relationship. Mark what evidence would distinguish each.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-test",
+      "title": "How do we distinguish a convincing explanation from evidence?",
+      "category": "Psychology · Comparative evidence",
+      "claims": [
+        {
+          "id": "psy-claim-test-1",
+          "source": "psy-os-method",
+          "anchor": "2.3: Correlation, causation and experimental controls",
+          "body": "An association between variables does not establish which, if either, caused the other. Experiments can rule out some alternative explanations when appropriately controlled.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-test-2",
+          "source": "psy-heuristics",
+          "anchor": "Abstract: representativeness, availability and adjustment",
+          "body": "Some quick judgments use similarity, ease of retrieval or numerical anchors instead of relevant probabilities. These shortcuts can produce systematic errors.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-test-3",
+          "source": "psy-meta-sim",
+          "anchor": "Abstract: meta-analytic effect distribution",
+          "body": "A metasynthesis provides a wider view across datasets; interpretation still depends on outcome definitions and the relative importance of included effects.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-start",
+        "psy-q-traits",
+        "psy-q-mindreading",
+        "psy-q-sex-group",
+        "psy-q-history"
+      ],
+      "tension": "A compelling case history, an historical argument, a cross-sectional correlation and a randomized experiment answer different questions. Confidence in a reading is not proof of causation or generality.",
+      "exercise": "Take the claim 'People choose X because they want status'. Define X and status before observing outcomes. Write one comparison, one likely confound, and one result that would count against the claim.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-needs",
+      "title": "Are security, belonging, competence and autonomy competing needs?",
+      "category": "Psychology · Shared fundamentals",
+      "claims": [
+        {
+          "id": "psy-claim-needs-1",
+          "source": "psy-maslow",
+          "anchor": "Basic needs: safety; love; esteem; degree of relative satisfaction",
+          "body": "Maslow organized motivational needs by relative urgency, including security, connection and esteem. His essay allows partial satisfaction and exceptions; popular rigid pyramids oversimplify the original theory.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-needs-2",
+          "source": "psy-sdt",
+          "anchor": "Abstract: three psychological needs and supportive conditions",
+          "body": "Autonomy is experienced volition, not necessarily isolation; relatedness is meaningful connection; competence concerns effective action. Supportive environments can improve motivation.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-needs-3",
+          "source": "psy-belong",
+          "anchor": "Abstract: stable positive relational bonds",
+          "body": "The review argues that forming enduring interpersonal bonds is a pervasive motive; belonging influences thought, emotion and behaviour in many contexts.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-start",
+        "psy-q-status",
+        "psy-q-relationships",
+        "psy-q-male-power",
+        "psy-q-female-stability"
+      ],
+      "tension": "Maslow proposes a relative priority structure; SDT emphasizes autonomy, relatedness and competence without requiring a strict ladder. A person may seek fellowship despite risk or forego status for autonomy.",
+      "exercise": "Compare a fictional student choosing between a secure job, an interesting project and time with friends. Ask what they value rather than assuming income is their only motive.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-status",
+      "title": "What is the difference between status, power, prestige and belonging?",
+      "category": "Psychology · Shared fundamentals",
+      "claims": [
+        {
+          "id": "psy-claim-status-1",
+          "source": "psy-status",
+          "anchor": "Abstract: definition and cross-population conclusion",
+          "body": "The review treats status as social regard granted by others, separate from power, money and connectedness. The evidence surveyed indicates status matters across genders and cultures.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-status-2",
+          "source": "psy-rank",
+          "anchor": "Abstract: Studies 1 and 2",
+          "body": "In newly formed groups both intimidation-based dominance and expertise-based prestige predicted influence, but the prestigious participants were liked more. This compares strategies, not sexes.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-status-3",
+          "source": "psy-sdt",
+          "anchor": "Abstract",
+          "body": "Autonomy and competence can be supported without gaining dominance over another person. The construct concerns one's own volition and effectiveness.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-needs",
+        "psy-q-male-power",
+        "psy-q-female-agency",
+        "psy-q-social",
+        "psy-q-communication"
+      ],
+      "tension": "Recognition voluntarily conferred is not the same as coercive control or income. Prestige and dominance were distinguished in task groups; this does not establish long-term effects, ethical legitimacy or universal success.",
+      "exercise": "Observe a fictional workplace meeting: distinguish formal authority, earned expertise, popularity and coercion. Which could change without the others? Do not use the findings to pressure people.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-traits",
+      "title": "How stable is personality, and what can a trait tell us about a person?",
+      "category": "Psychology · Shared fundamentals",
+      "claims": [
+        {
+          "id": "psy-claim-traits-1",
+          "source": "psy-os-personality",
+          "anchor": "11.7: Five Factor Model",
+          "body": "Openness, conscientiousness, extraversion, agreeableness and neuroticism represent dimensions whose expression varies continuously across individuals.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-traits-2",
+          "source": "psy-bigfive",
+          "anchor": "Abstract: 55 nations",
+          "body": "The study found average self-reported differences in several traits across nations and reported country-level variation; it does not establish an individual's trait profile from sex.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-traits-3",
+          "source": "psy-culture",
+          "anchor": "Abstract: cross-cultural trait structure",
+          "body": "Broad trait structures recur in many cultures, but how respondents describe themselves and use trait explanations depends on cultural expectations and measurement methods.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-start",
+        "psy-q-sex-group",
+        "psy-q-culture",
+        "psy-q-male-traits",
+        "psy-q-female-traits"
+      ],
+      "tension": "Traits describe distributions of tendencies, not immutable types. Cross-cultural difference in self-report may reflect behaviour, response styles, translation and norms.",
+      "exercise": "Write a neutral, observable example for each Big Five trait that distinguishes it from your judgment of whether the behaviour was good. Collect multiple settings before drawing a conclusion.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-development",
+      "title": "How do experience, caregivers and learning shape the psyche?",
+      "category": "Psychology · Shared fundamentals",
+      "claims": [
+        {
+          "id": "psy-claim-development-1",
+          "source": "psy-os-development",
+          "anchor": "9.3: Social and emotional development; Bowlby and Ainsworth",
+          "body": "Infant attachment concerns how relationships with caregivers develop, including responsiveness and exploration; later developmental changes include autonomy and social identity.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-development-2",
+          "source": "psy-os-modeling",
+          "anchor": "6.4: observational learning",
+          "body": "People acquire behaviour by observing models, although attention, memory, ability and motivation affect whether the learned behaviour is shown.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-development-3",
+          "source": "psy-child-emotion",
+          "anchor": "Abstract: contextual and age moderation",
+          "body": "A synthesis found very small mean differences in children's outward emotions overall. Differences varied with age, company and task.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-start",
+        "psy-q-learning",
+        "psy-q-emotion",
+        "psy-q-relationships",
+        "psy-q-female-development",
+        "psy-q-male-development"
+      ],
+      "tension": "Development involves physical, cognitive and social change. Early attachment is not destiny, and observed gender differences may vary with age, interpersonal context and measurement.",
+      "exercise": "Compare two fictional children raised under different expectations. List alternative explanations for differences in their outward emotion and confidence; choose a non-invasive observation design.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-learning",
+      "title": "How do habits, rewards and observation alter behaviour?",
+      "category": "Psychology · Shared fundamentals",
+      "claims": [
+        {
+          "id": "psy-claim-learning-1",
+          "source": "psy-aristotle",
+          "anchor": "Book II, chapter 1 (1103a–b): ethical virtue and repeated acts",
+          "body": "Aristotle treats moral character as something cultivated through repeated actions rather than supplied complete at birth. This is a philosophical account of becoming virtuous.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-learning-2",
+          "source": "psy-james-habit",
+          "anchor": "Vol. I, chapter IV: Habit",
+          "body": "James compares acquired habits to changes in material structure and argues that education shapes repeated human action. The metaphor predates contemporary neuroscience.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-learning-3",
+          "source": "psy-os-learning",
+          "anchor": "6.3: Law of effect; reinforcement",
+          "body": "Learning experiments distinguish consequences that increase the probability of behaviour from those that reduce it. Reinforcement can involve adding or removing a stimulus.",
+          "kind": "text",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-development",
+        "psy-q-needs",
+        "psy-q-history",
+        "psy-q-test"
+      ],
+      "tension": "Aristotle's ethical habituation and James's physical metaphor describe repeated action differently from modern learning experiments. Reinforcement does not tell us why a goal is worth pursuing.",
+      "exercise": "Pick an ordinary habit of your own. Define a cue and observable frequency, change one benign feature of the environment, and track results for a week without changing anyone else's conditions.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-emotion",
+      "title": "What is an emotion, and what can we infer from its expression?",
+      "category": "Psychology · Shared fundamentals",
+      "claims": [
+        {
+          "id": "psy-claim-emotion-1",
+          "source": "psy-james-emotion",
+          "anchor": "Vol. II, chapter XXV, The Emotions: bodily changes and subjective feeling",
+          "body": "James proposed that feeling bodily changes is central to the experience of many emotions, reversing the usual order assumed between emotion and bodily expression. This is historical theory.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-emotion-2",
+          "source": "psy-darwin-emotion",
+          "anchor": "Chapter I: three general principles of expression",
+          "body": "Darwin considered recurring movements and expressions in terms of inherited tendencies, habits and nervous-system processes. This supplies a historical evolutionary line of inquiry.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-emotion-3",
+          "source": "psy-os-emotion",
+          "anchor": "10.4: theories of emotion and appraisal",
+          "body": "Modern textbook accounts distinguish bodily arousal, interpretations of a situation and emotion, with rival theories describing their ordering.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-emotion-4",
+          "source": "psy-face",
+          "anchor": "Abstract and open article: context-dependent facial movements",
+          "body": "The review challenges a simple one-to-one dictionary from facial movements to a fixed emotional state. Context and individual variability matter.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-development",
+        "psy-q-mindreading",
+        "psy-q-male-development",
+        "psy-q-female-development",
+        "psy-q-hormones"
+      ],
+      "tension": "Bodily change, appraisal and social regulation are not mutually exclusive explanations. A facial movement or silence does not uniquely determine emotional state.",
+      "exercise": "Describe a neutral scenario with three possible emotional interpretations of the same facial movement. Write a respectful question that would clarify rather than force the interpretation.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-mindreading",
+      "title": "Can we infer someone's intentions from small talk or body language?",
+      "category": "Psychology · Comparative evidence",
+      "claims": [
+        {
+          "id": "psy-claim-mindreading-1",
+          "source": "psy-perspective",
+          "anchor": "Abstract: 25 experiments and final direct-conversation experiment",
+          "body": "Perspective-taking instructions did not reliably improve accurate judgments of others. Direct engagement improved accuracy in the final experiment.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-mindreading-2",
+          "source": "psy-face",
+          "anchor": "Abstract and PMC review: inference from face movement",
+          "body": "A given movement is not uniquely diagnostic of a specific internal emotion. An observer must consider broader context and other evidence.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-mindreading-3",
+          "source": "psy-heuristics",
+          "anchor": "Abstract: representativeness and availability",
+          "body": "Apparent similarity to a familiar pattern can shortcut judgment, especially if a vivid example feels representative of the whole class. This creates an opening for false confidence.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-test",
+        "psy-q-emotion",
+        "psy-q-communication",
+        "psy-q-social",
+        "psy-q-relationships"
+      ],
+      "tension": "Imagining someone's perspective can reduce self-centered thinking but may also substitute a guess for information. Questions improve understanding in some study designs, not every context. Respect refusals and uncertainty.",
+      "exercise": "In a consensual conversation, state a tentative understanding and invite correction. Keep two alternatives in mind; do not diagnose the speaker or store speculative dossiers.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-social",
+      "title": "How do groups, roles and culture change behaviour?",
+      "category": "Psychology · Shared fundamentals",
+      "claims": [
+        {
+          "id": "psy-claim-social-1",
+          "source": "psy-lebon",
+          "anchor": "Book I, chapters I–II: characteristics and suggestibility of crowds",
+          "body": "Le Bon proposes that collective participation can shift individual feeling and conduct. His generalized account is historically notable but speculative and must be tested against specific modern research.",
+          "kind": "text",
+          "confidence": "moderate"
+        },
+        {
+          "id": "psy-claim-social-2",
+          "source": "psy-os-self",
+          "anchor": "12.2: social roles, norms and scripts",
+          "body": "People often present themselves differently across contexts where norms and expectations differ. This does not itself establish deceit or a changed underlying personality.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-social-3",
+          "source": "psy-agency",
+          "anchor": "Abstract: event sampling across hierarchical workplace relationships",
+          "body": "Participants reported more agentic behaviour with subordinates than supervisors. In this study role status, not gender, predicted agency.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-start",
+        "psy-q-culture",
+        "psy-q-communication",
+        "psy-q-status",
+        "psy-q-male-competition",
+        "psy-q-female-agency"
+      ],
+      "tension": "Le Bon's sweeping crowd account is a historical theory with elitist assumptions, not a demonstrated universal mechanism. Modern accounts test specific roles and settings rather than treating every crowd as irrational.",
+      "exercise": "Choose a historical rally, classroom or meeting. Compare three hypotheses: individual beliefs, incentives and group norms. What independent evidence would support each? Avoid trying to manipulate the group.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-culture",
+      "title": "What varies across human societies, and what travels across them?",
+      "category": "Psychology · Shared fundamentals",
+      "claims": [
+        {
+          "id": "psy-claim-culture-1",
+          "source": "psy-culture",
+          "anchor": "Abstract: universal and culturally specific aspects of personality",
+          "body": "Broad personality structures appear widely, but social motivation, self-understanding and endorsement of particular traits differ across cultural settings.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-culture-2",
+          "source": "psy-social-roles",
+          "anchor": "Abstract: biosocial model",
+          "body": "The authors propose that evolved physical capacities, developmental socialization and local economic structures jointly shape the social division of labour and psychological attributes.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-culture-3",
+          "source": "psy-mate45",
+          "anchor": "Abstract: cross-cultural replication and variation",
+          "body": "The broad pattern of stated preferences replicated across 45 countries, while most national predictors of the size of a sex difference were not robust beyond partner age.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-social",
+        "psy-q-traits",
+        "psy-q-evolution",
+        "psy-q-sex-group",
+        "psy-q-female-development",
+        "psy-q-male-development"
+      ],
+      "tension": "Both cross-national recurrence and cultural differences can be real. Country-level correlations cannot establish an individual's motives or the direction of causation. Cultural or biological hypotheses must specify mechanisms.",
+      "exercise": "Compare a questionnaire in two fictional contexts. Identify words that might have different meanings, economic constraints and sampling differences. Specify a measurable outcome before invoking culture.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-communication",
+      "title": "What makes an honest conversation more responsive?",
+      "category": "Psychology · Shared fundamentals",
+      "claims": [
+        {
+          "id": "psy-claim-communication-1",
+          "source": "psy-ask",
+          "anchor": "Abstract and studies: question frequency and responsiveness",
+          "body": "Conversation partners tended to like question-askers more, especially those who followed up on prior answers. Perceived responsiveness helped explain the relationship; part of the work used observational speed-dating data.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-communication-2",
+          "source": "psy-perspective",
+          "anchor": "Abstract: getting perspective versus imagining it",
+          "body": "The evidence favours asking for the person's own perspective over merely projecting a plausible answer when accuracy is the goal.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-communication-3",
+          "source": "psy-carnegie",
+          "anchor": "Official training article: demonstrating genuine interest at work",
+          "body": "The training article advocates sincere listening and questions that acknowledge the other person. It is practical advice, not an independent demonstration of every claimed effect.",
+          "kind": "text",
+          "confidence": "moderate"
+        }
+      ],
+      "links": [
+        "psy-q-mindreading",
+        "psy-q-social",
+        "psy-q-relationships",
+        "psy-q-popular",
+        "psy-q-status"
+      ],
+      "tension": "Responsiveness can build rapport, but a study of liking does not promise agreement or compliance. Genuine interest and reciprocal disclosure differ from a script for exploiting vulnerability.",
+      "exercise": "Practise an ordinary conversation: ask one open question, one relevant follow-up and give a brief accurate reflection. If the speaker disagrees, correct your understanding; let them choose whether to continue.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-relationships",
+      "title": "Why do people seek connection, love, security and friendship?",
+      "category": "Psychology · Shared fundamentals",
+      "claims": [
+        {
+          "id": "psy-claim-relationships-1",
+          "source": "psy-symposium",
+          "anchor": "Diotima's speech, Symposium 206a–207a",
+          "body": "Plato presents love as a pursuit of enduring good and creation, reaching beyond sexual attraction. This philosophical narrative does not predict everyone's partner choice.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-relationships-2",
+          "source": "psy-aristotle",
+          "anchor": "Book VIII: types of friendship",
+          "body": "Aristotle distinguishes relationships grounded in pleasure, advantage or appreciation of character. The taxonomy asks what each bond is sustained by.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-relationships-3",
+          "source": "psy-belong",
+          "anchor": "Abstract: durable attachments",
+          "body": "Evidence reviewed by Baumeister and Leary supports a widely experienced motive for continuing positive relationships, not a sex-exclusive need.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-needs",
+        "psy-q-attachment-shared",
+        "psy-q-desire",
+        "psy-q-female-stability",
+        "psy-q-male-mating",
+        "psy-q-relationship-safety"
+      ],
+      "tension": "Classical love accounts address values and meaning; attachment research measures relational patterns, and evolutionary work asks about possible functions. The terms love, desire, care and dependence are not interchangeable.",
+      "exercise": "Map an ideal healthy friendship and an intimate relationship using self-chosen values, boundaries, reciprocity and reliability. Indicate which qualities are desired by both parties.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-attachment-shared",
+      "title": "What can attachment anxiety and avoidance tell us?",
+      "category": "Psychology · Shared fundamentals",
+      "claims": [
+        {
+          "id": "psy-claim-attachment-shared-1",
+          "source": "psy-os-development",
+          "anchor": "9.3: infancy, attachment",
+          "body": "Bowlby emphasizes responsive caregiving and Ainsworth's studies describe different patterns in a structured separation/reunion observation. These patterns are not a permanent personality label.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-attachment-shared-2",
+          "source": "psy-attachment",
+          "anchor": "Abstract: avoidance and anxiety",
+          "body": "The adult romantic-attachment meta-analysis reports differing average anxiety and avoidance scores by sex, with important between-study heterogeneity and reversed small differences in online samples.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-relationships",
+        "psy-q-development",
+        "psy-q-male-attachment",
+        "psy-q-female-attachment",
+        "psy-q-sex-group"
+      ],
+      "tension": "Infant attachment categories and adult questionnaire dimensions are related ideas but not interchangeable diagnoses. Population averages vary substantially by sample and context.",
+      "exercise": "Use a fictional relationship disagreement to identify situational, communication and attachment explanations; ask what each partner reports needing. Never label someone from one conversation.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-evolution",
+      "title": "What does evolutionary theory explain, and what does it leave unexplained?",
+      "category": "Psychology · Comparative evidence",
+      "claims": [
+        {
+          "id": "psy-claim-evolution-1",
+          "source": "psy-darwin",
+          "anchor": "Part II, chapter VIII: principles of sexual selection",
+          "body": "Darwin separates variation in reproductive success associated with mate choice or competition from survival alone. His historical claims about human groups need critical reassessment.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-evolution-2",
+          "source": "psy-evolution",
+          "anchor": "Abstract: short- and long-term strategic repertoires",
+          "body": "Sexual strategies theory proposes context-dependent mating mechanisms and recognizes both shared and sex-differentiated adaptive problems. These are hypotheses to test.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-evolution-3",
+          "source": "psy-social-roles",
+          "anchor": "Abstract: biosocial model",
+          "body": "The competing or complementary account emphasizes the interaction of biological capacities with economic and social constraints and developmental learning.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-start",
+        "psy-q-culture",
+        "psy-q-sex-group",
+        "psy-q-desire",
+        "psy-q-male-mating",
+        "psy-q-female-mating",
+        "psy-q-hormones"
+      ],
+      "tension": "Sexual selection and biosocial explanations can both make predictions; they are not mutually exclusive slogans. Ultimate evolutionary function, conscious motive and immediate hormonal or environmental mechanism are distinct.",
+      "exercise": "For a fictional preference, contrast a proposed evolved function, developmental experience and present incentive. Specify a novel cross-context observation that could distinguish the hypotheses.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-sex-group",
+      "title": "How large are sex-related psychological differences, and how much do individuals overlap?",
+      "category": "Psychology · Comparative evidence",
+      "claims": [
+        {
+          "id": "psy-claim-sex-group-1",
+          "source": "psy-meta-sim",
+          "anchor": "Abstract: 106 meta-analyses, 386 effects",
+          "body": "The average absolute standardized sex difference was about 0.21; most reported effects were small or very small. Domains differed in magnitude.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-sex-group-2",
+          "source": "psy-bigfive",
+          "anchor": "Abstract: cultural moderation of traits",
+          "body": "A large cross-cultural self-report study reported mean differences in multiple personality traits and variation across national contexts, illustrating why a broad average can mask domain-specific patterns.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-sex-group-3",
+          "source": "psy-sexdrive",
+          "anchor": "Abstract: distribution of state sex drive",
+          "body": "This meta-analysis estimates a larger average difference in one domain, illustrating why an across-domain average cannot substitute for analysis of each measure.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-traits",
+        "psy-q-test",
+        "psy-q-culture",
+        "psy-q-brain",
+        "psy-q-male-map",
+        "psy-q-female-map"
+      ],
+      "tension": "A group mean is neither a universal rule nor an individual assessment. Small average differences can be consequential in specific settings; a larger domain effect can coexist with overlapping distributions. Labels may measure sex, gender identity or investigator-assigned categories.",
+      "exercise": "Draw two equal-variance normal distributions with standardized mean gap 0.21. Observe overlap, then repeat with 0.7. State why neither identifies a person's beliefs, consent or aptitude.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-brain",
+      "title": "What do brain studies establish about sex and human behaviour?",
+      "category": "Psychology · Comparative evidence",
+      "claims": [
+        {
+          "id": "psy-claim-brain-1",
+          "source": "psy-brain-review",
+          "anchor": "Abstract: synthesis and size adjustment",
+          "body": "A broad review reports larger average male total brain size and concludes that many regional or connectivity differences shrink after size adjustment, with substantial replication problems.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-brain-2",
+          "source": "psy-brain-comment",
+          "anchor": "Abstract: roadmap and comparison of large data analyses",
+          "body": "The commentary disputes some interpretations, cites reproducible mean differences in particular regions after appropriate adjustment, and calls for precise sex definitions and methods. It distinguishes a statistical difference from two separate kinds of brain.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-sex-group",
+        "psy-q-hormones",
+        "psy-q-test",
+        "psy-q-male-hormones",
+        "psy-q-female-hormones"
+      ],
+      "tension": "The 2021 review and 2022 methodological commentary disagree about magnitude and interpretation of brain-region differences. Both resist a simplistic binary reading. Anatomical mean differences are not direct measurements of ambition, kindness or relationship preferences.",
+      "exercise": "Write two separate research questions: a regional volume comparison and a behavioural association. Identify brain-size adjustment, age, recruitment and replication as design issues; do not infer the behavioural result from anatomy alone.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-hormones",
+      "title": "Are hormones fixed causes of a person's motivation?",
+      "category": "Psychology · Comparative evidence",
+      "claims": [
+        {
+          "id": "psy-claim-hormones-1",
+          "source": "psy-testosterone-context",
+          "anchor": "Abstract: double-blind bargaining experiment",
+          "body": "Testosterone administration in a small male sample altered status-relevant behaviour in both punitive and prosocial directions depending on the social context studied.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-hormones-2",
+          "source": "psy-testosterone-null",
+          "anchor": "Abstract: two randomized placebo-controlled studies",
+          "body": "Two experiments estimated effects on men's competition entry, confidence and risk-taking that were weak and statistically indistinguishable from zero.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-hormones-3",
+          "source": "psy-cycle-desire",
+          "anchor": "Abstract: daily hormone and desire measures",
+          "body": "Repeated natural-cycle sampling associated within-person fluctuations in estradiol and progesterone with subjective desire in opposite directions; between-person effects were not clearly established.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-hormones-4",
+          "source": "psy-fatherhood",
+          "anchor": "Abstract: longitudinal cohort",
+          "body": "In a Philippines cohort, becoming a father was associated with subsequent testosterone change, suggesting social transitions and hormones can be bidirectionally related.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-brain",
+        "psy-q-male-hormones",
+        "psy-q-female-hormones",
+        "psy-q-desire",
+        "psy-q-test"
+      ],
+      "tension": "Single-dose experiments assess short-term intervention effects, whereas repeated natural measurements assess correlations or change over time. Different outcomes and contexts do not constitute a contradiction unless comparable claims are made.",
+      "exercise": "Compare a randomized intervention, a longitudinal observation and a diary correlation. State what each can and cannot establish. Do not infer someone's endocrine state from behaviour or offer treatment advice.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-desire",
+      "title": "How do libido, attraction, desire and reproductive incentives differ?",
+      "category": "Psychology · Shared fundamentals",
+      "claims": [
+        {
+          "id": "psy-claim-desire-1",
+          "source": "psy-freud",
+          "anchor": "Essay I, opening distinction between object and aim",
+          "body": "Freud distinguishes the focus of an impulse from the action it pursues, recognizing that human sexuality cannot be reduced to a single uniform pattern. His historical classifications and causal theories are not modern clinical standards.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-desire-2",
+          "source": "psy-jung",
+          "anchor": "Translator's Note and title: transformations and symbolisms of libido",
+          "body": "The English edition links desire with mythology and the evolution of thought, representing a symbolic analytic approach rather than a validated endocrine measure.",
+          "kind": "text",
+          "confidence": "moderate"
+        },
+        {
+          "id": "psy-claim-desire-3",
+          "source": "psy-sexdrive",
+          "anchor": "Abstract: conceptualization and meta-analysis",
+          "body": "The authors distinguish momentary sexual cognition, affect and behaviour from a distribution of such states across time. Their meta-analysis compares reported drives across sex groups.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-desire-4",
+          "source": "psy-ellis",
+          "anchor": "Vol. I, preface: sexual periodicity and modesty",
+          "body": "Ellis presents preliminary historical studies of sexuality, noting temporal and social variation. The period's categories, evidence and prejudices require scrutiny rather than wholesale adoption.",
+          "kind": "text",
+          "confidence": "moderate"
+        }
+      ],
+      "links": [
+        "psy-q-evolution",
+        "psy-q-relationships",
+        "psy-q-male-libido",
+        "psy-q-female-libido",
+        "psy-q-hormones",
+        "psy-q-history"
+      ],
+      "tension": "Freud's libido and Jung's symbolism are theoretical notions from a particular historical context, unlike measured momentary self-reported desire. Neither sexual behaviour nor desire alone implies consent, fertility goals, or any obligation.",
+      "exercise": "Define desire, attraction, behaviour, consent and reproductive outcome separately. For each write one measurement and one limitation. Preferences and choices are personal, variable and never presumed.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-male-map",
+      "title": "Which hypotheses and findings are worth examining in male psychology?",
+      "category": "Psychology · Male",
+      "claims": [
+        {
+          "id": "psy-claim-male-map-1",
+          "source": "psy-meta-sim",
+          "anchor": "Abstract: magnitude by psychological domain",
+          "body": "Most measured sex differences across domains were small or very small. Larger effects in some domains still require careful individual-level interpretation.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-map-2",
+          "source": "psy-status",
+          "anchor": "Abstract: fundamental status hypothesis",
+          "body": "Seeking social regard occurs across genders. Male-specific competition or status hypotheses therefore concern distributions and mechanisms, not a male monopoly.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-map-3",
+          "source": "psy-attachment",
+          "anchor": "Abstract: avoidance and anxiety dimensions",
+          "body": "Male respondents reported higher avoidance and lower anxiety on average in this synthesis, but differences varied substantially across recruitment methods and samples.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-start",
+        "psy-q-sex-group",
+        "psy-q-male-power",
+        "psy-q-male-competition",
+        "psy-q-male-traits",
+        "psy-q-male-mating",
+        "psy-q-male-libido",
+        "psy-q-male-attachment",
+        "psy-q-male-hormones",
+        "psy-q-male-development",
+        "psy-q-female-map",
+        "psy-q-compare-final"
+      ],
+      "tension": "These are research questions about averages and context, not an essence of men. Distinguish ambition from control, sexual desire from action, and being male from a history of a specific person's choices.",
+      "exercise": "Build a concept map for three fictional men with different values and circumstances. Use shared psychological mechanisms first; add a sex-related study only if it addresses the specific outcome.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-male-power",
+      "title": "Do men uniquely seek power or status?",
+      "category": "Psychology · Male",
+      "claims": [
+        {
+          "id": "psy-claim-male-power-1",
+          "source": "psy-hume",
+          "anchor": "Book II, Part I, sections II–VI: pride and humility",
+          "body": "Hume analyzes pride and humility as passions oriented toward the self and connected to valued qualities or objects. This is a historically general model, not a male-only impulse.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-power-2",
+          "source": "psy-status",
+          "anchor": "Abstract: variation across genders and culture",
+          "body": "Respect and admiration appear motivationally important across genders. The review does not identify a uniquely male drive.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-power-3",
+          "source": "psy-agency",
+          "anchor": "Abstract: roles and dominance-related behaviour",
+          "body": "In event sampling, social hierarchy predicted agency, whereas gender did not. A man can express more or less agency depending on role in the same workplace.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-power-4",
+          "source": "psy-competition",
+          "anchor": "Abstract: pooled competition-entry gap and moderators",
+          "body": "In experimental tournaments men chose competitive payment about 13 percentage points more often on average; the gap was near zero in some tasks and field-like settings.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-male-map",
+        "psy-q-status",
+        "psy-q-male-competition",
+        "psy-q-female-agency",
+        "psy-q-sex-group"
+      ],
+      "tension": "A difference in competitive behaviour is not a proof of a general preference for control over others. Status, autonomy, leadership and coercion are separate constructs. The matched workplace data show situational variation.",
+      "exercise": "Write measurable definitions for status, decision authority and competition entry. Form a hypothesis about one outcome only, then list a female or male counterexample and a contextual alternative.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-male-competition",
+      "title": "When do male risk-taking and competition differences appear?",
+      "category": "Psychology · Male",
+      "claims": [
+        {
+          "id": "psy-claim-male-competition-1",
+          "source": "psy-impulsivity",
+          "anchor": "Abstract: motivational and executive measures",
+          "body": "Men had higher average questionnaire sensation seeking and behavioural risk measures; women were more punishment sensitive, while reward sensitivity was essentially equal in the pooled results.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-competition-2",
+          "source": "psy-competition",
+          "anchor": "Abstract: 110 studies and task moderators",
+          "body": "The pooled sex gap in tournament entry varied sharply by task, sample and setting, with much smaller estimates outside the classic student math-lab design.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-competition-3",
+          "source": "psy-leadership",
+          "anchor": "Abstract: pooled contexts",
+          "body": "Meta-analytic ratings across diverse leadership settings did not show an overall effectiveness gap. A competitive preference is not an effectiveness measure.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-male-map",
+        "psy-q-male-power",
+        "psy-q-female-agency",
+        "psy-q-female-stability",
+        "psy-q-test"
+      ],
+      "tension": "Sensation seeking, risk taking and choosing a tournament are distinct outcomes. Context and tasks moderate effects, and evidence for higher reward sensitivity was not found in one review. These studies do not establish greater skill, courage or leadership ability.",
+      "exercise": "Design two hypothetical low-stakes tasks with equivalent expected value, one public and one private. Write predictions for each without assigning gender-specific traits to a participant.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-male-traits",
+      "title": "How do male personality and self-esteem averages compare with individual variation?",
+      "category": "Psychology · Male",
+      "claims": [
+        {
+          "id": "psy-claim-male-traits-1",
+          "source": "psy-bigfive",
+          "anchor": "Abstract: cross-national self-report trait scores",
+          "body": "Women reported higher levels of several measured traits on average than men in most of 55 nations. Results do not make male or female personality types mutually exclusive.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-traits-2",
+          "source": "psy-selfesteem",
+          "anchor": "Abstract: two large quantitative analyses",
+          "body": "A small average male advantage in global self-esteem was reported, strongest in late adolescence in one analysis; estimates varied across datasets.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-traits-3",
+          "source": "psy-meta-sim",
+          "anchor": "Abstract: heterogeneity by domain",
+          "body": "The overall difference across many measures was relatively small. Separate trait and age-specific estimates from broad generalizations.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-male-map",
+        "psy-q-traits",
+        "psy-q-sex-group",
+        "psy-q-female-traits",
+        "psy-q-culture"
+      ],
+      "tension": "A slight mean difference in global self-esteem or traits cannot justify judgments about capability, emotional life or another person's identity. Self-report and observer report may measure different things.",
+      "exercise": "Using a fictional person, describe behaviour rather than a label. Compare the expected inference from one observation to the evidence from a validated repeated trait assessment.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-male-mating",
+      "title": "What does research say about men's stated partner preferences versus actual attraction?",
+      "category": "Psychology · Male",
+      "claims": [
+        {
+          "id": "psy-claim-male-mating-1",
+          "source": "psy-mate45",
+          "anchor": "Abstract: preferences in 45 countries",
+          "body": "Men expressed relatively stronger average preference for attractiveness and youth than women did in the multi-country survey. This concerns comparative ratings of stated ideals.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-mating-2",
+          "source": "psy-speeddate",
+          "anchor": "Abstract: pre-event ideals and actual romantic interest",
+          "body": "The study reproduced traditional stated-preference differences but found no sex interaction for how candidates' attractiveness or earnings predicted actual first romantic interest.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-mating-3",
+          "source": "psy-evolution",
+          "anchor": "Abstract: context-dependent short and long-term strategies",
+          "body": "The theory proposes that possible mating motives shift with circumstances for both men and women. It does not establish that every man prioritizes a single kind of partner.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-male-map",
+        "psy-q-evolution",
+        "psy-q-relationships",
+        "psy-q-female-mating",
+        "psy-q-male-libido"
+      ],
+      "tension": "Cross-national averages replicate some stated preferences, but speed-dating studies show that declared preferences do not necessarily predict choices in the same way. Neither implies universal attraction patterns, relationship intentions or consent.",
+      "exercise": "For a fictional survey, distinguish an ideal checklist, an actual decision, and later relationship suitability. State which measure would answer your chosen question.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-male-libido",
+      "title": "What is known about average male sexual desire?",
+      "category": "Psychology · Male",
+      "claims": [
+        {
+          "id": "psy-claim-male-libido-1",
+          "source": "psy-sexdrive",
+          "anchor": "Abstract: 211 studies and 621,463 persons",
+          "body": "The meta-analysis estimated a stronger average reported sex drive in men (g about 0.69), with a medium-to-large standardized difference and substantial individual overlap.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-libido-2",
+          "source": "psy-sexdrive-debate",
+          "anchor": "Abstract: proposed context and sociocultural factors",
+          "body": "The commentary proposes that unequal sexual experiences, stigma and narrow definitions of sexual activity may contribute to the difference. It does not supply a new estimate eliminating the difference.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-libido-3",
+          "source": "psy-sexdrive-reply",
+          "anchor": "Abstract: points of agreement and uncertainties",
+          "body": "The original authors acknowledge that context may matter, negative sexual experiences could contribute, and the practical impact is unclear; their reported mean estimate remains evidence for that specific measurement.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-male-map",
+        "psy-q-desire",
+        "psy-q-male-mating",
+        "psy-q-female-libido",
+        "psy-q-hormones"
+      ],
+      "tension": "A higher reported average is not a constant state or universal individual feature. Measurement, social expectations and the relationship context matter; sexual desire does not justify expectations about anyone's willingness.",
+      "exercise": "Compare two anonymous fictional self-report questionnaires with different definitions of desire. Identify which questions measure thought, feeling or behaviour and avoid inferring consent.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-male-attachment",
+      "title": "Are men naturally less attached, or differently likely to report attachment?",
+      "category": "Psychology · Male",
+      "claims": [
+        {
+          "id": "psy-claim-male-attachment-1",
+          "source": "psy-attachment",
+          "anchor": "Abstract: male mean avoidance and anxiety, sample heterogeneity",
+          "body": "Male respondents scored higher on average on avoidance and lower on anxiety than female respondents overall, but effect sizes were substantially smaller in college samples and reversed in web samples.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-attachment-2",
+          "source": "psy-belong",
+          "anchor": "Abstract: stable social bonds",
+          "body": "Attachment to enduring positive bonds is a broadly documented human motive. The review does not imply that men are less capable of intimacy.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-attachment-3",
+          "source": "psy-paternal-care",
+          "anchor": "Abstract: human paternal care",
+          "body": "The review treats human paternal investment as a meaningful exception among mammalian mating and care patterns and examines the ecological and social conditions for paternal involvement.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-male-map",
+        "psy-q-attachment-shared",
+        "psy-q-relationships",
+        "psy-q-female-attachment",
+        "psy-q-male-hormones"
+      ],
+      "tension": "Avoidance and anxiety questionnaire scores are not a person's actual capacity for love, commitment or parenting. Samples differ by recruitment, relationship situation and culture.",
+      "exercise": "For a fictional partner seeking more space, compare possible explanations: time pressure, conflict, preference for quiet, relationship history. Validate with direct conversation rather than assigning an attachment style.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-male-hormones",
+      "title": "Does testosterone automatically make men aggressive or power-seeking?",
+      "category": "Psychology · Male",
+      "claims": [
+        {
+          "id": "psy-claim-male-hormones-1",
+          "source": "psy-testosterone-context",
+          "anchor": "Abstract: fairness, punishment and status-relevant response",
+          "body": "A randomized study in healthy young men reports greater punishment of unfair offers and context-dependent prosocial responses, inconsistent with a simple indiscriminate aggression account.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-hormones-2",
+          "source": "psy-testosterone-null",
+          "anchor": "Abstract: two placebo-controlled experiments",
+          "body": "The two randomized experiments find no statistically clear overall treatment effect on economic competition entry, self-confidence or risk-taking dimensions studied.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-hormones-3",
+          "source": "psy-fatherhood",
+          "anchor": "Abstract: 4.5-year follow-up and childcare involvement",
+          "body": "Men who became partnered fathers showed changes in testosterone, with lower levels among some more involved fathers; the result is compatible with feedback between social life and hormones.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-male-map",
+        "psy-q-hormones",
+        "psy-q-male-power",
+        "psy-q-male-attachment",
+        "psy-q-brain"
+      ],
+      "tension": "The positive context-specific bargaining effects and weak average economic risk/competition effects concern different tasks. A hormone level is not a reliable test of a man's intentions. Observational associations can reflect changing life circumstances.",
+      "exercise": "Compare the specific outcome in each study. Identify intervention, outcome, context and sample. Form a narrow testable hypothesis and do not generalize it to aggression in daily life.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-male-development",
+      "title": "How do boys' emotion expression and aggression change with context and age?",
+      "category": "Psychology · Male",
+      "claims": [
+        {
+          "id": "psy-claim-male-development-1",
+          "source": "psy-child-emotion",
+          "anchor": "Abstract: age and setting moderation",
+          "body": "Boys averaged slightly more externalizing emotion overall; the pooled gap in separate age groups shifted direction in adolescence. Age, task and interaction partner mattered.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-development-2",
+          "source": "psy-child-aggression",
+          "anchor": "Abstract: direct versus indirect aggression",
+          "body": "Across 148 studies of children and adolescents, boys showed more direct aggression on average, while mean sex differences in indirect aggression were trivial.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-male-development-3",
+          "source": "psy-os-development",
+          "anchor": "9.3: social and emotional development",
+          "body": "Developmental accounts emphasize changing social environments and attachment across infancy, childhood and adolescence. Age-specific behaviour should not be read as an adult trait.",
+          "kind": "text",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-male-map",
+        "psy-q-development",
+        "psy-q-emotion",
+        "psy-q-female-development",
+        "psy-q-sex-group",
+        "psy-q-male-competition"
+      ],
+      "tension": "More visible externalizing behaviours are not evidence that boys have fewer internal feelings. Average direct aggression differs by age and context; mean indirect aggression differences were negligible in one synthesis. Individual support needs should be assessed directly.",
+      "exercise": "Compare fictional situations at home, with peers and alone. Design age-appropriate observations to distinguish outward expression from self-reported feeling; never diagnose a child from a behaviour.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-female-map",
+      "title": "Which hypotheses and findings are worth examining in female psychology?",
+      "category": "Psychology · Female",
+      "claims": [
+        {
+          "id": "psy-claim-female-map-1",
+          "source": "psy-sdt",
+          "anchor": "Abstract: core psychological needs",
+          "body": "Autonomy, competency and social connection are proposed as widely relevant human needs. This does not imply that women seek safety at the expense of agency.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-map-2",
+          "source": "psy-meta-sim",
+          "anchor": "Abstract: overall small absolute difference",
+          "body": "A broad quantitative synthesis finds overlap across most measured dimensions while acknowledging larger effects in some domains.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-map-3",
+          "source": "psy-social-roles",
+          "anchor": "Abstract: biosocial interaction",
+          "body": "Social and economic organization interacts with physical capacities and development; explanations of female psychology should specify the actual context rather than treat a historical division of labour as a fixed destiny.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-start",
+        "psy-q-sex-group",
+        "psy-q-female-stability",
+        "psy-q-female-agency",
+        "psy-q-female-traits",
+        "psy-q-female-mating",
+        "psy-q-female-libido",
+        "psy-q-female-attachment",
+        "psy-q-female-hormones",
+        "psy-q-female-development",
+        "psy-q-male-map",
+        "psy-q-compare-final"
+      ],
+      "tension": "Female psychology is not reducible to reproduction or seeking a provider. Relevant averages may reflect biology, social opportunities, measurement or their interaction. Women differ in gender identity, orientation, interests, goals and relationships.",
+      "exercise": "Compare three fictional women with distinct professional, relational and personal goals. Draw both shared needs and any narrowly supported group-level pattern, noting why the latter cannot be assumed for an individual.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-female-stability",
+      "title": "Does a preference for stability explain women's behaviour?",
+      "category": "Psychology · Female",
+      "claims": [
+        {
+          "id": "psy-claim-female-stability-1",
+          "source": "psy-mate45",
+          "anchor": "Abstract: older partners and financial prospects",
+          "body": "Women in this cross-cultural study gave relatively higher stated importance to a partner's financial prospects and age than men did. The finding does not measure an overarching stability trait.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-stability-2",
+          "source": "psy-impulsivity",
+          "anchor": "Abstract: punishment and reward sensitivity",
+          "body": "Women showed higher average punishment sensitivity in the reviewed measures while men did not differ reliably in reward sensitivity. These experimental and questionnaire constructs are narrower than a desire for stability.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-stability-3",
+          "source": "psy-sdt",
+          "anchor": "Abstract: autonomy, competence and relatedness",
+          "body": "The theory connects motivation and wellbeing to experienced choice, effective action and connection across people; stability is not the absence of autonomy.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-stability-4",
+          "source": "psy-status",
+          "anchor": "Abstract: status motivation across gender",
+          "body": "The review finds mental and social consequences of status across genders, contrary to a strict division between male ambition and female security.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-female-map",
+        "psy-q-needs",
+        "psy-q-female-mating",
+        "psy-q-female-attachment",
+        "psy-q-male-power",
+        "psy-q-female-agency"
+      ],
+      "tension": "Partner financial prospects, avoiding losses and wanting relational stability are different measurements. A mean in one domain cannot establish dependency, lack of ambition or the motivation of any woman. Both men and women value security and connection.",
+      "exercise": "Split stability into income security, physical safety, relational trust and life predictability. Propose separate measurements for each. Compare stated priorities to actual choices and avoid gender-based assumptions.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-female-agency",
+      "title": "Do women's leadership, agency and competition preferences depend on roles?",
+      "category": "Psychology · Female",
+      "claims": [
+        {
+          "id": "psy-claim-female-agency-1",
+          "source": "psy-wollstonecraft",
+          "anchor": "Chapter II: prevailing opinion of sexual character",
+          "body": "Wollstonecraft challenges the idea of different moral capacities for women and men by pointing to education and expectations as sources of apparent differences. This is a historical argument, not a randomized test.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-agency-2",
+          "source": "psy-agency",
+          "anchor": "Abstract: workplace status and communion",
+          "body": "Agency varied with the status of the interaction partner and did not differ by gender in the event-sampling result; women's average communion scores were higher.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-agency-3",
+          "source": "psy-leadership",
+          "anchor": "Abstract: all leadership contexts combined",
+          "body": "The meta-analysis reported no overall sex difference in perceived effectiveness; rating source and setting are relevant moderators.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-agency-4",
+          "source": "psy-competition",
+          "anchor": "Abstract: pooled gap, sample and task",
+          "body": "The sex difference in tournament entry was much smaller in certain verbal or field-like contexts than in math tasks with student laboratory samples.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-female-map",
+        "psy-q-female-stability",
+        "psy-q-male-power",
+        "psy-q-male-competition",
+        "psy-q-social",
+        "psy-q-test"
+      ],
+      "tension": "The evidence distinguishes behaviour under specific authority relationships, choosing tournaments, and ratings of leadership effectiveness. It does not support a ranking of men's and women's inherent competence.",
+      "exercise": "At a fictional organization, separate employees' willingness to enter competition, measured performance and evaluation by others. Explain how role or opportunity could change each independently.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-female-traits",
+      "title": "What do personality and self-esteem studies actually say about women?",
+      "category": "Psychology · Female",
+      "claims": [
+        {
+          "id": "psy-claim-female-traits-1",
+          "source": "psy-bigfive",
+          "anchor": "Abstract: 55-nation samples",
+          "body": "Women reported higher average scores on several Big Five dimensions in most nations, with variation across country-level development measures.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-traits-2",
+          "source": "psy-selfesteem",
+          "anchor": "Abstract: global self-esteem measures",
+          "body": "Two analyses suggested a small average difference favoring males, with age-related patterns and variable estimates. This is not a measure of anyone's competence or worth.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-traits-3",
+          "source": "psy-culture",
+          "anchor": "Abstract: measurement and self-understanding",
+          "body": "Cultural differences in self-report and reliance on traits complicate the use of a supposedly universal personality stereotype.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-female-map",
+        "psy-q-traits",
+        "psy-q-sex-group",
+        "psy-q-male-traits",
+        "psy-q-culture"
+      ],
+      "tension": "Mean ratings of agreeableness, neuroticism or self-esteem are not judgments of virtue, rationality, fragility or suitability for a role. Response styles and social expectations can influence measurements.",
+      "exercise": "Draw overlapping distributions for a trait from a fictional sample. Write how the mean and variance differ and why no single person's trait is inferable from the group label.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-female-mating",
+      "title": "How do female stated partner preferences compare with choices in actual encounters?",
+      "category": "Psychology · Female",
+      "claims": [
+        {
+          "id": "psy-claim-female-mating-1",
+          "source": "psy-mate45",
+          "anchor": "Abstract: stated partner-age and resource preferences",
+          "body": "Across 45 countries, women more than men indicated a preference for older partners and financial prospects on average.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-mating-2",
+          "source": "psy-speeddate",
+          "anchor": "Abstract: actual interest versus stated ideals",
+          "body": "The study found no sex difference in the associations of actual initial attraction with attractiveness or earning prospects, despite traditional sex differences in stated ideals.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-mating-3",
+          "source": "psy-social-roles",
+          "anchor": "Abstract: material, social and developmental circumstances",
+          "body": "The biosocial framework proposes that social and economic structure interacts with reproductive physiology and developmental experience. This offers additional mechanisms to evaluate alongside evolved preference hypotheses.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-female-map",
+        "psy-q-female-stability",
+        "psy-q-relationships",
+        "psy-q-male-mating",
+        "psy-q-evolution",
+        "psy-q-female-libido"
+      ],
+      "tension": "Stated preferences for earning prospects or age replicate in cross-national data but actual desire depends on an encounter and context. Mating preferences are not equivalent to all relationship goals, nor does an economic preference imply exploitation.",
+      "exercise": "Create a fictional questionnaire where financial security, kindness, mutual attraction and shared values are separate. Compare ideal ratings to voluntarily self-reported experience without assuming predictable choices.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-female-libido",
+      "title": "Can female desire be understood without a single fixed sex-drive stereotype?",
+      "category": "Psychology · Female",
+      "claims": [
+        {
+          "id": "psy-claim-female-libido-1",
+          "source": "psy-sexdrive",
+          "anchor": "Abstract: frequency distribution of state desire",
+          "body": "The meta-analysis reports lower average measured drive among women than men in its broad pooled literature. It cannot determine a particular woman's desire at a given time.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-libido-2",
+          "source": "psy-sexdrive-debate",
+          "anchor": "Abstract: alternative sociocultural interpretation",
+          "body": "Conley and Yang argue that women's negative sexual experiences, stigma and restrictive definitions may contribute to group differences. This is a proposed explanation rather than proof that the pooled gap disappears.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-libido-3",
+          "source": "psy-sexdrive-reply",
+          "anchor": "Abstract: agreement and open questions",
+          "body": "The response accepts possible social contributions and emphasizes uncertainty about the practical significance and origins of the measured sex difference.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-libido-4",
+          "source": "psy-cycle-desire",
+          "anchor": "Abstract: within-cycle variation and between-person uncertainty",
+          "body": "Natural-cycle diary estimates suggest that desire can fluctuate within a person with particular hormone measures, but results do not justify predicting desire from a cycle stage or presuming willingness.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-female-map",
+        "psy-q-desire",
+        "psy-q-female-mating",
+        "psy-q-female-hormones",
+        "psy-q-male-libido"
+      ],
+      "tension": "Average group estimates, intraindividual variation and commentators' proposed social mechanisms answer different questions. Lower average reported desire does not imply it is absent, that everyone conforms or that a person is consenting.",
+      "exercise": "Distinguish momentary desire, reported frequency, relationship quality and consent. Write how you would respectfully check a person's own experience if the topic were mutually appropriate.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-female-attachment",
+      "title": "How do attachment and relational security vary within women?",
+      "category": "Psychology · Female",
+      "claims": [
+        {
+          "id": "psy-claim-female-attachment-1",
+          "source": "psy-attachment",
+          "anchor": "Abstract: mean difference and recruitment context",
+          "body": "Women had higher anxiety and lower avoidance scores on average in this meta-analysis; the estimate changed by sample type, including differing directions in online data.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-attachment-2",
+          "source": "psy-belong",
+          "anchor": "Abstract: stable, non-aversive relationships",
+          "body": "A desire for stable positive bonds is broadly shared across humans. It cannot be assigned to women alone.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-attachment-3",
+          "source": "psy-sdt",
+          "anchor": "Abstract: relatedness and autonomy",
+          "body": "Connection and autonomy can coexist. Healthy motivation is not measured by willingness to submit to another person's wishes.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-female-map",
+        "psy-q-attachment-shared",
+        "psy-q-relationships",
+        "psy-q-female-stability",
+        "psy-q-male-attachment"
+      ],
+      "tension": "Attachment anxiety is not love, loyalty or irrationality; avoidance is not autonomy. A higher average in one measure cannot be inferred from female sex or used to exploit emotional dependency.",
+      "exercise": "For an imagined relationship, distinguish anxiety, trust, actual partner reliability and current stress. Ask what evidence would support each rather than attributing all relational needs to gender.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-female-hormones",
+      "title": "How do ovarian hormones, cycles and mood relate to individual variation?",
+      "category": "Psychology · Female",
+      "claims": [
+        {
+          "id": "psy-claim-female-hormones-1",
+          "source": "psy-cycle-desire",
+          "anchor": "Abstract: daily sampling and subjective desire",
+          "body": "The daily diary study associated estradiol positively and progesterone negatively with within-cycle variations in reported desire, without clear between-woman effects.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-hormones-2",
+          "source": "psy-cycle-mood",
+          "anchor": "Abstract: review of 47 prospective studies",
+          "body": "The review found inconsistent links between negative mood and cycle phases and no clear general-population premenstrual negative mood syndrome. Variation in methods prevented pooled estimation.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-hormones-3",
+          "source": "psy-brain-comment",
+          "anchor": "Abstract: analysis and interpretation of biological differences",
+          "body": "Neurobiological comparisons need explicit measures, sample definitions and analytical corrections. Sex-related biology does not directly predict a person's emotional state.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-female-map",
+        "psy-q-hormones",
+        "psy-q-brain",
+        "psy-q-female-libido",
+        "psy-q-emotion"
+      ],
+      "tension": "Natural cycles are heterogeneous, and a hormone association with desire is not evidence for a general emotional deficit. The review concerns the general nonclinical population; people with menstrual symptoms can have distinct needs.",
+      "exercise": "Separate mood, desire and hormone measurements in a fictional time-series. Compare within-person and between-person patterns. Do not infer another person's cycle or provide medical advice.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-female-development",
+      "title": "How do girls' emotion expression and social learning develop?",
+      "category": "Psychology · Female",
+      "claims": [
+        {
+          "id": "psy-claim-female-development-1",
+          "source": "psy-child-emotion",
+          "anchor": "Abstract: girls' positive/internalizing emotions and moderators",
+          "body": "Girls showed slightly more positive and internalizing emotion on average; the mean differences were very small overall and moderated by age and interpersonal context.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-development-2",
+          "source": "psy-child-aggression",
+          "anchor": "Abstract: direct and indirect aggression",
+          "body": "The review found nominal or trivial mean sex differences for indirect aggression, contrary to a strong claim that girls inherently prefer indirect harm.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-development-3",
+          "source": "psy-os-modeling",
+          "anchor": "6.4: learning through models",
+          "body": "Children may learn conduct by observing parents, peers and others, with opportunity and motivation affecting expression. This is one possible developmental mechanism to test.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-female-development-4",
+          "source": "psy-wollstonecraft",
+          "anchor": "Chapter II: expectations and education",
+          "body": "The historical essay argues that unequal expectations and instruction shape what observers take to be female character; the argument raises a question about socialization, not an empirical estimate.",
+          "kind": "text",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-female-map",
+        "psy-q-development",
+        "psy-q-emotion",
+        "psy-q-male-development",
+        "psy-q-culture",
+        "psy-q-female-traits"
+      ],
+      "tension": "A very small average difference in outward expression is not evidence of fixed emotionality, and indirect aggression is not a universal female pattern. Childhood, adolescence and adult social roles must be distinguished.",
+      "exercise": "Compare two fictional scenarios where the same child responds differently to peers versus family. Consider social learning and immediate setting before making a trait inference.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-history",
+      "title": "How have explanations of mind changed over the centuries?",
+      "category": "Psychology · Historical and popular thought",
+      "claims": [
+        {
+          "id": "psy-claim-history-1",
+          "source": "psy-aristotle",
+          "anchor": "Book II, ch. 1–4: habit and virtue",
+          "body": "Aristotle treats dispositions as developed through repeated activity; ethical flourishing is normative and does not reduce to a modern empirical personality score.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-history-2",
+          "source": "psy-hume",
+          "anchor": "Book II, part III: liberty and necessity; influencing motives",
+          "body": "Hume emphasizes the role of passions and habitual association in action; his account of agency is a philosophical argument, not a causal experiment.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-history-3",
+          "source": "psy-jung-method",
+          "anchor": "Chapter II: association experiments",
+          "body": "The early analytical method examined associations, delays and disturbances; it illustrates historical hypotheses about complexes, not a validated way to expose another person's hidden intentions.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-history-4",
+          "source": "psy-freud",
+          "anchor": "First and second contributions: sexual aberrations and infantile sexuality",
+          "body": "Freud broadened the concept of sexuality and proposed developmental mechanisms from clinical and theoretical analysis; later evidence does not validate all his stage or family-conflict explanations.",
+          "kind": "text",
+          "confidence": "moderate"
+        },
+        {
+          "id": "psy-claim-history-5",
+          "source": "psy-james-habit",
+          "anchor": "Chapter IV: Habit",
+          "body": "James emphasized repeated conduct, plasticity and practical habits; his historical neurophysiology is not identical to current learning science.",
+          "kind": "text",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-start",
+        "psy-q-learning",
+        "psy-q-emotion",
+        "psy-q-desire",
+        "psy-q-religious-meaning",
+        "psy-q-test",
+        "psy-q-popular"
+      ],
+      "tension": "These traditions differ in what counts as evidence: ethics, introspective description, clinical interpretation and controlled experiment. Historical influence is not evidence of present empirical validity.",
+      "exercise": "Choose one act of self-restraint. Compare an Aristotelian description of character, a Freudian hypothesis and a modern learning explanation. Write down a distinct question each can answer.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-popular",
+      "title": "What can we learn from popular psychology without mistaking advice for evidence?",
+      "category": "Psychology · Historical and popular thought",
+      "claims": [
+        {
+          "id": "psy-claim-popular-1",
+          "source": "psy-carnegie",
+          "anchor": "Official training article: social engagement at work",
+          "body": "The advice to listen attentively and avoid monopolizing conversations is a practical approach to connection; it offers neither universal laws nor guaranteed outcomes.",
+          "kind": "text",
+          "confidence": "moderate"
+        },
+        {
+          "id": "psy-claim-popular-2",
+          "source": "psy-ask",
+          "anchor": "Abstract: follow-up questions and liking",
+          "body": "The conversational findings provide a narrow empirical comparison: follow-up questions can improve perceived responsiveness and liking in settings studied, not necessarily all social or commercial outcomes.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-popular-3",
+          "source": "psy-kahneman-pop",
+          "anchor": "Publisher synopsis: intuitive and deliberative processes",
+          "body": "The book presents fast-intuitive and slower deliberative thinking as an accessible organizing contrast; the summary alone cannot establish that every claim in the book has replicated.",
+          "kind": "text",
+          "confidence": "moderate"
+        },
+        {
+          "id": "psy-claim-popular-4",
+          "source": "psy-heuristics",
+          "anchor": "Article: representativeness, availability, anchoring",
+          "body": "Judgment under uncertainty can be affected by salient examples, resemblance and initial values in specific tasks; these findings do not provide mind-reading rules.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-communication",
+        "psy-q-mindreading",
+        "psy-q-test",
+        "psy-q-persuasion",
+        "psy-q-history"
+      ],
+      "tension": "The strongest popular explanations are starting hypotheses. Reliability varies by finding, task and study design; the book's explanatory framework is not a literal two-processor model.",
+      "exercise": "Select a popular claim such as asking questions makes everybody like you. Rewrite it as a measurable, falsifiable proposition; name an alternative explanation and a comparison group.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-persuasion",
+      "title": "How do attitudes change, and where does voluntary influence end?",
+      "category": "Psychology · Shared fundamentals",
+      "claims": [
+        {
+          "id": "psy-claim-persuasion-1",
+          "source": "psy-os-persuasion",
+          "anchor": "12.3: persuasion, elaboration likelihood and cognitive dissonance",
+          "body": "The chapter distinguishes persuasion based on message reasoning from cues that require less elaboration, and introduces dissonance between cognitions and behaviour.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-persuasion-2",
+          "source": "psy-sdt",
+          "anchor": "Abstract: autonomy and controlling versus supportive contexts",
+          "body": "Support for volition is associated with higher quality motivation; compliance under pressure is not equivalent to freely endorsed commitment.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-persuasion-3",
+          "source": "psy-heuristics",
+          "anchor": "Article: anchoring and availability",
+          "body": "Judgments can be biased by irrelevant anchors and salient memories; good reasoning involves checking evidence and alternatives, not only measuring whether a message worked.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-popular",
+        "psy-q-communication",
+        "psy-q-social",
+        "psy-q-needs",
+        "psy-q-test"
+      ],
+      "tension": "A message can prompt obedience without producing genuine understanding. Correlation, attitude change and action are different outcomes; informed refusal must remain possible.",
+      "exercise": "Compare two fictional presentations of a proposal. Check whether each accurately states benefits, drawbacks, alternatives and a meaningful opportunity to decline.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-relationship-safety",
+      "title": "How should conflict and aggression be interpreted in close relationships?",
+      "category": "Psychology · Comparative evidence",
+      "claims": [
+        {
+          "id": "psy-claim-relationship-safety-1",
+          "source": "psy-partner-aggression",
+          "anchor": "Abstract: prevalence, severity, injury and measurement",
+          "body": "This meta-analysis distinguished reported physical acts from resulting injuries and found differences depending on the measure: women slightly more often reported physical acts, whereas men more often inflicted injuries. Aggregates from heterosexual sample studies do not describe every relationship.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-relationship-safety-2",
+          "source": "psy-child-aggression",
+          "anchor": "Abstract: direct versus indirect aggression and adjustment",
+          "body": "Direct aggression was more common in boys in the pooled child and adolescent literature, while indirect aggression had a very small sex difference. Development and outcome measures matter.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-relationship-safety-3",
+          "source": "psy-os-social",
+          "anchor": "12.1: explanations at person and situation levels",
+          "body": "Social-context analysis helps separate immediate contingencies from enduring dispositions, but does not excuse an individual's harm.",
+          "kind": "text",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-relationships",
+        "psy-q-attachment-shared",
+        "psy-q-male-development",
+        "psy-q-female-development",
+        "psy-q-test"
+      ],
+      "tension": "Counting acts, evaluating coercion, injury and fear, and judging criminal or clinical risk are different tasks. An average difference cannot identify a particular perpetrator or victim.",
+      "exercise": "Analyze a fictional disagreement by distinguishing requests, coercion, escalation and voluntary disengagement. Where serious harm is present, prioritize safety and qualified help rather than a speculative personality explanation.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-religious-meaning",
+      "title": "What is the relationship between meaning, self-transcendence and religious experience?",
+      "category": "Psychology · Historical and popular thought",
+      "claims": [
+        {
+          "id": "psy-claim-religious-meaning-1",
+          "source": "psy-james-religion",
+          "anchor": "Lecture I: religion and neurology; lectures VI–VII: the sick soul",
+          "body": "James argues that a proposed psychological or neurological origin need not settle the value of an experience. His lectures collect descriptions of religious experience, not controlled proof of supernatural claims.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-religious-meaning-2",
+          "source": "psy-symposium",
+          "anchor": "Diotima's speech on love and ascent",
+          "body": "The dialogical ascent moves from attachment to particular beauties toward contemplation of beauty; it is a metaphysical and ethical account, not a modern measurement of sexual motivation.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-religious-meaning-3",
+          "source": "psy-os-motivation",
+          "anchor": "10.1: intrinsic and extrinsic motivation",
+          "body": "Motivation may arise from inherent interest or separable outcomes, and goal-directed behaviour has multiple possible explanations.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-religious-meaning-4",
+          "source": "psy-sdt",
+          "anchor": "Abstract: intrinsic motivation and wellbeing",
+          "body": "A sense of volition, competence and belonging helps explain engagement in meaningful pursuits without presuming that external rewards are the sole motive.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-history",
+        "psy-q-needs",
+        "psy-q-desire",
+        "psy-q-start"
+      ],
+      "tension": "First-person meaning, social belonging, psychological benefit and metaphysical truth are distinct questions. Scientific measurements do not exhaust the philosophical question of meaning, and a spiritual tradition alone does not establish empirical causation.",
+      "exercise": "Compare one fictional contemplative practice as an ethical commitment, a personal experience and a social activity; write one question appropriate to each perspective.",
+      "status": "draft"
+    },
+    {
+      "id": "psy-q-compare-final",
+      "title": "How should we integrate shared traits and sex-linked group tendencies?",
+      "category": "Psychology · Comparative evidence",
+      "claims": [
+        {
+          "id": "psy-claim-compare-final-1",
+          "source": "psy-meta-sim",
+          "anchor": "Abstract: absolute differences, domains and variability",
+          "body": "Across a large collection of meta-analytic estimates, the average absolute difference was relatively small, while particular domains exhibited larger differences. A single grand average cannot describe every trait.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-compare-final-2",
+          "source": "psy-status",
+          "anchor": "Abstract: status motivation in people across groups",
+          "body": "The review treats status as a widespread human motive, not a uniquely male motive; the form and management of status vary across situations.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-compare-final-3",
+          "source": "psy-mate45",
+          "anchor": "Abstract: cross-national differences in stated partner preferences",
+          "body": "The study reports average sex-linked preference differences that recur across surveyed countries, including age, attractiveness and financial prospects; replication of preferences is not evidence of universality for every individual.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-compare-final-4",
+          "source": "psy-brain-comment",
+          "anchor": "Abstract: careful sex and gender analysis",
+          "body": "The authors argue for studying biological sex-related variation rigorously rather than ignoring it, with appropriate adjustment, analysis and interpretation.",
+          "kind": "study",
+          "confidence": "high"
+        },
+        {
+          "id": "psy-claim-compare-final-5",
+          "source": "psy-speeddate",
+          "anchor": "Abstract: stated preferences and actual attraction",
+          "body": "Predicted sex differences based on ratings of ideal partners did not consistently describe associations of attractiveness and earning prospects with interest in real interaction.",
+          "kind": "study",
+          "confidence": "high"
+        }
+      ],
+      "links": [
+        "psy-q-test",
+        "psy-q-male-map",
+        "psy-q-female-map",
+        "psy-q-brain",
+        "psy-q-evolution",
+        "psy-q-relationships"
+      ],
+      "tension": "Differences and similarities both matter. A mean preference can shift the probability distribution while the distributions substantially overlap; biological, developmental and cultural mechanisms may coexist. Group profiles do not substitute for hearing a person.",
+      "exercise": "Choose one comparative claim. Record the population, measurement, effect size or qualitative limit, overlap, plausible causes, conflicting evidence, and what data about a specific person would actually be informative.",
+      "status": "draft"
+    }
+  ]
+}

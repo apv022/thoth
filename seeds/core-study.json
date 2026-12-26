@@ -1,0 +1,1113 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "3283",
+      "title": "Upanishads · Swami Paramananda",
+      "tradition": "Upanishadic",
+      "language": "Sanskrit → English",
+      "url": "https://www.gutenberg.org/cache/epub/3283/pg3283.txt",
+      "catalog": "3283",
+      "quality": "Digital text · OCR unscored",
+      "rights": "US public domain edition · paraphrase only",
+      "scope": "Selected passages",
+      "sha256": "2ffc941173d8fd10c16eea7bfb4ab2ace13cf9e734228c71f367402f9236aa46"
+    },
+    {
+      "id": "2017",
+      "title": "Dhammapada · F. Max Müller",
+      "tradition": "Early Buddhism",
+      "language": "Pali → English",
+      "url": "https://www.gutenberg.org/cache/epub/2017/pg2017.txt",
+      "catalog": "2017",
+      "quality": "Digital text · OCR unscored",
+      "rights": "US public domain edition · paraphrase only",
+      "scope": "Selected passages",
+      "sha256": "f2d09ebf28af0bf87ae7be7635d485b142e6526cb2cc164ba01c74586ff547bb"
+    },
+    {
+      "id": "sujato",
+      "title": "Dhammapada · Bhikkhu Sujato, SuttaCentral",
+      "tradition": "Early Buddhism",
+      "language": "Pali → English",
+      "url": "https://suttacentral.net/dhp279/en/sujato?lang=en",
+      "catalog": "",
+      "quality": "Digital text · OCR unscored",
+      "rights": "Public reading link · paraphrase only, no redistribution",
+      "scope": "Selected passages"
+    },
+    {
+      "id": "2526",
+      "title": "Yoga Sutras · interpretation by Charles Johnston",
+      "tradition": "Yoga",
+      "language": "Sanskrit → English commentary",
+      "url": "https://www.gutenberg.org/cache/epub/2526/pg2526.txt",
+      "catalog": "2526",
+      "quality": "Digital text · OCR unscored",
+      "rights": "US public domain edition · paraphrase only",
+      "scope": "Selected passages",
+      "sha256": "8993f37c71c83095c46f3355aa4c9350838b1043edf443f9653f48cd157e88f5"
+    },
+    {
+      "id": "8120",
+      "title": "Teresa of Ávila · Life, David Lewis",
+      "tradition": "Carmelite Christianity",
+      "language": "Spanish → English",
+      "url": "https://www.gutenberg.org/cache/epub/8120/pg8120.txt",
+      "catalog": "8120",
+      "quality": "Digital text · OCR unscored",
+      "rights": "US public domain edition · paraphrase only",
+      "scope": "Selected passages",
+      "sha256": "3420485ba9b861cc44ac80833e3d9864683784e93e0f68f6ba5fc44c407a33bc"
+    },
+    {
+      "id": "58977",
+      "title": "Al-Ghazzali · Confessions, Claud Field",
+      "tradition": "Sufism",
+      "language": "Arabic work in English",
+      "url": "https://www.gutenberg.org/cache/epub/58977/pg58977.txt",
+      "catalog": "58977",
+      "quality": "Digital text · OCR unscored",
+      "rights": "US public domain edition · paraphrase only",
+      "scope": "Selected passages",
+      "sha256": "d38dcdd7d7c8b9f7f6766bedc0adf9a25d174d1791b14f2fa26f3cbe3e74522f"
+    },
+    {
+      "id": "42930",
+      "title": "Plotinos · Complete Works I, K. S. Guthrie",
+      "tradition": "Neoplatonism",
+      "language": "Greek → English",
+      "url": "https://www.gutenberg.org/cache/epub/42930/pg42930.txt",
+      "catalog": "42930",
+      "quality": "Digital text · OCR unscored",
+      "rights": "US public domain edition · paraphrase only",
+      "scope": "Selected passages",
+      "sha256": "f4ef8a36b1fc21dd615e307e65b18aad6841d6f2c39eb336f51fc80a611c66a2"
+    },
+    {
+      "id": "1497",
+      "title": "Plato · Republic, Benjamin Jowett",
+      "tradition": "Platonism",
+      "language": "Greek → English",
+      "url": "https://www.gutenberg.org/cache/epub/1497/pg1497.txt",
+      "catalog": "1497",
+      "quality": "Digital text · OCR unscored",
+      "rights": "US public domain edition · paraphrase only",
+      "scope": "Selected passages",
+      "sha256": "3d2e397122881d7737a48fb80e71cddf4c78cda54ceac7e0905fe945dfab48fd"
+    },
+    {
+      "id": "39855",
+      "title": "Teaching of Epictetus · T. W. Rolleston",
+      "tradition": "Stoicism",
+      "language": "Greek selections in English",
+      "url": "https://www.gutenberg.org/cache/epub/39855/pg39855.txt",
+      "catalog": "39855",
+      "quality": "Digital text · OCR unscored",
+      "rights": "US public domain edition · paraphrase only",
+      "scope": "Selected passages",
+      "sha256": "70d3edb1e4205da56d28373dde291cd86ab3d266544005b133966068aab8c1f7"
+    },
+    {
+      "id": "76266",
+      "title": "Pistis Sophia · G. Horner, 1924",
+      "tradition": "Gnostic Christianity",
+      "language": "Coptic → English",
+      "url": "https://www.gutenberg.org/cache/epub/76266/pg76266.txt",
+      "catalog": "76266",
+      "quality": "Digital text · OCR unscored",
+      "rights": "US public domain edition · paraphrase only",
+      "scope": "Selected passages",
+      "sha256": "9c0b7cda25cce5f1cdd6c35147809440308a2faa2523471b4198879411f334e9"
+    },
+    {
+      "id": "74354",
+      "title": "M. A. Murray · Ancient Egyptian Legends, 1913",
+      "tradition": "Egyptian religion",
+      "language": "English retelling with editorial additions",
+      "url": "https://www.gutenberg.org/cache/epub/74354/pg74354.txt",
+      "catalog": "74354",
+      "quality": "Digital text · OCR unscored",
+      "rights": "US public domain edition · paraphrase only",
+      "scope": "Selected passages",
+      "sha256": "9090eb12944289ea8fffdd71e3c195b69082d45ea11b95de99bef62753ce76b1"
+    },
+    {
+      "id": "72679",
+      "title": "Goetia · L. W. de Laurence edition, 1916",
+      "tradition": "Ceremonial magic",
+      "language": "English editorial essay",
+      "url": "https://www.gutenberg.org/cache/epub/72679/pg72679.txt",
+      "catalog": "72679",
+      "quality": "Digital text · OCR unscored",
+      "rights": "US public domain edition · paraphrase only",
+      "scope": "Selected passages",
+      "sha256": "e2cea49f7f107ea2724afc319f0b161b3b1f0f400a1e6b327e1ffe3998297db7"
+    },
+    {
+      "id": "69243",
+      "title": "C. D. Ginsburg · The Kabbalah",
+      "tradition": "Kabbalah and Christian Cabala",
+      "language": "English historical survey",
+      "url": "https://www.gutenberg.org/cache/epub/69243/pg69243.txt",
+      "catalog": "69243",
+      "quality": "Digital text · OCR unscored",
+      "rights": "US public domain edition · paraphrase only",
+      "scope": "Selected passages",
+      "sha256": "af4199387a7a2bdd094a7d3cf420c9c17199ed8c98cdb85163c9a9f8387e404a"
+    },
+    {
+      "id": "70850",
+      "title": "Ptolemy · Tetrabiblos, J. M. Ashmand",
+      "tradition": "Astrology",
+      "language": "English version via Greek paraphrase",
+      "url": "https://www.gutenberg.org/cache/epub/70850/pg70850.txt",
+      "catalog": "70850",
+      "quality": "Digital text · OCR unscored",
+      "rights": "US public domain edition · paraphrase only",
+      "scope": "Selected passages",
+      "sha256": "9acc3da34642eb0a54d8b14224bfa52017aec6bb7f8c0558f50e8492ed226fc1"
+    },
+    {
+      "id": "43240",
+      "title": "H. Stanley Redgrove · Alchemy, Ancient and Modern",
+      "tradition": "Western alchemy",
+      "language": "English historical survey",
+      "url": "https://www.gutenberg.org/cache/epub/43240/pg43240.txt",
+      "catalog": "43240",
+      "quality": "Digital text · OCR unscored",
+      "rights": "US public domain edition · paraphrase only",
+      "scope": "Selected passages",
+      "sha256": "ccb2946688d7686f5f509a4299d26dc88dcd718e16b6e319de171738982f1385"
+    },
+    {
+      "id": "ch",
+      "title": "Corpus Hermeticum I · Poemandres, G. R. S. Mead",
+      "tradition": "Hermetic literature",
+      "language": "Greek → English",
+      "url": "https://sacred-texts.com/book/the-corpus-hermeticum/i-poemandres-the-shepherd-of-men",
+      "catalog": "",
+      "quality": "Digital text · OCR unscored",
+      "rights": "Public reading link · paraphrase only, no redistribution",
+      "scope": "Selected passages"
+    },
+    {
+      "id": "ang",
+      "title": "Guru Granth Sahib · SriGranth, Japji",
+      "tradition": "Sikh scripture",
+      "language": "Gurmukhi text alongside English gloss",
+      "url": "https://www.srigranth.org/servlet/gurbani.gurbani?Action=Page&Param=1",
+      "catalog": "sggs-1430-gurmukhi",
+      "quality": "Web transcription · local parallel is Gurmukhi only",
+      "rights": "Public reading link · paraphrase only, no redistribution",
+      "scope": "Selected passages"
+    },
+    {
+      "id": "singh",
+      "title": "Pashaura Singh · Guru Nanak’s Teachings in the Age of Globalization",
+      "tradition": "Sikh studies",
+      "language": "English interpretation",
+      "url": "https://efileplus.ucr.edu/api/publication/12217965/attachment/16031018/file#page=28",
+      "catalog": "",
+      "quality": "PDF text layer checked · OCR accuracy unscored",
+      "rights": "Public reading link · paraphrase only, no redistribution",
+      "scope": "Selected passages",
+      "sha256": "962f95dee7854ecbb80ff9d100cb21fc72f1eb4a7810278137385ae2a6a88829"
+    },
+    {
+      "id": "carlson",
+      "title": "Shawn Carlson · A Double-Blind Test of Astrology, LBL-20480",
+      "tradition": "Empirical test",
+      "language": "English preprint",
+      "url": "https://escholarship.org/content/qt0b40b045/qt0b40b045_noSplash_aa3bf76a6b22470b8665af02a57d27ae.pdf#page=4",
+      "catalog": "",
+      "quality": "PDF text layer checked · OCR accuracy unscored",
+      "rights": "Public reading link · paraphrase only, no redistribution",
+      "scope": "Selected passages",
+      "sha256": "fc8bb0b6597d829b3be2f40cb487949a140a00b791ecf3b20c294f23dc3267a4"
+    },
+    {
+      "id": "balance",
+      "title": "Maziar Chabok · A Gadamerian Approach to the Hermetic Poetry of Fīrūzah Mīzānī and Parīmāh Aʿvānī",
+      "tradition": "Arabic alchemy in Iranian reception",
+      "language": "English analysis via Corbin",
+      "url": "https://poets.iranicaonline.org/wp-content/uploads/2025/01/Maziar-Chabok-01.pdf#page=6",
+      "catalog": "",
+      "quality": "PDF text layer checked · OCR accuracy unscored",
+      "rights": "Public reading link · paraphrase only, no redistribution",
+      "scope": "Selected passages",
+      "sha256": "708e9fc511084310e99245efe02f212f3d974059109134b529e638eb37cd0964"
+    },
+    {
+      "id": "india",
+      "title": "Fabrizio Speziale · Shifting the Paradigm · History of Science in South Asia 12 (2024), DOI 10.18732/hssa108",
+      "tradition": "Indian alchemy",
+      "language": "English study of a Persian handbook",
+      "url": "https://journals.library.ualberta.ca/hssa/index.php/hssa/article/download/108/151#page=22",
+      "catalog": "",
+      "quality": "PDF text layer checked · OCR accuracy unscored",
+      "rights": "Public reading link · paraphrase only, no redistribution",
+      "scope": "Selected passages",
+      "sha256": "c6420d85a6e3cbfcd983361d6069394177bb346c41d096f3f7391ff25b662983"
+    },
+    {
+      "id": "khalid",
+      "title": "Risālah attributed to Khālid ibn Yazīd · British Library Or 13006, ff. 11v–14r, Fez copy of 919 AH",
+      "tradition": "Arabic alchemy",
+      "language": "Arabic · Qatar Digital Library transcription",
+      "url": "https://www.qdl.qa/en/archive/81055/vdc_100023512370.0x000002",
+      "scope": "Opening, closing lines and copyist’s colophon",
+      "quality": "Catalogue transcriptions only · repeated word flagged by editors, no independent palaeographic collation",
+      "rights": "Public reading link · original analysis only, no source reproduction",
+      "catalog": ""
+    },
+    {
+      "id": "malik",
+      "title": "Kitāb al-Malik attributed to Jābir · excerpt in Sāʾir Baṣmahjī, Tārīkh ʿilm al-ḥarāra, Hindawi II.2, n. 21",
+      "tradition": "Jābirian alchemy",
+      "language": "Arabic quotation in an Arabic history of heat",
+      "url": "https://www.hindawi.org/books/81461536/2.2/#fn.21",
+      "scope": "Jābir subsection · Aḥmad Farīd al-Mazīdī, Rasāʾil Jābir ibn Ḥayyān, pp. 490–492 as cited there",
+      "quality": "Ellipses in printed quotation · cited edition not independently collated",
+      "rights": "Public reading link · original analysis only, no source reproduction",
+      "catalog": ""
+    },
+    {
+      "id": "stones",
+      "title": "Kitāb al-Aḥjār · National Library of Medicine MS A 70, item 26",
+      "tradition": "Jābirian alchemy",
+      "language": "English catalogue with Arabic title variants",
+      "url": "https://www.nlm.nih.gov/hmd/arabic/alchemy34.html",
+      "scope": "Physical description · folios 64b–67a",
+      "quality": "Catalogue comparison with Haq, not a fresh reading of the manuscript",
+      "rights": "Public reading link · original analysis only, no source reproduction",
+      "catalog": ""
+    },
+    {
+      "id": "rasa",
+      "title": "Rasahṛdayatantra attributed to Govindabhagavatpāda · Mugdhāvabodhinī of Caturbhuja Miśra, Delhi, Chaukhambha Orientalia, 1989",
+      "tradition": "Sanskrit alchemy",
+      "language": "Sanskrit in Roman transliteration · GRETIL input by Oliver Hellwig",
+      "url": "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/7_ayur/grasht_u.htm",
+      "scope": "Selected root verses 1.1 and 1.9–15 with selected glosses",
+      "quality": "GRht marks verses, GRhtCM the commentary · electronic text, not collated with print",
+      "rights": "Public reading link · original analysis only, no source reproduction",
+      "catalog": ""
+    },
+    {
+      "id": "isis",
+      "title": "Isis and the Name of Ra · UCL Digital Egypt, 2003",
+      "tradition": "Egyptian religion",
+      "language": "Egyptian transliteration and English rendering",
+      "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/literature/isisandra.html",
+      "scope": "Witness list and paragraphs 8–9 · includes Turin 1993 and Chester Beatty 11",
+      "quality": "Multi-witness presentation · readings not assigned to individual manuscripts here",
+      "rights": "Public reading link · original analysis only, no source reproduction",
+      "catalog": ""
+    },
+    {
+      "id": "turin",
+      "title": "Museo Egizio · Cat. 2105/369, CGT 54052, Magical papyrus Isis",
+      "tradition": "Egyptian religion",
+      "language": "Modern English description of hieratic fragments",
+      "url": "https://collezionepapiri.museoegizio.it/en-GB/document/372",
+      "scope": "Recto columns I–III, general description",
+      "quality": "Museum identification of fragments · no independent sign reading",
+      "rights": "Public reading link · original analysis only, no source reproduction",
+      "catalog": ""
+    },
+    {
+      "id": "gra",
+      "title": "Sefer Yetzirah · Gra recension, Warsaw 1884 Hebrew text, Sefaria",
+      "tradition": "Jewish cosmology",
+      "language": "Hebrew · Aryeh Kaplan English rendering consulted separately",
+      "url": "https://www.sefaria.org/Sefer_Yetzirah_Gra_Version.1.1-4?lang=bi",
+      "scope": "Chapter 1, units 1 and 4",
+      "quality": "Electronic text and version metadata · one recension, not a reconstruction of the earliest text",
+      "rights": "Public reading link · original analysis only, no source reproduction",
+      "catalog": ""
+    },
+    {
+      "id": "ang-two",
+      "title": "Guru Granth Sahib · SriGranth, Japji, ang 2",
+      "tradition": "Sikh scripture",
+      "language": "Gurmukhi text with transliteration and English gloss",
+      "url": "https://www.srigranth.org/servlet/gurbani.gurbani?Action=Page&Param=2",
+      "scope": "Pauris 4–6 and 8",
+      "quality": "Same web edition as ang 1, separate page record · local Gurmukhi parallel not collated",
+      "rights": "Public reading link · original analysis only, no source reproduction",
+      "catalog": "sggs-1430-gurmukhi"
+    },
+    {
+      "id": "pali",
+      "title": "Dhammapada · SuttaCentral root text, pli/ms, chapter 20",
+      "tradition": "Early Buddhism",
+      "language": "Pali · segment identifiers in Bilara",
+      "url": "https://suttacentral.net/dhp273-289/pli/ms?lang=en",
+      "scope": "Dhp 277–279, opening clauses and parallel lines",
+      "quality": "Root segments checked against SuttaCentral API · not a manuscript collation",
+      "rights": "Public reading link · original analysis only, no source reproduction",
+      "catalog": ""
+    }
+  ],
+  "topics": [
+    {
+      "id": "life",
+      "category": "Being",
+      "title": "What is life?",
+      "tension": "Dependence is the shared question. One passage works back from breathing to its condition, the other tells a genealogy of soul and intelligence. Neither gives a biological test. The Egyptian example shifts the question from what sustains a living being to what a speaker does in declaring someone alive.",
+      "exercise": "Draw the arrows each text licenses. If breath stops, which claims about the person still need an argument? Circle the change of subject at the end of §9.",
+      "links": [
+        "mind",
+        "death",
+        "cosmos",
+        "custody"
+      ],
+      "claims": [
+        {
+          "id": "life-3283",
+          "source": "3283",
+          "anchor": "Katha V.4–5",
+          "body": "Yama separates the two motions of breathing from what sustains both. A question about what remains when the Self leaves precedes that distinction.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 1787,
+          "fragment": "No mortal lives by the in-coming breath"
+        },
+        {
+          "id": "life-ch",
+          "source": "ch",
+          "anchor": "I.12, 17",
+          "body": "The divine Mind generates a human image. In the account of embodiment, life becomes soul and light becomes mind. Hermes is a literary voice here, with no secure individual author.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "life-isis",
+          "source": "isis",
+          "anchor": "§8 opening and §9 closing exchange",
+          "body": "Isis ties being alive to being addressed by name. At the end the narrative moves from declaring Ra alive to a placeholder for a particular person. The change of addressee connects a divine story to a human predicament.",
+          "kind": "text",
+          "confidence": "high"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "mind",
+      "category": "Being",
+      "title": "Who holds the reins?",
+      "tension": "The chariot needs a proprietor distinct from its driver. Reading the Buddhist verse through that image risks supplying precisely the owner it calls into question. The English versions themselves disagree. The shift of noun in the Pali makes the third verse more than a repeated warning about transience.",
+      "exercise": "Replace “unreal” with “not-self” in your notes. Which reading rejects ownership, and which might sound like denying existence? Align subjects and predicates in separate rows before choosing an English rendering.",
+      "links": [
+        "life",
+        "meditation",
+        "death",
+        "witness"
+      ],
+      "claims": [
+        {
+          "id": "mind-3283",
+          "source": "3283",
+          "anchor": "Katha III.3–4",
+          "body": "Body is vehicle, intellect drives, mind steers as reins and the senses pull. The Self owns the vehicle. Mind and Self do different work.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 1373,
+          "fragment": "Know the Atman (Self) as the lord"
+        },
+        {
+          "id": "mind-2017",
+          "source": "2017",
+          "anchor": "Dhammapada 279",
+          "body": "Müller presents forms as unreal and connects seeing this to release from pain. This wording alone cannot settle what the Pali denies.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 1155,
+          "fragment": "279. `All forms are unreal,' he who"
+        },
+        {
+          "id": "mind-sujato",
+          "source": "sujato",
+          "anchor": "Dhammapada 279",
+          "body": "Sujato instead predicates not-self of all things and connects insight to disillusionment with suffering.",
+          "kind": "text",
+          "confidence": "high",
+          "lead": "How do the Pali terms saṅkhārā and dhammā differ across Dhammapada 277–279?"
+        },
+        {
+          "id": "mind-pali",
+          "source": "pali",
+          "anchor": "dhp277:1, dhp278:1, dhp279:1",
+          "body": "The first two clauses share saṅkhārā. The third substitutes dhammā and pairs it with anattā. Translating all three subjects alike obscures the switch. Grammar alone does not settle the full scope of dhammā.",
+          "kind": "text",
+          "confidence": "high",
+          "lead": "Compare the syntax of the three refrains in another Pali edition. Does the change of noun survive?"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "agency",
+      "category": "Judgment",
+      "title": "What does fate leave open?",
+      "tension": "Rejecting a single inevitable fate does not establish predictive power. Epictetus asks where responsibility belongs. Carlson tests one modern matching task, far removed from Ptolemy’s whole system. Japji’s distinction between acts and grace asks a different question from whether a birth chart predicts a trait.",
+      "exercise": "Write one prediction in advance and define a chance baseline. Which part of the ancient argument would even be tested? Try translating the garment image without identifying its referent.",
+      "links": [
+        "ethics",
+        "cosmos",
+        "knowledge",
+        "error"
+      ],
+      "claims": [
+        {
+          "id": "agency-70850",
+          "source": "70850",
+          "anchor": "I.3 · utility of foreknowledge",
+          "body": "Ptolemy defends forecasting yet lets variable earthly circumstances modify the effects he ascribes to regular celestial motions.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 1392,
+          "fragment": "In the next place, it must not"
+        },
+        {
+          "id": "agency-39855",
+          "source": "39855",
+          "anchor": "On the Natural Conceptions §2",
+          "body": "Education includes sorting acts of will from outcomes outside one’s power. This is a discipline of judgment.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 979,
+          "fragment": "discern that of things that exist some"
+        },
+        {
+          "id": "agency-carlson",
+          "source": "carlson",
+          "anchor": "Abstract · second double-blind test",
+          "body": "Astrologers matching charts to personality inventories did not significantly outperform chance. The author withholds judgment on the first task.",
+          "kind": "study",
+          "confidence": "moderate",
+          "lead": "What does Carlson prespecify as the success criterion for chart matching?"
+        },
+        {
+          "id": "agency-ang-two",
+          "source": "ang-two",
+          "anchor": "Ang 2 · Japji, pauri 4, final couplet",
+          "body": "The gloss understands kapaṛā as the body received through prior deeds, then attributes access to liberation to grace. The bodily interpretation expands the image of clothing. It should not silently become the only reading.",
+          "kind": "interpretation",
+          "confidence": "moderate",
+          "lead": "Compare how historical Punjabi commentators and Macauliffe construe karamī and kapaṛā in pauri 4.",
+          "page": 2
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "unity",
+      "category": "Being",
+      "title": "What does divine unity mean?",
+      "tension": "The opening of Japji orients address and conduct. Plotinus describes an ascent. Ginsburg reconstructs a metaphysical problem through a historical interpreter’s categories. The terse Hebrew injunction supplies no explicit argument here for Ginsburg’s account of why mediation is necessary.",
+      "exercise": "Mark each verb whose subject is divine. Does unity name a relation to a worshipper, a goal of vision, or a constraint on creation? Underline any step for which you need Ginsburg rather than 1:4.",
+      "links": [
+        "cosmos",
+        "ethics",
+        "knowledge",
+        "witness"
+      ],
+      "claims": [
+        {
+          "id": "unity-ang",
+          "source": "ang",
+          "anchor": "Ang 1 · Mūl Mantar",
+          "body": "The opening sign ੴ stands alongside language of truth, creative agency and freedom from fear and enmity. The English gloss expands a compact formula.",
+          "kind": "text",
+          "confidence": "high",
+          "page": 1,
+          "lead": "How does the 1899 Gurmukhi witness punctuate the opening compared to the modern typeset ang?"
+        },
+        {
+          "id": "unity-42930",
+          "source": "42930",
+          "anchor": "Ennead I.6.7 · Beauty",
+          "body": "The soul sheds what is alien to it and contemplates the simple source of existence, thought and life. Desire becomes love in the passage.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 1788,
+          "fragment": "7. Thus, in her ascension towards divinity,"
+        },
+        {
+          "id": "unity-69243",
+          "source": "69243",
+          "anchor": "Ten Sephiroth · notes 3–5",
+          "body": "Ginsburg argues that attributing finite intentions to the boundless En Soph would limit it. He presents the ten emanations as a mediation, one reading of Kabbalah.",
+          "kind": "study",
+          "confidence": "moderate",
+          "line": 250,
+          "fragment": "Now, the medium by which the En"
+        },
+        {
+          "id": "unity-gra",
+          "source": "gra",
+          "anchor": "Gra 1:4 · opening count and closing imperatives",
+          "body": "A count of ten sefirot is bounded by rejecting both neighboring numbers. Instructions to examine and inquire follow. The passage distinguishes the task of inquiry from the place of the Creator.",
+          "kind": "text",
+          "confidence": "high",
+          "lead": "Collate the verbs in the short and long recensions before generalizing from the Gra version."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "matter",
+      "category": "Transformation",
+      "title": "What is transmuted?",
+      "tension": "Properties of metals, the meaning of an operation and the adaptation of a text are distinct objects of change. A shared metal name cannot establish transmission. These are historical readings only. Do not attempt the procedures. The Jābirian author compares one kind of discernment to weighing, while the Sanskrit verses compare material absorption with liberation. The first complicates an exclusively spiritual reading of balance. The second does not turn every metal passage into a claim about enlightenment.",
+      "exercise": "Make three columns for substance, property and interpretive goal. Mark where each author relies on a prior scholar. What would you need from a dated manuscript? Draw a line between each comparison and the inference it is meant to support.",
+      "links": [
+        "ritual",
+        "life",
+        "knowledge",
+        "error"
+      ],
+      "claims": [
+        {
+          "id": "matter-43240",
+          "source": "43240",
+          "anchor": "§17 · Sulphur-Mercury theory",
+          "body": "Redgrove reads sulphur and mercury as principles explaining clusters of properties. He admits historical ambiguity about how literally to read the terms.",
+          "kind": "study",
+          "confidence": "moderate",
+          "line": 1096,
+          "fragment": "§ =17.= Coming to the alchemists, we"
+        },
+        {
+          "id": "matter-balance",
+          "source": "balance",
+          "anchor": "pp. 6–7 · note 46",
+          "body": "Following Corbin, Chabok reads the Jābirian balance as an interpretation of hidden and apparent aspects. This spiritual reading cannot represent every Arabic technical text or establish single authorship.",
+          "kind": "study",
+          "confidence": "moderate",
+          "lead": "Compare Corbin, History of Islamic Philosophy pp. 130–131, with an edited Arabic Jābirian passage on balance."
+        },
+        {
+          "id": "matter-india",
+          "source": "india",
+          "anchor": "p. 114 · faṣl 73, note 68",
+          "body": "Speziale tentatively traces a Persian handbook’s chapter on metals to the Śārṅgadharasaṃhitā, despite use of the Rasaratnākara elsewhere. Indian alchemical literature and medical compilation overlap without being identical.",
+          "kind": "study",
+          "confidence": "moderate",
+          "lead": "What textual evidence supports Speziale’s tentative link to Śārṅgadharasaṃhitā II.11–12?"
+        },
+        {
+          "id": "matter-malik",
+          "source": "malik",
+          "anchor": "II.2 · Jābir section, Arabic excerpt ending at note 21",
+          "body": "The author distinguishes two simple balances and a composite one. Water is called a balance by analogy with how weights make excess and deficiency evident. The comparison concerns detecting differences among qualities. No numerical calibration follows in the cited passage.",
+          "kind": "text",
+          "confidence": "moderate",
+          "lead": "Locate the unabridged al-Mazīdī edition at pp. 490–492 and check the omissions before drawing conclusions about quantification."
+        },
+        {
+          "id": "matter-rasa",
+          "source": "rasa",
+          "anchor": "GRht 1.12–14 and GRhtCM 1.12–13:6",
+          "body": "A hierarchy of substances culminates in the king of rasa. The text compares their absorption to union with a supreme self and then projects durability onto the body. This is an argument by analogy within the text, without evidence of physical efficacy.",
+          "kind": "interpretation",
+          "confidence": "moderate"
+        },
+        {
+          "id": "matter-khalid",
+          "source": "khalid",
+          "anchor": "Or 13006 · f. 13v line 16 to f. 14r line 1, explicit",
+          "body": "The closing passage treats two things becoming one through the affinity and ascendancy of nature over nature. Its broad maxim leaves the identities of the two things underdetermined when the ending is read alone.",
+          "kind": "text",
+          "confidence": "moderate"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "cosmos",
+      "category": "Being",
+      "title": "Who orders the cosmos?",
+      "tension": "Murray’s king can age despite self-creation. The Hermetic narrative delegates cosmic governance. Neither shared Egyptian scenery nor a shared concern with rule demonstrates direct borrowing. In the Hebrew opening, divine activity is articulated through language and reckoning. Treating the three terms as three more cosmic rulers would confuse instruments with agents.",
+      "exercise": "Diagram creator, intermediaries and ruled beings separately. At which step does cosmic explanation become political language? Identify the verb governing the three forms in 1:1.",
+      "links": [
+        "agency",
+        "unity",
+        "light",
+        "ritual"
+      ],
+      "claims": [
+        {
+          "id": "cosmos-74354",
+          "source": "74354",
+          "anchor": "IX · The Beer of Heliopolis, opening",
+          "body": "In Murray’s retelling Ra makes himself, the world and its inhabitants, then faces ridicule as an aging ruler. Her preface acknowledges inserted sentences.",
+          "kind": "retelling",
+          "confidence": "moderate",
+          "line": 1659,
+          "fragment": "\"happened in the time of Ra.\" By"
+        },
+        {
+          "id": "cosmos-ch",
+          "source": "ch",
+          "anchor": "I.9",
+          "body": "Mind brings forth a formative Mind. Seven rulers surround the perceptible cosmos and their government receives the name Fate.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "cosmos-gra",
+          "source": "gra",
+          "anchor": "Gra 1:1 · final three terms",
+          "body": "The account links creation to three similar Hebrew forms built on s-p-r. Kaplan differentiates writing, number and narration in English. That solution makes distinct senses audible at the cost of the repeated sound of the root.",
+          "kind": "interpretation",
+          "confidence": "moderate"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "ritual",
+      "category": "Transformation",
+      "title": "Where does a symbol get its force?",
+      "tension": "The story turns on restricted knowledge. The grimoire’s essay locates effects in perception. Christian Cabala repurposes Hebrew letters for doctrine. These uses of names cannot establish either efficacy or a common lineage. The Turin description makes speaker identity part of the utterance. The Goetia essay shifts attention to a theory of the perceiver. Neither source verifies the promised outcome.",
+      "exercise": "Distinguish speaker, editor and intended reader. Explain what each thinks a sign can do without performing any operation. Distinguish the human performer from the voice assumed in the text.",
+      "links": [
+        "knowledge",
+        "matter",
+        "light",
+        "custody"
+      ],
+      "claims": [
+        {
+          "id": "ritual-74354",
+          "source": "74354",
+          "anchor": "X · The Name of Ra, conclusion and note",
+          "body": "Isis distinguishes familiar names from a concealed identity. Its transfer shifts power in the story. Murray points to Pleyte and Rossi’s Turin plates.",
+          "kind": "retelling",
+          "confidence": "moderate",
+          "line": 1914,
+          "fragment": "Thus was the Name of Ra taken",
+          "lead": "Compare the names in Pleyte and Rossi, Papyrus de Turin plates 31, 77, 131–138 with Murray’s note X."
+        },
+        {
+          "id": "ritual-72679",
+          "source": "72679",
+          "anchor": "The Initiated Interpretation of Ceremonial Magic · seals",
+          "body": "The prefatory argument recasts spirits as brain regions and invokes Qabalistic correspondences. This modern occult gloss supplies neither neurological evidence nor proof of Solomonic authorship.",
+          "kind": "interpretation",
+          "confidence": "moderate",
+          "line": 401,
+          "fragment": "The spirits of the Goetia are portions"
+        },
+        {
+          "id": "ritual-69243",
+          "source": "69243",
+          "anchor": "Reuchlin on Genesis 1:1 · discussion of Rule 2",
+          "body": "Ginsburg criticizes a Christian reading that expands Hebrew initials into a Trinity. His polemic and Reuchlin’s appropriation need separating from Jewish exegesis.",
+          "kind": "study",
+          "confidence": "moderate",
+          "line": 1775,
+          "fragment": "Reuchlin would have it that the doctrine",
+          "lead": "Check Reuchlin, De arte cabalistica (1517), against Ginsburg’s attribution. Is the Genesis reading there or elsewhere?"
+        },
+        {
+          "id": "ritual-turin",
+          "source": "turin",
+          "anchor": "Cat. 2105/369 · recto II–III",
+          "body": "The museum distinguishes a speaker identifying himself with Horus in column II from directions about performance in III. It relates these fragments to the collection in Turin 1993. This identification does not make the fragment an independent copy of every episode in that collection.",
+          "kind": "study",
+          "confidence": "moderate"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "ethics",
+      "category": "Judgment",
+      "title": "How does insight change conduct?",
+      "tension": "Repeating an injury, walking in hukam and remaking one’s commitments locate ethical work at different scales. Translating hukam simply as fate would hide the imperative to act. The Sanskrit opening praises a response to distress. This authorizing story does different work from the paired Buddhist exercises in remembering a grievance.",
+      "exercise": "Describe a quarrel twice, once as a repeated thought and once as a question of obligation. What does each account leave out? Read the invocation before its commentary. Which identity becomes explicit only in the gloss?",
+      "links": [
+        "agency",
+        "meditation",
+        "unity",
+        "matter"
+      ],
+      "claims": [
+        {
+          "id": "ethics-2017",
+          "source": "2017",
+          "anchor": "Dhammapada 3–6",
+          "body": "Paired verses keep the grievance constant but change whether it is rehearsed. The difference concerns the continuation of hatred.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 104,
+          "fragment": "3. \"He abused me, he beat me,"
+        },
+        {
+          "id": "ethics-ang",
+          "source": "ang",
+          "anchor": "Ang 1 · Japji, pauris 1–2",
+          "body": "The question of becoming truthful leads to walking in hukam. The following stanza extends that order to the arising of beings.",
+          "kind": "text",
+          "confidence": "high",
+          "page": 1
+        },
+        {
+          "id": "ethics-singh",
+          "source": "singh",
+          "anchor": "PDF p. 28 · Japji discussion before n. xlv",
+          "body": "Singh reads the response as requiring moral commitment. His emphasis on living truth is an interpretation of the verse.",
+          "kind": "study",
+          "confidence": "moderate"
+        },
+        {
+          "id": "ethics-rasa",
+          "source": "rasa",
+          "anchor": "GRht 1.1 and GRhtCM 1.1:9, 13–17",
+          "body": "The poet imagines compassion melting at the sight of suffering and taking the form of rasa. The commentator specifies Hara and reads rasa as mercury. That gloss makes an ethical image into an account of why a substance should matter.",
+          "kind": "interpretation",
+          "confidence": "moderate"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "death",
+      "category": "Being",
+      "title": "What survives a death?",
+      "tension": "Prayer, analysis of composition and reflection on impermanence have different burdens of proof. The decay of a composite body alone cannot establish a surviving person. The Isha speaker can envisage cremation, while the Sanskrit alchemical argument invests in bodily stability. They differ over what is worth preserving and when.",
+      "exercise": "Underline the premises in Plotinus and put a question mark at the first inference about persistence. Read the prayer aloud as a grammar exercise. Who is addressed? Separate preservation as a means of inquiry from preservation as an end.",
+      "links": [
+        "mind",
+        "life",
+        "ethics",
+        "matter"
+      ],
+      "claims": [
+        {
+          "id": "death-3283",
+          "source": "3283",
+          "anchor": "Isha 17",
+          "body": "The speaker imagines breath returning to Prana and the body reduced to ash, while addressing the mind as a keeper of deeds.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 564,
+          "fragment": "May my life-breath go to the all-pervading"
+        },
+        {
+          "id": "death-42930",
+          "source": "42930",
+          "anchor": "Ennead IV.7.1",
+          "body": "Plotinus opens several possibilities for personal survival and argues that bodily components disperse. The opening frames an inquiry into what constitutes a person.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 1985,
+          "fragment": "1. Are we immortal, or does all"
+        },
+        {
+          "id": "death-2017",
+          "source": "2017",
+          "anchor": "Dhammapada 277",
+          "body": "Müller’s version connects seeing the perishability of created things with a changed response to suffering.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 1149,
+          "fragment": "277. `All created things perish,' he who"
+        },
+        {
+          "id": "death-rasa",
+          "source": "rasa",
+          "anchor": "GRht 1.9–10, 1.13 and 1.15",
+          "body": "Awareness that wealth, body and pleasures pass away motivates a search for liberation. The author nonetheless makes a stable body necessary for sustained practice and imagines overcoming aging. The argument distinguishes the starting condition from the sought transformation.",
+          "kind": "text",
+          "confidence": "moderate"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "meditation",
+      "category": "Transformation",
+      "title": "Who does the work in contemplation?",
+      "tension": "Johnston emphasizes regulation. Teresa’s best watered garden depends least on its gardener. The tension concerns the agency of the practitioner, even when both describe transformed attention. A model of attention built around listening and love makes it hard to rank all three accounts on a single scale of effort.",
+      "exercise": "Annotate the garden image by degrees of effort. Which changes could the gardener initiate? Compare the verbs in the numbered sutras separately from Johnston’s commentary. Identify the addressee or object of attention before comparing effort.",
+      "links": [
+        "knowledge",
+        "mind",
+        "ethics",
+        "unity"
+      ],
+      "claims": [
+        {
+          "id": "meditation-2526",
+          "source": "2526",
+          "anchor": "I.2–4 · numbered text and gloss",
+          "body": "Johnston renders yoga in terms of controlling psychic activity and the Seer coming into its own nature. His language of divine illumination in the commentary is an interpretive layer.",
+          "kind": "interpretation",
+          "confidence": "moderate",
+          "line": 152,
+          "fragment": "2. Union, spiritual consciousness, is gained through"
+        },
+        {
+          "id": "meditation-8120",
+          "source": "8120",
+          "anchor": "Life XI.11–12",
+          "body": "Teresa compares four degrees of prayer to ways of watering a garden. Heavy work at the well yields finally to rain from the Lord.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 5089,
+          "fragment": "in four ways: by water taken out"
+        },
+        {
+          "id": "meditation-ang-two",
+          "source": "ang-two",
+          "anchor": "Ang 2 · Japji, pauris 5–6 and 8",
+          "body": "Singing and listening are paired with love. The next stanza questions the worth of ceremonial bathing without divine approval and locates treasure within the mind through hearing the Guru. The repeated listening formula in stanza 8 expands the field beyond solitary introspection.",
+          "kind": "text",
+          "confidence": "high",
+          "page": 2
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "knowledge",
+      "category": "Judgment",
+      "title": "Can knowledge be handed down?",
+      "tension": "Al-Ghazzali distinguishes description from experience. Sophia experiences something vivid and misidentifies it. Experience may be necessary in one account without guaranteeing truth in the other. Where the Sufi analogy asks what instruction leaves out, the Sanskrit verse asks what allows practice to continue at all.",
+      "exercise": "List the evidence Sophia has before descending. What could distinguish a genuine source from a convincing appearance? Test your answer against the doctor analogy. Reverse the order of the Sanskrit chain. Does a necessary condition become a sufficient one?",
+      "links": [
+        "light",
+        "ritual",
+        "meditation",
+        "error"
+      ],
+      "claims": [
+        {
+          "id": "knowledge-58977",
+          "source": "58977",
+          "anchor": "Sufism · doctor analogy",
+          "body": "After studying Sufi writings, Al-Ghazzali contrasts defining a condition with undergoing it. Moral transformation marks a limit to instruction.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 939,
+          "fragment": "It became clear to me that the",
+          "lead": "How does Abu Talib al-Makki’s Nourishment of Hearts frame knowledge? Check the list in Confessions, Sufism."
+        },
+        {
+          "id": "knowledge-76266",
+          "source": "76266",
+          "anchor": "Horner markers 44a–44b",
+          "body": "Sophia mistakes a lower radiance for light from above. Her descent into Chaos exposes her to the lion-faced power. The episode belongs to this narrative, not a universal Gnostic creed.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 3321,
+          "fragment": "Self-willed: but she was [44^a] thinking of"
+        },
+        {
+          "id": "knowledge-rasa",
+          "source": "rasa",
+          "anchor": "GRht 1.10 · compare GRhtCM 1.10:1–4",
+          "body": "The verse reasons backward from liberation to knowledge, repeated practice and a stable body. The gloss dwells on bodily permanence. Reading both together raises the question of when a prerequisite has become part of the goal.",
+          "kind": "interpretation",
+          "confidence": "moderate"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "light",
+      "category": "Judgment",
+      "title": "When does light mislead?",
+      "tension": "An analogy for intelligibility differs from a genealogy of mind. In Sophia’s story, brightness can deceive. In each case ask what licenses the move from seeing to knowing. Too much brilliance can conceal in Isha, while Ra’s account shows how a true description of powers can leave an identity undisclosed.",
+      "exercise": "Draw Plato’s two parallel relations. Try putting the lion-faced light in the place of the sun. Which relation breaks first? Distinguish failure to see from failure to name.",
+      "links": [
+        "knowledge",
+        "cosmos",
+        "life",
+        "custody"
+      ],
+      "claims": [
+        {
+          "id": "light-1497",
+          "source": "1497",
+          "anchor": "Republic VI · 508e–509b",
+          "body": "Socrates distinguishes the sun from growth and the Good from the knowledge it makes possible. The analogy extends from visibility to being.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 18625,
+          "fragment": "visibility in all visible things, but of"
+        },
+        {
+          "id": "light-ch",
+          "source": "ch",
+          "anchor": "I.17",
+          "body": "Mind comes from light in the account of human formation. This is a statement of origin within the narrative.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "light-76266",
+          "source": "76266",
+          "anchor": "44a–44b · descent",
+          "body": "The direction of the light matters. Sophia interprets what she sees below through an earlier encounter with light above.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 3319,
+          "fragment": "after these (things), she looked down, she"
+        },
+        {
+          "id": "light-3283",
+          "source": "3283",
+          "anchor": "Isha 15–16 · before the commentary",
+          "body": "The worshipper asks for a golden barrier to be lifted and for the sun to gather its rays. Reducing radiance makes vision possible here. The speaker ends by identifying with the figure perceived within the sun.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 545,
+          "fragment": "O Pushan! O Sun, sole traveller of"
+        },
+        {
+          "id": "light-isis",
+          "source": "isis",
+          "anchor": "§8 · Ra’s answer to Isis",
+          "body": "Ra describes light and darkness through the opening and shutting of his eyes and distinguishes morning, midday and evening identities. This detailed account still fails to supply what Isis asks for.",
+          "kind": "text",
+          "confidence": "high"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "custody",
+      "title": "Who may receive a secret?",
+      "category": "Judgment",
+      "tension": "The Arabic preface defends restricting circulation by judging the recipient. The Egyptian dialogue locates obligation within kinship and an oath. A later English retelling shifts who speaks and who is bound. The difference could arise in translation or adaptation. It cannot be assigned to an ancient textual variant without a collation.",
+      "exercise": "Draw a triangle for Ra, Isis and Horus twice. Put arrows for each promise and each disclosure. Then ask whether the Arabic writer’s test for a worthy reader could be shown with the same arrows.",
+      "links": [
+        "ritual",
+        "knowledge",
+        "witness",
+        "ethics"
+      ],
+      "claims": [
+        {
+          "id": "custody-khalid",
+          "source": "khalid",
+          "anchor": "Or 13006 · f. 11v lines 3–6, incipit",
+          "body": "The writer presents wisdom as sought across ages. Earlier sages allegedly protected it from ignorant readers while remaining generous toward upright, discerning ones. This is a defense of selective transmission in the authorial voice, not documentation of how readers were screened.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "custody-isis",
+          "source": "isis",
+          "anchor": "§9 · Ra’s reply before the final declaration",
+          "body": "Ra addresses Isis. Disclosure to Horus is qualified by an oath, and the wording places an obligation on the son. The brief reference to the two eyes leaves the exact legal force unclear.",
+          "kind": "text",
+          "confidence": "moderate",
+          "lead": "Compare the relevant lines and lacunae in Turin 1993 and Chester Beatty XI before attributing the oath to a single witness."
+        },
+        {
+          "id": "custody-74354",
+          "source": "74354",
+          "anchor": "X · transfer of the Name, before the closing praise",
+          "body": "In Murray’s scene Isis asks Ra to bind himself to give his eyes to Horus. The narrator identifies the eyes with sun and moon. This makes Ra the promisor in a way that differs from the UCL rendering.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 1909,
+          "fragment": "Isis, the goddess spoke to Ra and"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "error",
+      "title": "When does a failed prediction count against a theory?",
+      "category": "Judgment",
+      "tension": "Ptolemy allows imperfect analogies to earlier configurations. The Arabic treatise makes room for the practitioner’s mistake. Carlson instead sets a decision rule before scoring. A theory that attributes every miss to the operator still owes an independent way of recognizing competent performance.",
+      "exercise": "Construct a table of forecast, possible error and advance stopping rule. Use the reported 116 first choices to compare the expected counts under one third and one half. Explain why an inconclusive test and a result against a specific prediction are different. Does correcting the printed expectations reverse which benchmark is nearer?",
+      "links": [
+        "agency",
+        "knowledge",
+        "matter"
+      ],
+      "claims": [
+        {
+          "id": "error-70850",
+          "source": "70850",
+          "anchor": "I.2 · second concession, before note 22",
+          "body": "The defense concedes error even by experts. Complex matter has to be inferred and a later configuration only resembles its precedent. A prediction can therefore fail without the writer abandoning celestial influence.",
+          "kind": "text",
+          "confidence": "high",
+          "line": 1210,
+          "fragment": "science, must still be liable to frequent"
+        },
+        {
+          "id": "error-malik",
+          "source": "malik",
+          "anchor": "II.2 · close of the Kitāb al-Malik passage at note 21",
+          "body": "The author qualifies a confident expectation by allowing for an error by the person in charge. The qualification fits a craft setting. The passage supplies no independent scoring procedure for deciding after a failure whose fault it was.",
+          "kind": "interpretation",
+          "confidence": "moderate"
+        },
+        {
+          "id": "error-carlson",
+          "source": "carlson",
+          "anchor": "LBL-20480 · PDF pp. 6–7, 18, table 2 on PDF p. 26",
+          "body": "Carlson specifies a 2.5 standard deviation criterion. In the second task the astrologers made 40 correct first choices out of 116, near the one-in-three benchmark and below the stated one-half expectation. This concerns chart matching to personality profiles under that protocol. Check the table against its own headings. It prints 38.5 and 58.5 as expectations, whereas 116/3 is about 38.67 and 116/2 is 58. The counts are more useful here than silently copying the table’s arithmetic.",
+          "kind": "study",
+          "confidence": "high",
+          "lead": "Review the weighted analysis separately and check whether dependence between repeated judgments affects the reported uncertainty."
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "witness",
+      "title": "What can a surviving copy establish?",
+      "category": "Judgment",
+      "tension": "A colophon dates copying. Overlap with a printed selection establishes only partial textual identity. The Goetia editor even treats prose and visual signs as transmitting with different reliability. None of these facts alone identifies an original author.",
+      "exercise": "Write separate catalogue cards for work, witness and edition. On each card mark which date is observed, which date is inferred and what would be needed to connect the two.",
+      "links": [
+        "custody",
+        "ritual",
+        "matter",
+        "unity"
+      ],
+      "claims": [
+        {
+          "id": "witness-khalid",
+          "source": "khalid",
+          "anchor": "Or 13006 · f. 14r lines 2–7, colophon",
+          "body": "The colophon names a copyist and Fez and gives the year 919 AH. The catalogue dates the copying to 1513 CE. This locates one act of transmission. It cannot authenticate the attribution to the much earlier Umayyad prince.",
+          "kind": "text",
+          "confidence": "high"
+        },
+        {
+          "id": "witness-stones",
+          "source": "stones",
+          "anchor": "MS A 70 item 26 · f. 64b lines 9–13 and f. 67a line 4",
+          "body": "The opening labels material from a second part and the ending names a third. The cataloguer can align only four opening lines with Haq’s selection, p. 133 lines 1–5. Missing overlap may reflect editorial selection. It does not prove that the remainder is spurious.",
+          "kind": "study",
+          "confidence": "moderate",
+          "lead": "Locate the corresponding passage in BnF arabe 5099 and examine how it marks the boundary between parts two and three."
+        },
+        {
+          "id": "witness-72679",
+          "source": "72679",
+          "anchor": "Brief Introductory Description · editorial note preceding Clavicula",
+          "body": "The editor claims broad verbal agreement among the codices while judging later graphical signs less trustworthy. This is an editorial assessment. The printed comparison cannot independently establish the proposed decline in copying accuracy.",
+          "kind": "interpretation",
+          "confidence": "moderate",
+          "line": 583,
+          "fragment": "For in the whole work the differences"
+        }
+      ],
+      "status": "draft"
+    }
+  ]
+}
