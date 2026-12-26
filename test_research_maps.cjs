@@ -11,8 +11,8 @@ const model=ctx.researchMapModel;
 const graphs=['core-study','psychology'].map(n=>JSON.parse(read('seeds/'+n+'.json')));
 const ts=new Map(graphs.flatMap(g=>g.topics).map(t=>[t.id,t]));
 const ss=new Map(graphs.flatMap(g=>g.sources).map(s=>[s.id,s]));
-for(const t of ts.values()){
-  const m=model(t,ts,ss),by=new Map(m.nodes.map(n=>[n.id,n]));
+for(const mobile of [false,true])for(const t of ts.values()){
+  const m=model(t,ts,ss,0,0,mobile),by=new Map(m.nodes.map(n=>[n.id,n]));
   assert.equal(by.size,m.nodes.length);
   assert.equal(m.nodes.filter(n=>n.kind==='claim').length,Math.min(t.claims.length,12));
   assert.equal(m.nodes.filter(n=>n.kind==='source').length,new Set(t.claims.slice(0,12).map(c=>c.source)).size);
@@ -31,4 +31,14 @@ assert.equal(mind.nodes.filter(n=>n.kind==='source').length,4);
 const huge={...ts.get('mind'),claims:Array.from({length:25},(_,i)=>({...ts.get('mind').claims[0],id:'c'+i}))};
 assert.equal(model(huge,ts,ss).nodes.filter(n=>n.kind==='claim').length,12);
 assert.equal(model(huge,ts,ss,24).nodes.filter(n=>n.kind==='claim').length,1);
-console.log(ts.size+' topic maps: citation edges, source deduplication, layout, pagination OK.');
+const female=ts.get('psy-q-female-map'),fm=model(female,ts,ss);
+const related=fm.nodes.filter(n=>n.kind==='related');
+assert.equal(related.length,12);
+assert.equal(new Set(related.map(n=>n.y)).size,3);
+assert.equal(new Set(related.map(n=>n.x)).size,4);
+const phone=model(female,ts,ss,0,0,true);
+assert.equal(new Set(phone.nodes.filter(n=>n.kind==='related').map(n=>n.y)).size,6);
+const initial=ctx.researchMapInitialScale;
+assert.ok(initial(1208,fm.width)>.95);
+assert.ok(initial(360,phone.width)>=.86);
+console.log(ts.size+' topic maps at desktop and phone widths: citation edges, source deduplication, layout, readable initial scale, pagination OK.');

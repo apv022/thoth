@@ -47,8 +47,7 @@ the direction is explicit. Contrasts and uncertainties remain in each topic's
 comparison text rather than invented support or contradiction arrows.
 
 Pan the dotted canvas by scrolling, swiping or dragging empty space with a mouse.
-The generated map initially fits all boxes. Use Fit all, Actual size, +/−, pinch or Ctrl+wheel. Keyboard users can focus the diagram,
-move with the arrow keys, and press Home to fit. Large topics are paginated in
+The map starts at a readable width-based zoom, centered across the canvas; related questions are grouped in rows below the evidence cluster. Use Fit all for an overview, Reset view to recover the readable entry scale, Actual size, +/−, pinch or Ctrl+wheel. Keyboard users can focus the diagram, move with the arrow keys, and press Home to fit. Selecting a box opens a centered detail dialog with full text and source controls; close it with Escape, Close, or a click outside to return to the same position and scale. Large topics are paginated in
 sets of twelve readings or related questions. **Export visible design** downloads
 only generated boxes and links in the portable `name/boxes/links` JSON design
 format. The original study index, including citations, remains canonical.

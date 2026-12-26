@@ -76,27 +76,31 @@ button:disabled{opacity:.45;cursor:default}
 .map-primary:hover{background:white}
 .research-map h1{font-size:clamp(2rem,4vw,3rem)}
 .research-map .row select{flex:1;min-width:0;max-width:100%}
-.map-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,300px);gap:.8rem;align-items:start}
+.map-shell{width:100%;min-width:0;display:block}
 .map-controls{margin:.8rem 0}
 .map-controls button,.map-pager button{padding:.45rem .7rem}
 .map-pager{margin:.4rem 0}
 .map-pager:empty{display:none}
-.map-viewport{position:relative;min-width:0;width:100%;height:clamp(360px,65vh,740px);overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;cursor:grab;border:1px solid #383838;border-radius:12px;background:radial-gradient(#454545 .8px,transparent .9px) 0 0/22px 22px,#101010}
+.map-viewport{position:relative;min-width:0;width:100%;height:clamp(400px,78vh,820px);overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;cursor:grab;border:1px solid #383838;border-radius:12px;background:radial-gradient(#454545 .8px,transparent .9px) 0 0/22px 22px,#101010}
 .map-viewport.panning{cursor:grabbing;user-select:none}
 .map-sizer{position:relative;overflow:hidden}
 .map-scene{position:absolute;inset:0 auto auto 0;transform-origin:0 0}
 .map-scene .map-edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:none;fill:none}
 .map-node{position:absolute;display:flex;flex-direction:column;gap:.35rem;text-align:left;align-items:start;justify-content:center;border:1px solid #777;background:#222;overflow:hidden;white-space:normal;line-height:1.3;padding:.85rem;border-radius:10px;cursor:pointer}
-.map-node small{font-size:.72rem;color:#bdbdbd;font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.map-node span{font-size:1rem;font-weight:650;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.map-node small{font-size:.83rem;color:#bdbdbd;font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.map-node span{font-size:1.12rem;font-weight:650;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 .map-node.map-topic{border:2px solid #ddd;background:#272727}
 .map-node.map-source{border-style:dashed;background:#181818}
 .map-node.map-related{background:#171717;border-color:#666}
 .map-node[aria-pressed=true]{outline:3px solid #f5f5f5;outline-offset:2px}
-.map-inspector{min-width:0;border:1px solid #383838;border-radius:12px;padding:1rem;background:#191919;overflow-wrap:anywhere}
-.map-inspector strong{display:block;font-size:1.05rem}
-.map-inspector .row{margin:.65rem 0}
-.map-inspector h3{font-size:.95rem;margin:.9rem 0 .3rem}
-.map-inspector>button{margin:0 0 .75rem;padding:.45rem .65rem}
-@media(max-width:1100px){.map-shell{grid-template-columns:minmax(0,1fr)}.map-inspector{max-width:100%}}
-@media(max-width:850px){.research-map h1{font-size:2rem}.map-viewport{height:52vh;min-height:300px}.map-controls,.map-pager{gap:.4rem}.research-map .row select{flex-basis:100%}}
+.map-detail-dialog{width:min(760px,calc(100vw - 2rem));max-width:none;max-height:min(86dvh,760px);margin:auto;padding:0;border:1px solid #555;border-radius:16px;background:#191919;color:#f5f5f5;overflow:hidden;box-shadow:0 18px 80px #000b}
+.map-detail-dialog[open]{display:flex;flex-direction:column}
+.map-detail-dialog::backdrop{background:#000b;backdrop-filter:blur(2px)}
+.map-detail-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1.25rem;border-bottom:1px solid #383838;background:#222;flex-shrink:0}
+.map-detail-head h2{font-size:1.08rem;margin:0}
+.map-detail-head button{min-height:44px;white-space:nowrap;padding:.45rem .7rem}
+.map-detail-body{padding:1.3rem 1.5rem;min-height:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.map-detail-body strong{display:block;font-size:1.2rem;line-height:1.55}
+.map-detail-body .row{margin:.8rem 0}
+.map-detail-body h3{font-size:1.02rem;margin:1.1rem 0 .3rem}
+@media(max-width:850px){.research-map h1{font-size:2rem}.map-viewport{height:65dvh;min-height:320px}.map-detail-dialog{width:calc(100vw - 1rem);max-height:90dvh}.map-detail-head{padding:.65rem .85rem}.map-detail-body{padding:.9rem 1rem}.map-controls,.map-pager{gap:.4rem}.research-map .row select{flex-basis:100%}}
