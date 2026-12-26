@@ -32,6 +32,35 @@ This optional workflow requires the Sol 0.3.39 SDK commands `sol` and
 production publisher or publish a release. Keep the source install and
 `python3 package_sol.py ../thoth` workflow for unsigned use.
 
+**Owner release checklist (Linux amd64).** The manual [Verified Thoth release](../.github/workflows/sol-release.yml)
+rebuilds from master and takes only a public record. It never needs the signing key.
+
+1. Protect master, workflow edits and repository variable administration.
+   Create the `thoth-release` environment with required review and master-only
+   deployment rules. Set repository variables `THOTH_PUBLISHER` to Thoth’s
+   independently verified public fingerprint and `THOTH_PREVIOUS_SHA256` to the
+   protected ledger digest of the previous signed record. Use literal `first`
+   only for an empty release history. Keep the key and ledger offline.
+2. Review rights, platform tests and source. Use the build and offline signing
+   steps below. Before signing, check the master SHA and compare the tar digest
+   with an independent build. Build on Linux amd64 with Go 1.27.5 and the Sol SDK
+   at `b43c3b95e4664198ef3bd154842953b7fa28aba3`. No production signing on CI.
+3. As the repository owner, dispatch **Verified Thoth release** on master
+   with that full SHA and `base64 -w0 sol-channel.bin`. Leave Publish off.
+   Leave Compatible blank unless the signed record explicitly attests no
+   data change from the exact stated version. Check the verified archive
+   digest, record digest and bootstrap command against the offline results.
+4. Only after release approval, set the **environment** variable
+   `THOTH_RELEASE_APPROVAL` to `FULL_MASTER_SHA:SHA256_OF_SOL_CHANNEL_BIN`.
+   Dispatch again with the same inputs and Publish on. Review the environment
+   prompt. Publication requires both master push checks green, unchanged
+   source and history, and an unused tag. It uploads exactly the verified tar
+   and signed record, then checks Latest, the tag and both downloaded digests.
+5. Clear the one-release approval. After success, archive the signed record
+   and advance the protected previous digest. On failure inspect any existing
+   tag, draft or release before retrying. Never overwrite a release, reset
+   history or publish an unsigned substitute.
+
 **Build.** Start from a clean, reviewed checkout. Review the public catalog,
 queue and licenses before distribution. Use Python 3.11+, Go and the SDK on
 the target Linux or macOS computer. Set `PIN` to the independently verified
@@ -56,7 +85,7 @@ and private `appdata/thoth` layout match the portable reader. Never add
 steps separately with trusted SDK tools. Read the version from the reviewed
 `sol/app.json`. Keep the signing key in protected storage outside the checkout,
 staging and upload trees. Pass only the record and archive to the verifier.
-For multiple targets, repeat `--artifact` in the same record. For later
+The protected workflow accepts only Linux amd64. For later
 versions, bump the manifest and replace `--first` with
 `--previous /protected/latest-verified.bin` in both jobs. Never reset the
 sequence or assume rollback compatibility after changing data formats.
@@ -68,6 +97,17 @@ args=(--app thoth --repository apv022/thoth --version 1.1.0 --publisher "${PIN:?
 solpublish sign "${args[@]}" --key "${CHANNEL_KEY_FILE:?}" --out sol-channel.bin
 # On the independent verifier, recreate the same args and run
 solpublish verify "${args[@]}" --record sol-channel.bin
+```
+
+From the reviewed checkout, verify the independently rebuilt tar and candidate
+record without any network or private key. This example is for a first release.
+For later versions pass the prior record with `--previous` and its independently
+pinned SHA-256 in place of `first`.
+
+```bash
+python3 sol/verify_release.py --publisher "${PIN:?}" --expected-previous first \
+  --record ../thoth-out/sol-channel.bin --output ../thoth-verified
+sha256sum ../thoth-verified/*
 ```
 
 Publish only after separate authorization and rights review. Use the exact

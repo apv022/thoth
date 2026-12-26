@@ -85,6 +85,38 @@ def check(tmp):
         child.terminate()
         child.wait(10)
     assert all(p.read_bytes() == content for p, content in saved.items())
+    if target == 'linux-amd64':
+        verify = [sys.executable, root/'sol/verify_release.py', '--record', record, '--publisher', pin]
+        run(*verify, '--expected-previous', 'first', '--output', tmp/'verified')
+        assert (tmp/'verified'/filename).read_bytes() == artifact.read_bytes()
+        assert (tmp/'verified'/record.name).read_bytes() == record.read_bytes()
+
+        # A signed test predecessor. The actual source stays at its reviewed version.
+        manifest_path = app/'app.json'
+        older = json.loads(manifest_path.read_text())
+        older['version'] = '0.1.0'
+        manifest_path.write_text(json.dumps(older))
+        old = tmp/'old.tar'
+        prior = tmp/'prior.bin'
+        run(publisher, 'pack', '--dir', app, '--out', old)
+        run(publisher, 'sign', '--app', 'thoth', '--version', older['version'],
+            '--repository', 'apv022/thoth', '--publisher', pin, '--first', '--artifact',
+            f'{target}={old}', '--out', prior, '--key', key)
+        next_record = tmp/'next.bin'
+        run(publisher, 'sign', *[a for a in args if a != '--first'], '--previous', prior,
+            '--out', next_record, '--key', key)
+        first = hashlib.sha256(prior.read_bytes()).hexdigest()
+        accepted = [sys.executable, root/'sol/verify_release.py', '--publisher', pin, '--record', next_record,
+                    '--previous', prior, '--expected-previous', first]
+        run(*accepted, '--output', tmp/'next')
+        replay = hashlib.sha256(next_record.read_bytes()).hexdigest()
+        for overrides in (['--expected-previous', '0'*64], ['--publisher', 'a'*52],
+                          ['--previous', next_record, '--expected-previous', replay],
+                          ['--record', prior], ['--compatible', '0.1.0']):
+            refused = subprocess.run([*accepted, *overrides, '--output', tmp/'bad'],
+                                     env=env, capture_output=True, text=True)
+            assert refused.returncode != 0 and not (tmp/'bad').exists(), overrides
+        print('PASS release rebuild, prior pin, signature, monotonic upgrade, replay and compatibility checks')
     print('PASS deterministic signed package, verified bootstrap, unchanged contract, private reader and library')
 
 

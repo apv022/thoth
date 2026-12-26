@@ -1,0 +1,138 @@
+name: Verified Thoth release
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Reviewed master commit (full SHA)
+        required: true
+      record:
+        description: Base64 of public offline-signed sol-channel.bin (never a key)
+        required: true
+      compatible:
+        description: Only for a signed no-data-change claim, exact previous version
+        required: false
+      publish:
+        description: Publish after rights review and protected environment approval
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: thoth-sol-release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'apv022/thoth' && github.ref == 'refs/heads/master' && github.actor == 'apv022' && github.triggering_actor == 'apv022' && github.sha == inputs.source
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.rebuild.outputs.tag }}
+      digest: ${{ steps.rebuild.outputs.digest }}
+      record: ${{ steps.rebuild.outputs.record }}
+      previous: ${{ steps.rebuild.outputs.previous }}
+      publisher: ${{ steps.rebuild.outputs.publisher }}
+    env:
+      PIN: ${{ vars.THOTH_PUBLISHER }}
+      PREVIOUS: ${{ vars.THOTH_PREVIOUS_SHA256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { persist-credentials: false }
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with: { go-version: '1.27.5', cache: false }
+      - name: Build the pinned Sol 0.3.39 verifier
+        run: |
+          set -euo pipefail
+          git clone -q https://github.com/apv022/sol "$RUNNER_TEMP/sdk"
+          cd "$RUNNER_TEMP/sdk"
+          git checkout -q b43c3b95e4664198ef3bd154842953b7fa28aba3
+          go build -o "$RUNNER_TEMP/solpublish" ./cmd/solpublish
+      - name: Read previous public record
+        if: vars.THOTH_PREVIOUS_SHA256 != 'first'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$PREVIOUS" =~ ^[0-9a-f]{64}$ ]]
+          gh release download -R apv022/thoth -p sol-channel.bin -O "$RUNNER_TEMP/previous.bin"
+      - name: Independently rebuild, verify publisher and sequence
+        id: rebuild
+        env:
+          RECORD: ${{ inputs.record }}
+          COMPATIBLE: ${{ inputs.compatible }}
+        run: |
+          set -euo pipefail
+          export SOLPUBLISH="$RUNNER_TEMP/solpublish"
+          printf %s "$RECORD" | base64 --decode > "$RUNNER_TEMP/record.bin"
+          args=(--record "$RUNNER_TEMP/record.bin" --publisher "$PIN" --expected-previous "$PREVIOUS")
+          if [[ "$PREVIOUS" != first ]]; then args+=(--previous "$RUNNER_TEMP/previous.bin"); fi
+          if [[ -n "$COMPATIBLE" ]]; then args+=(--compatible "$COMPATIBLE"); fi
+          python3 sol/verify_release.py "${args[@]}" --output verified | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "tag=v$(jq -er .version sol/app.json)" >> "$GITHUB_OUTPUT"
+          echo "publisher=$PIN" >> "$GITHUB_OUTPUT"
+          echo "previous=$PREVIOUS" >> "$GITHUB_OUTPUT"
+          echo "digest=$(sha256sum verified/thoth-linux-amd64.tar | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "record=$(sha256sum verified/sol-channel.bin | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-${{ github.run_id }}
+          if-no-files-found: error
+          path: |
+            verified/thoth-linux-amd64.tar
+            verified/sol-channel.bin
+  publish:
+    needs: verify
+    if: inputs.publish && github.actor == 'apv022' && github.triggering_actor == 'apv022'
+    environment: thoth-release
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: verified-${{ github.run_id }}
+      - name: Check release state and publish only the two verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.verify.outputs.tag }}
+          DIGEST: ${{ needs.verify.outputs.digest }}
+          RECORD: ${{ needs.verify.outputs.record }}
+          PREVIOUS: ${{ needs.verify.outputs.previous }}
+          PIN: ${{ needs.verify.outputs.publisher }}
+          APPROVED_RELEASE: ${{ vars.THOTH_RELEASE_APPROVAL }}
+          APPROVED_PIN: ${{ vars.THOTH_PUBLISHER }}
+          APPROVED_PREVIOUS: ${{ vars.THOTH_PREVIOUS_SHA256 }}
+        run: |
+          set -euo pipefail
+          [[ "$APPROVED_RELEASE" == "$GITHUB_SHA:$RECORD" ]]
+          [[ "$PIN" == "$APPROVED_PIN" && "$PREVIOUS" == "$APPROVED_PREVIOUS" ]]
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          printf '%s  thoth-linux-amd64.tar\n%s  sol-channel.bin\n' "$DIGEST" "$RECORD" | sha256sum -c
+          repo=apv022/thoth
+          for workflow in reader-appearance.yml sol-packages.yml; do
+            result=$(gh api "repos/$repo/actions/workflows/$workflow/runs?event=push&branch=master&head_sha=$GITHUB_SHA&per_page=1" --jq '.workflow_runs[0].conclusion')
+            [[ "$result" == success ]]
+          done
+          if [[ "$PREVIOUS" == first ]]; then
+            count=$(gh api "repos/$repo/releases?per_page=1" --jq length)
+            [[ "$count" == 0 ]]
+          else
+            gh release download -R "$repo" -p sol-channel.bin -O prior.bin
+            printf '%s  prior.bin\n' "$PREVIOUS" | sha256sum -c
+          fi
+          tags=$(gh api "repos/$repo/git/matching-refs/tags/$TAG" --jq length)
+          [[ "$tags" == 0 ]]
+          head=$(gh api "repos/$repo/git/ref/heads/master" --jq .object.sha)
+          [[ "$head" == "$GITHUB_SHA" ]]
+          gh release create "$TAG" -R "$repo" --target "$GITHUB_SHA" --latest \
+            --title "Thoth $TAG" --notes "Linux amd64. Requires Python 3.11+, SQLite FTS5 and Poppler. See sol/RELEASE.md at $GITHUB_SHA. Verify the publisher independently." \
+            thoth-linux-amd64.tar sol-channel.bin
+          tagged=$(gh api "repos/$repo/git/ref/tags/$TAG" --jq .object.sha)
+          latest=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
+          [[ "$tagged" == "$GITHUB_SHA" && "$latest" == "$TAG" ]]
+          gh release download "$TAG" -R "$repo" -p sol-channel.bin -p thoth-linux-amd64.tar -D published
+          cd published
+          printf '%s  thoth-linux-amd64.tar\n%s  sol-channel.bin\n' "$DIGEST" "$RECORD" | sha256sum -c
