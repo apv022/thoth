@@ -16,7 +16,7 @@ sol open thoth
 ```
 
 Choose **Study · Wireframes** in the sidebar or phone drawer. Start with the
-canvas or create a question under **Research passes**. A phone needs a connection
+generated research maps, open your personal canvas, or create a question under **Research passes**. A phone needs a connection
 to its host. The host can work without internet. External sources need connectivity.
 
 A previous library's wireframes.json is read on first use if present. The original
@@ -37,9 +37,26 @@ reject the whole import. Resolve by editing a copy outside Thoth, giving distinc
 records fresh IDs and updating references, then validate and import again.
 No import deletes a record, clears a pass or moves the library.
 
-## Draw a wireframe
+## View a generated research map
 
-* Open **Canvas** and choose **Edit**. Double-click or double-tap blank space to
+Open any topic and choose **View wireframe**, or choose **Research maps** in the
+sidebar. The topic, its readings, cited editions and actually linked questions
+are laid out automatically. Select a box for the complete finding, anchor,
+source, or linked map. Related edges represent only the stored question links;
+the direction is explicit. Contrasts and uncertainties remain in each topic's
+comparison text rather than invented support or contradiction arrows.
+
+Pan the dotted canvas by scrolling, swiping or dragging empty space with a mouse.
+Use Fit all, Actual size, +/− or Ctrl+wheel. Keyboard users can focus the diagram,
+move with the arrow keys, and press Home to fit. Large topics are paginated in
+sets of twelve readings or related questions. **Export visible design** downloads
+only generated boxes and links in the portable `name/boxes/links` JSON design
+format. The original study index, including citations, remains canonical.
+Generated maps work in the standalone viewer too, with no additional dependencies.
+
+## Draw a personal wireframe
+
+* Open **Personal canvas** and choose **Edit**. Double-click or double-tap blank space to
   create a box. Drag the body to move it. Drag its gold handle onto another box
   for a directed link. Select the originating box to edit the link label.
 * Drag empty space to pan. Pinch, use + and −, or use Ctrl/Command and the mouse
@@ -51,7 +68,7 @@ No import deletes a record, clears a pass or moves the library.
 * Saves check a separate canvas revision. A conflict stops writes. Download
   your layout before reloading to reconcile manually. The download includes
   personal notes. Keep it private.
-* From a topic or its Citation choose **Add to canvas**. A typed reference opens
+* From a topic choose **Add topic to personal canvas**; from its Citation choose **Add reading to personal canvas**. A typed reference opens
   the original. Editing the card never changes a source or a reading.
 * **Draft from box** makes an explicit snapshot of the title, reference and up
   to 12 outgoing labels, destination titles and references. Inspect it before

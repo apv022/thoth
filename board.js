@@ -38,7 +38,8 @@ async function openBoard(reference){
   controls.append(picker,status);
   const hint=el('p','','muted');
   const head=el('div','','row');
-  head.append(link('← Questions','#home'),label('Personal canvas'));
+  head.append(link('← Questions','#home'),label('Personal canvas'),
+    link('View generated research maps →',reference?.startsWith('topic/')?'#map/'+reference.slice(6):'#map'));
   const shell=el('div','','canvas-shell'),area=el('div','','canvas-area');
   area.append(surface,controls,hint);
   shell.append(area,inspector);

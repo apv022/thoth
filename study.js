@@ -91,6 +91,9 @@ function topic(t){
   set('last',t.id);
   page.append(label(t.category+' / '+t.status),el('h1',t.title));
   const actions=el('div','','row');
+  const viewMap=link('View wireframe →','#map/'+t.id);
+  viewMap.className='map-primary';
+  actions.append(viewMap);
   for(const [key,on,off] of [['saved/','★ Saved','☆ Save'],['done/','✓ Read','Mark read']]){
     const id=key+t.id;
     const toggle=btn(get(id)?on:off,()=>{
@@ -152,7 +155,7 @@ function researchPanel(t,actions){
   actions.append(btn(reviewed?'Reopen draft':'Mark reviewed',()=>{
     if(confirm(reviewed?'Return this topic to draft?':'Have you checked the passages, edition, rights and comparison? Approve this revision?'))
       editStudy(reviewed?'reopen':'review',{topic:t.id});
-  }),link('Add to canvas','#canvas/topic/'+t.id));
+  }),link('Add topic to personal canvas','#canvas/topic/'+t.id));
   page.append(el('h2','Continue research'),passControl(t.id),newQuestion(t.id));
   for(const q of workspace.questions.filter(q=>q.parent===t.id))page.append(item('work',q.title,'Linked draft'));
   for(const child of topics.values())if(child.links.includes(t.id)&&!t.links.includes(child.id))page.append(card(child));
@@ -223,6 +226,184 @@ function passPage(j){
   }
 }
 
+
+// Generated evidence maps are read-only views of the study index.
+// Personal board coordinates, notes and permissions are never read or modified here.
+function researchMapModel(t, ts, ss, readingStart=0, relatedStart=0){
+  const limit=12, W=1160, root={id:'topic',kind:'topic',title:t.title,
+    detail:t.category+' · '+t.status,x:42,y:50,w:270,h:145,data:t};
+  const nodes=[root], edges=[];
+  const readings=t.claims.slice(readingStart,readingStart+limit);
+  const relatedIds=[...new Set([...t.links,...[...ts.values()].filter(v=>v.links.includes(t.id)).map(v=>v.id)])];
+  const related=relatedIds.slice(relatedStart,relatedStart+limit);
+  const editions=new Map();
+  for(const [i,c] of readings.entries()){
+    const claim={id:'claim/'+c.id,kind:'claim',title:c.body,
+      detail:(readingStart+i+1)+'. '+c.kind+' · '+c.confidence+' confidence',
+      x:404,y:50+i*135,w:328,h:115,data:c};
+    nodes.push(claim);
+    edges.push({from:root.id,to:claim.id,label:'Reading',route:'across'});
+    if(!editions.has(c.source)){
+      const s=ss.get(c.source),source={id:'source/'+s.id,kind:'source',title:s.title,
+        detail:s.tradition,x:824,y:50+i*135,w:294,h:115,data:s};
+      editions.set(c.source,source);nodes.push(source);
+    }
+    edges.push({from:claim.id,to:editions.get(c.source).id,label:'Cites',route:'across'});
+  }
+  for(const [i,id] of related.entries()){
+    const v=ts.get(id),out=t.links.includes(id),incoming=v.links.includes(t.id);
+    const relation=out&&incoming?'Links both ways':out?'Linked question':'Links to this topic';
+    const n={id:'related/'+id,kind:'related',title:v.title,detail:relation,
+      x:42,y:239+i*112,w:270,h:96,data:v};
+    nodes.push(n);
+    edges.push({from:out?root.id:n.id,to:out?n.id:root.id,label:relation,route:'side',both:out&&incoming});
+  }
+  const height=Math.max(395,...nodes.map(n=>n.y+n.h+35));
+  return {nodes,edges,width:W,height,readingTotal:t.claims.length,relatedTotal:relatedIds.length,limit};
+}
+
+function researchMap(t){
+  const wrap=el('section','','research-map');
+  page.append(wrap);
+  if(!t){wrap.append(el('h1','Research maps'),el('p','Import a study graph to view its evidence maps.'));return}
+  set('last',t.id);
+  const head=el('div','','row'),picker=el('select');
+  picker.setAttribute('aria-label','Choose a research map');
+  for(const v of topics.values())picker.add(new Option(v.category+' · '+v.title,v.id,false,v.id===t.id));
+  picker.onchange=()=>{location.hash='map/'+picker.value};
+  head.append(link('← Read question','#topic/'+t.id),picker);
+  if(workspace)head.append(link('Personal canvas','#canvas'));
+  wrap.append(head,label('Generated research map · '+t.status),el('h1',t.title),
+    el('p','Each box comes from the study index. Readings are linked to their cited edition; related-question links show direction only. Select any box for the full text or navigate to its map. Your personal canvas is separate.','muted'));
+  let ro=0,lo=0,scale=1,model,selected='topic',first=true;
+  const diagramSummary=el('p','','muted map-legend');
+  const controls=el('div','','row map-controls'),readingPager=el('div','','row map-pager'),relatedPager=el('div','','row map-pager');
+  const scaleText=el('small'),viewport=el('div','','map-viewport'),sizer=el('div','','map-sizer'),scene=el('div','','map-scene');
+  viewport.tabIndex=0;viewport.setAttribute('role','group');viewport.setAttribute('aria-label','Generated research diagram. Arrow keys pan; plus and minus zoom; Home fits.');
+  viewport.append(sizer);sizer.append(scene);
+  const inspector=el('section','','map-inspector'),shell=el('div','','map-shell');
+  inspector.setAttribute('aria-label','Selected map box');
+  shell.append(viewport,inspector);
+  function svg(tag,attrs={}){
+    const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
+    return e;
+  }
+  function zoom(value,preserve=true){
+    const prev=scale, cx=viewport.scrollLeft+viewport.clientWidth/2,cy=viewport.scrollTop+viewport.clientHeight/2;
+    scale=Math.max(.15,Math.min(2,value));
+    scene.style.transform='scale('+scale+')';
+    sizer.style.width=Math.ceil(model.width*scale)+'px';sizer.style.height=Math.ceil(model.height*scale)+'px';
+    scaleText.textContent=Math.round(scale*100)+'%';
+    if(preserve){viewport.scrollLeft=cx*scale/prev-viewport.clientWidth/2;viewport.scrollTop=cy*scale/prev-viewport.clientHeight/2}
+  }
+  function fit(){
+    zoom(Math.min(1,viewport.clientWidth/model.width,viewport.clientHeight/model.height),false);
+    viewport.scrollLeft=0;viewport.scrollTop=0;
+  }
+  controls.append(btn('−',()=>zoom(scale/1.2)),scaleText,btn('+',()=>zoom(scale*1.2)),btn('Fit all',fit),btn('Actual size',()=>zoom(1)),btn('Top left',()=>{viewport.scrollLeft=0;viewport.scrollTop=0}),btn('Export visible design',()=>{
+    const ids=new Map(model.nodes.map((n,i)=>[n.id,i+1]));
+    const design={name:('research-'+t.id).slice(0,64),boxes:model.nodes.map(n=>({
+      id:ids.get(n.id),x:n.x,y:n.y,width:n.w,height:n.h,
+      note:(n.detail+'\n'+n.title+(n.kind==='claim'?'\n'+n.data.anchor+'\n'+sources.get(n.data.source).url:
+        n.kind==='source'?'\n'+n.data.url:'')).slice(0,2000)
+    })),links:model.edges.flatMap(e=>[{from:ids.get(e.from),to:ids.get(e.to)},...(e.both?[{from:ids.get(e.to),to:ids.get(e.from)}]:[])])};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(design,null,2)+'\n'],{type:'application/json'}));
+    const download=link('',url);download.download=design.name+'.json';download.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }));
+  wrap.append(controls,diagramSummary,readingPager,relatedPager,shell);
+  function show(node){
+    selected=node.id;
+    for(const b of scene.querySelectorAll('.map-node'))b.setAttribute('aria-pressed',String(b.dataset.id===selected));
+    inspector.replaceChildren(label(node.kind==='claim'?'Cited finding':node.kind==='source'?'Source edition':node.kind==='related'?'Related question':'Research question'));
+    inspector.append(btn('Return to diagram',()=>{viewport.scrollIntoView({block:'nearest'});viewport.focus({preventScroll:true})}));
+    const v=node.data;
+    if(node.kind==='claim'){
+      const s=sources.get(v.source);
+      inspector.append(el('strong',v.body),el('p',v.kind+' · '+v.confidence+' confidence','muted'),
+        el('p',s.title+' · '+v.anchor+(v.line?' · line '+v.line:'')+(v.page?' · page '+v.page:''),'muted'),
+        reading(s,v),link('Open full reading →','#claim/'+v.id));
+      if(v.lead)inspector.append(el('p','Research lead · '+v.lead,'muted'));
+    }else if(node.kind==='source'){
+      inspector.append(el('strong',v.title),el('p',v.tradition+' · '+v.language,'muted'),
+        el('p',v.scope),el('p',v.quality,'muted'),el('p',v.rights,'muted'),reading(v),link('All cited passages →','#source/'+v.id));
+    }else if(node.kind==='related'){
+      inspector.append(el('strong',v.title),el('p',node.detail+' · '+v.category,'muted'),
+        link('View this wireframe →','#map/'+v.id),el('p'),link('Read this question','#topic/'+v.id));
+    }else{
+      inspector.append(el('strong',v.title),el('h3','Where readings differ'),el('p',v.tension),
+        el('h3','Study exercise'),el('p',v.exercise),link('Read topic →','#topic/'+v.id));
+    }
+  }
+  function draw(){
+    model=researchMapModel(t,topics,sources,ro,lo);
+    diagramSummary.textContent=model.readingTotal+' findings · '+new Set(t.claims.map(c=>c.source)).size+' editions · '+model.relatedTotal+' related questions. Solid arrows: topic → reading → source. Muted arrows: actual question links.';
+    scene.replaceChildren();scene.style.width=model.width+'px';scene.style.height=model.height+'px';
+    const edges=svg('svg',{class:'map-edges',viewBox:'0 0 '+model.width+' '+model.height,
+      width:model.width,height:model.height,'aria-hidden':'true'});
+    const defs=svg('defs'),marker=svg('marker',{id:'map-tip',viewBox:'0 0 10 10',refX:9,refY:5,
+      markerWidth:6,markerHeight:6,orient:'auto-start-reverse'});
+    marker.append(svg('path',{d:'M0 0L10 5L0 10Z',fill:'#b8b8b8',stroke:'none'}));defs.append(marker);edges.append(defs);
+    const nodes=new Map(model.nodes.map(n=>[n.id,n]));
+    for(const e of model.edges){
+      const a=nodes.get(e.from),b=nodes.get(e.to);
+      let d;
+      if(e.route==='side'){
+        const ay=a.y+a.h/2,by=b.y+b.h/2;
+        d='M'+a.x+' '+ay+' H22 V'+by+' H'+b.x;
+      }else{
+        const ax=a.x+a.w,ay=a.y+a.h/2,by=b.y+b.h/2,mx=(ax+b.x)/2;
+        d='M'+ax+' '+ay+' H'+mx+' V'+by+' H'+b.x;
+      }
+      const p=svg('path',{d,fill:'none',stroke:e.route==='side'?'#777':'#aaa','stroke-width':'1.8',
+        'marker-end':'url(#map-tip)'});
+      if(e.both)p.setAttribute('marker-start','url(#map-tip)');
+      const title=svg('title');title.textContent=e.label; p.append(title);edges.append(p);
+    }
+    scene.append(edges);
+    for(const n of model.nodes){
+      const b=el('button','','map-node map-'+n.kind);b.dataset.id=n.id;
+      b.style.left=n.x+'px';b.style.top=n.y+'px';b.style.width=n.w+'px';b.style.height=n.h+'px';
+      b.setAttribute('aria-label',n.detail+': '+n.title);b.title=n.title;
+      b.append(el('small',n.detail),el('span',n.title));
+      b.onclick=()=>{show(n);if(window.matchMedia('(max-width:850px)').matches)inspector.scrollIntoView({block:'nearest',behavior:'smooth'})};
+      scene.append(b);
+    }
+    show(nodes.get(selected)||nodes.get('topic'));
+    function pager(target,total,offset,name,move){
+      target.replaceChildren();
+      if(total<=model.limit)return;
+      const previous=btn('Previous '+name,()=>move(Math.max(0,offset-model.limit)));
+      const next=btn('Next '+name,()=>move(offset+model.limit));
+      previous.disabled=offset===0;next.disabled=offset+model.limit>=total;
+      target.append(previous,el('small',(offset+1)+'–'+Math.min(total,offset+model.limit)+' of '+total+' '+name),next);
+    }
+    pager(readingPager,model.readingTotal,ro,'readings',n=>{ro=n;selected='topic';draw()});
+    pager(relatedPager,model.relatedTotal,lo,'related questions',n=>{lo=n;selected='topic';draw()});
+    if(first){first=false;requestAnimationFrame(()=>{if(viewport.isConnected){
+      zoom(viewport.clientWidth<700?.82:Math.min(1,viewport.clientWidth/model.width),false);
+      viewport.scrollLeft=0;viewport.scrollTop=0;
+    }})}else zoom(scale,false);
+  }
+  viewport.addEventListener('keydown',e=>{
+    if(e.target!==viewport)return;
+    const shifts={ArrowUp:[0,-85],ArrowDown:[0,85],ArrowLeft:[-85,0],ArrowRight:[85,0]};
+    if(shifts[e.key]){e.preventDefault();viewport.scrollLeft+=shifts[e.key][0];viewport.scrollTop+=shifts[e.key][1]}
+    else if(['+','=','-','Home'].includes(e.key)){e.preventDefault();if(e.key==='Home')fit();else zoom(scale*(e.key==='-'?1/1.2:1.2))}
+  });
+  viewport.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom(scale*(e.deltaY>0?1/1.12:1.12))}},{passive:false});
+  let drag=null;
+  viewport.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch'||e.button!==0||e.target.closest('button'))return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,l:viewport.scrollLeft,t:viewport.scrollTop};
+    viewport.setPointerCapture(e.pointerId);viewport.classList.add('panning');
+  });
+  viewport.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){viewport.scrollLeft=drag.l-(e.clientX-drag.x);viewport.scrollTop=drag.t-(e.clientY-drag.y)}});
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])viewport.addEventListener(type,()=>{drag=null;viewport.classList.remove('panning')});
+  draw();
+}
+
 function render(){
   if(!topics)return;
   const [route,id]=location.hash.slice(1).split('/');
@@ -232,7 +413,8 @@ function render(){
     if(a.hash===(location.hash||'#home'))a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   }
-  document.body.classList.toggle('drawing',route==='canvas'&&!!workspace);
+  document.body.classList.toggle('drawing',(route==='canvas'&&!!workspace)||route==='map');
+  if(route==='map')return researchMap(topics.get(id)||topics.get(get('last'))||topics.values().next().value);
   if(workspace){
     if(route==='work')return workPage();
     if(route==='canvas')return openBoard(location.hash.slice(8));
@@ -246,7 +428,8 @@ function render(){
   if(route==='claim'&&claims.has(id)){
     const [c,t]=claims.get(id);
     page.append(label('Passage / '+id),el('h1',c.anchor),evidence(c),card(t));
-    if(workspace)page.append(link('Add to canvas','#canvas/claim/'+id));
+    page.append(link('View wireframe','#map/'+t.id));
+    if(workspace)page.append(link('Add reading to personal canvas','#canvas/claim/'+id));
     const s=sources.get(c.source);
     page.append(el('p',s.language+' · '+s.scope),el('p',s.quality,'muted'));
     return;
@@ -260,8 +443,12 @@ function render(){
     const all=[...topics.values()], last=topics.get(get('last'));
     const category=route==='category'?[...topics.values()].find(t=>encodeURIComponent(t.category)===id)?.category:'';
     page.append(label('Comparative study'),el('h1',category||(route==='saved'?'Saved questions':'Explore a question')));
-    if(workspace&&!search)page.append(el('div','','row'));
-    if(workspace&&!search)page.lastChild.append(link('Open canvas','#canvas'),link('New question or pass','#work'));
+    if(!search){
+      const shortcuts=el('div','','row');
+      shortcuts.append(link('Research maps','#map'));
+      if(workspace)shortcuts.append(link('Personal canvas','#canvas'),link('New question or pass','#work'));
+      page.append(shortcuts);
+    }
     if(last&&!search&&!category&&route!=='saved'){
       page.append(link('Resume · '+last.title,'#topic/'+last.id));
     }
@@ -322,8 +509,8 @@ async function load(){
     sources=ss;topics=ts;claims=cs;stale=false;
     const cats=new Set([...ts.values()].map(t=>t.category));
     $('menu').replaceChildren(link('All questions','#home'),...[...cats].map(c=>link(c,'#category/'+encodeURIComponent(c))),
-      link('Source index','#sources'),link('★ Saved','#saved'));
-    if(workspace)$('menu').prepend(link('Canvas','#canvas'),link('Research passes','#work'));
+      link('Research maps','#map'),link('Source index','#sources'),link('★ Saved','#saved'));
+    if(workspace)$('menu').prepend(link('Personal canvas','#canvas'),link('Research passes','#work'));
     const drafts=[...ts.values()].filter(t=>t.status==='draft').length;
     $('summary').textContent=ts.size+' questions · '+ss.size+' sources'+(drafts?' · '+drafts+' drafts':'');
     render();
