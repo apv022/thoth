@@ -173,6 +173,10 @@ sol do thoth.cite --id 3300 --json
 
 Run `python3 test_sol.py` on a Unix host to exercise the app's socket and caller checks against the downloaded library. The test uses a disposable app directory without modifying a Sol profile.
 
+### Sol-managed reader updates
+
+The [signed package guide](sol/RELEASE.md#signed-sol-sdk-builds) describes the optional Linux and macOS release path. Source installations keep using the commands above. There is no bundled publisher key or automatic enrollment. With a verified signed installation, use `sol update --apps --check` and then `sol update --apps` on the host. A checkout's `python3 thoth.py update` still refreshes books but leaves the managed reader in place.
+
 ### Portable Sol installation
 
 See [the release guide](sol/RELEASE.md) for direct installation with Sol and first-run library import. To build your own portable directory and tarball run `python3 package_sol.py ../thoth` with a fresh destination, then `sol app install ../thoth`. The current app version is 1.1.0; data remains the separately pinned v1.0.0 ZIP format. Rebuilding the library changes the ZIP checksums; to use a rebuilt collection install directly from its checkout with `python3 install_sol.py`. No GitHub CLI is needed at runtime. The historical release filenames and checksums are not proof that release assets are currently available.

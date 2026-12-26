@@ -7,24 +7,15 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import tempfile
 import threading
 import time
 from urllib.error import HTTPError
 
-from install_sol import stage
+from install_sol import default_sol, managed_shell, stage
 from library_sync import active_library, initialize, import_private, read_catalog, reviewed_catalog, sync_one, fetch_book
 
 SOURCE = Path(__file__).resolve().parent
-
-
-def default_sol():
-    if os.environ.get('SOL_DIR'):
-        return Path(os.environ['SOL_DIR']).expanduser()
-    if sys.platform=='darwin':
-        return Path.home()/'Library/Application Support/Sol'
-    return Path.home()/'.local/share/sol'
 
 
 def choose_library(sol_dir):
@@ -41,6 +32,9 @@ def choose_library(sol_dir):
 
 
 def install_shell(sol_dir,root,portable):
+    if managed_shell(sol_dir):
+        print('Keeping the Sol-managed reader. Use sol update --apps for application updates.')
+        return
     initialize(root)
     with tempfile.TemporaryDirectory() as tmp:
         stage(Path(tmp),portable=portable,library=root)

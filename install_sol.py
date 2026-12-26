@@ -1,4 +1,6 @@
 """Stage only the app shell. Sol copies this directory at installation."""
+import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -6,6 +8,21 @@ import sys
 import tempfile
 
 root = Path(__file__).resolve().parent
+
+
+def default_sol():
+    if os.environ.get('SOL_DIR'):
+        return Path(os.environ['SOL_DIR']).expanduser()
+    if sys.platform=='darwin':
+        return Path.home()/'Library/Application Support/Sol'
+    return Path.home()/'.local/share/sol'
+
+
+def managed_shell(sol_dir):
+    """Don't replace an enrolled binary with a source checkout during a book sync."""
+    manifest = sol_dir / 'apps/thoth/app.json'
+    return manifest.exists() and bool(json.loads(manifest.read_text()).get('updates'))
+
 
 def stage(folder, portable=False, library=None):
     library = Path(library).resolve() if library is not None else root / 'library/local'
@@ -35,6 +52,8 @@ def stage(folder, portable=False, library=None):
     shutil.copyfile(root/'sol/navigation.js', folder/'navigation.js')
 
 if __name__ == '__main__':
+    if managed_shell(default_sol()):
+        raise SystemExit('Thoth is managed by Sol. Use sol update --apps instead.')
     with tempfile.TemporaryDirectory() as tmp:
         stage(Path(tmp), portable=not (root/'library/local/catalog.json').is_file())
         subprocess.run(['sol','app','install',tmp],check=True)
