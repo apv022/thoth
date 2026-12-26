@@ -40,16 +40,35 @@ rebuilds from master and takes only a public record. It never needs the signing 
    deployment rules. Set repository variables `THOTH_PUBLISHER` to Thoth’s
    independently verified public fingerprint and `THOTH_PREVIOUS_SHA256` to the
    protected ledger digest of the previous signed record. Use literal `first`
-   only for an empty release history. Keep the key and ledger offline.
-2. Review rights, platform tests and source. Use the build and offline signing
-   steps below. Before signing, check the master SHA and compare the tar digest
-   with an independent build. Build on Linux amd64 with Go 1.27.5 and the Sol SDK
-   at `b43c3b95e4664198ef3bd154842953b7fa28aba3`. No production signing on CI.
+   only for an empty release history. Retain an independent ledger and a
+   protected backup of the approved channel key. Never reset an existing channel.
+2. Review rights, platform tests and source. Choose **one** signing method.
+   Before signing, check the master SHA and compare the tar digest with an
+   independent build. Build on Linux amd64 with Go 1.27.5 and the Sol SDK at
+   `b43c3b95e4664198ef3bd154842953b7fa28aba3`. Both methods use the same publisher.
+
+   - **Offline** — use the local signing example below. No Actions signing secret is required.
+   - **Protected Actions** — store the approved Sol channel key file as single-line
+     base64 only in the `thoth-release` environment secret `SOL_CHANNEL_KEY_B64`.
+     Never supply a key as a workflow input or repository variable. As owner,
+     dispatch [Protected Thoth signing](../.github/workflows/sol-sign.yml) on
+     master with the full source SHA. Leave Compatible empty unless the data
+     format was reviewed as unchanged from that exact previous signed version.
+     Before approving the signing job, compare the build summary digest against
+     the independent build and confirm the workflow, publisher and history.
+     Only the isolated SDK signing step receives the credential. Download the
+     public `sol-channel.bin` from `thoth-record-RUN_ID`. This run cannot publish.
+     Verify the record independently using the rebuild below. Pass
+     `--compatible VERSION` for an approved no-data-change claim. Retain the
+     exact record for release review, as signing again can change its digest.
+
 3. As the repository owner, dispatch **Verified Thoth release** on master
    with that full SHA and `base64 -w0 sol-channel.bin`. Leave Publish off.
    Leave Compatible blank unless the signed record explicitly attests no
    data change from the exact stated version. Check the verified archive
-   digest, record digest and bootstrap command against the offline results.
+   digest, record digest and bootstrap command against the independent results.
+   Verify provenance for both downloaded files with
+   `gh attestation verify FILE --repo apv022/thoth --source-digest FULL_MASTER_SHA --source-ref refs/heads/master --signer-workflow apv022/thoth/.github/workflows/sol-release.yml --deny-self-hosted-runners`.
 4. Only after release approval, set the **environment** variable
    `THOTH_RELEASE_APPROVAL` to `FULL_MASTER_SHA:SHA256_OF_SOL_CHANNEL_BIN`.
    Dispatch again with the same inputs and Publish on. Review the environment

@@ -6,7 +6,7 @@ on:
         description: Reviewed master commit (full SHA)
         required: true
       record:
-        description: Base64 of public offline-signed sol-channel.bin (never a key)
+        description: Base64 of verified public sol-channel.bin from offline or protected signing
         required: true
       compatible:
         description: Only for a signed no-data-change claim, exact previous version
@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
+      attestations: write
+      id-token: write
     outputs:
       tag: ${{ steps.rebuild.outputs.tag }}
       digest: ${{ steps.rebuild.outputs.digest }}
@@ -74,6 +76,11 @@ jobs:
           echo "previous=$PREVIOUS" >> "$GITHUB_OUTPUT"
           echo "digest=$(sha256sum verified/thoth-linux-amd64.tar | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "record=$(sha256sum verified/sol-channel.bin | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: |
+            verified/thoth-linux-amd64.tar
+            verified/sol-channel.bin
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: verified-${{ github.run_id }}
@@ -88,6 +95,7 @@ jobs:
     permissions:
       contents: write
       actions: read
+      attestations: read
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -112,6 +120,11 @@ jobs:
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           printf '%s  thoth-linux-amd64.tar\n%s  sol-channel.bin\n' "$DIGEST" "$RECORD" | sha256sum -c
           repo=apv022/thoth
+          for asset in thoth-linux-amd64.tar sol-channel.bin; do
+            gh attestation verify "$asset" --repo "$repo" --deny-self-hosted-runners \
+              --source-digest "$GITHUB_SHA" --source-ref refs/heads/master \
+              --signer-workflow "$repo/.github/workflows/sol-release.yml"
+          done
           for workflow in reader-appearance.yml sol-packages.yml; do
             result=$(gh api "repos/$repo/actions/workflows/$workflow/runs?event=push&branch=master&head_sha=$GITHUB_SHA&per_page=1" --jq '.workflow_runs[0].conclusion')
             [[ "$result" == success ]]

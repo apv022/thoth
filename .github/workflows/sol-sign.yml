@@ -1,0 +1,147 @@
+name: Protected Thoth signing
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Reviewed master commit (full SHA)
+        required: true
+        type: string
+      compatible:
+        description: Only for reviewed unchanged data, exact prior version
+        required: false
+        type: string
+permissions: {}
+concurrency:
+  group: thoth-sol-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'apv022/thoth' && github.ref == 'refs/heads/master' && github.actor == 'apv022' && github.triggering_actor == 'apv022' && github.sha == inputs.source
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    outputs:
+      version: ${{ steps.pack.outputs.version }}
+      digest: ${{ steps.pack.outputs.digest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { persist-credentials: false }
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with: { go-version: '1.27.5', cache: false }
+      - name: Build the application without credentials
+        id: pack
+        env:
+          PIN: ${{ vars.THOTH_PUBLISHER }}
+        run: |
+          set -euo pipefail
+          export SOLPUBLISH="$RUNNER_TEMP/solpublish"
+          git clone -q https://github.com/apv022/sol "$RUNNER_TEMP/sdk"
+          git -C "$RUNNER_TEMP/sdk" checkout -q b43c3b95e4664198ef3bd154842953b7fa28aba3
+          go -C "$RUNNER_TEMP/sdk" build -mod=readonly -o "$SOLPUBLISH" ./cmd/solpublish
+          python3 package_sol.py unsigned --publisher "$PIN"
+          version=$(jq -er .version sol/app.json)
+          digest=$(sha256sum unsigned/thoth-linux-amd64.tar | cut -d' ' -f1)
+          printf 'version=%s\ndigest=%s\n' "$version" "$digest" >> "$GITHUB_OUTPUT"
+          printf 'Thoth %s, source %s, Linux amd64 SHA-256 %s\n' "$version" "$GITHUB_SHA" "$digest" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: unsigned/thoth-linux-amd64.tar
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: thoth-unsigned-${{ github.run_id }}
+          path: unsigned/thoth-linux-amd64.tar
+          if-no-files-found: error
+
+  # No Thoth checkout, executable, publishing permission or OIDC permission.
+  sign:
+    needs: build
+    if: github.actor == 'apv022' && github.triggering_actor == 'apv022' && github.sha == inputs.source
+    runs-on: ubuntu-latest
+    environment: thoth-release
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      attestations: read
+      contents: read
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      DIGEST: ${{ needs.build.outputs.digest }}
+      PIN: ${{ vars.THOTH_PUBLISHER }}
+      PREVIOUS: ${{ vars.THOTH_PREVIOUS_SHA256 }}
+      COMPATIBLE: ${{ inputs.compatible }}
+    steps:
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with: { go-version: '1.27.5', cache: false }
+      - name: Build the trusted SDK in isolation
+        run: |
+          set -euo pipefail
+          git clone -q --no-checkout https://github.com/apv022/sol "$RUNNER_TEMP/sdk"
+          git -C "$RUNNER_TEMP/sdk" checkout -q b43c3b95e4664198ef3bd154842953b7fa28aba3
+          go -C "$RUNNER_TEMP/sdk" build -mod=readonly -o "$RUNNER_TEMP/solpublish" ./cmd/solpublish
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: thoth-unsigned-${{ github.run_id }}
+          path: incoming
+      - name: Require reviewed source, successful checks, provenance and current history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=apv022/thoth
+          archive=incoming/thoth-linux-amd64.tar
+          [[ -f "$archive" && ! -L "$archive" && "$DIGEST" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$PIN" =~ ^[a-z2-7]{51}[aq]$ ]]
+          printf '%s  %s\n' "$DIGEST" "$archive" | sha256sum -c
+          gh attestation verify "$archive" --repo "$repo" --deny-self-hosted-runners \
+            --source-digest "$GITHUB_SHA" --source-ref refs/heads/master \
+            --signer-workflow "$repo/.github/workflows/sol-sign.yml"
+          for workflow in reader-appearance.yml sol-packages.yml; do
+            result=$(gh api "repos/$repo/actions/workflows/$workflow/runs?event=push&branch=master&head_sha=$GITHUB_SHA&per_page=1" --jq '.workflow_runs[0].conclusion')
+            [[ "$result" == success ]]
+          done
+          if [[ "$PREVIOUS" == first ]]; then
+            count=$(gh api "repos/$repo/releases?per_page=1" --jq length)
+            [[ "$count" == 0 && -z "$COMPATIBLE" ]]
+          else
+            [[ "$PREVIOUS" =~ ^[0-9a-f]{64}$ ]]
+            gh release download -R "$repo" -p sol-channel.bin -O "$RUNNER_TEMP/previous.bin"
+            printf '%s  %s\n' "$PREVIOUS" "$RUNNER_TEMP/previous.bin" | sha256sum -c
+          fi
+          tags=$(gh api "repos/$repo/git/matching-refs/tags/v$VERSION" --jq length)
+          [[ "$tags" == 0 ]]
+          head=$(gh api "repos/$repo/git/ref/heads/master" --jq .object.sha)
+          [[ "$head" == "$GITHUB_SHA" ]]
+      - name: Sign using only the protected Sol channel credential
+        env:
+          SOL_CHANNEL_KEY_B64: ${{ secrets.SOL_CHANNEL_KEY_B64 }}
+        run: |
+          set +x
+          set -euo pipefail
+          umask 077
+          encoded=${SOL_CHANNEL_KEY_B64:?Missing protected signing credential}
+          unset SOL_CHANNEL_KEY_B64
+          key=$(mktemp "$RUNNER_TEMP/thoth-key.XXXXXXXX")
+          trap 'rm -f -- "$key"' EXIT
+          printf '%s' "$encoded" | base64 --decode > "$key"
+          unset encoded
+          args=(--app thoth --repository apv022/thoth --version "$VERSION" --publisher "$PIN"
+                --artifact linux-amd64=incoming/thoth-linux-amd64.tar)
+          if [[ "$PREVIOUS" == first ]]; then
+            args+=(--first)
+          else
+            args+=(--previous "$RUNNER_TEMP/previous.bin")
+          fi
+          if [[ -n "$COMPATIBLE" ]]; then args+=(--no-data-change-from "$COMPATIBLE"); fi
+          "$RUNNER_TEMP/solpublish" sign "${args[@]}" --key "$key" --out sol-channel.bin >/dev/null
+          rm -f -- "$key"
+          "$RUNNER_TEMP/solpublish" verify "${args[@]}" --record sol-channel.bin >/dev/null
+          sha256sum sol-channel.bin >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: thoth-record-${{ github.run_id }}
+          path: sol-channel.bin
+          if-no-files-found: error

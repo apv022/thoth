@@ -1,18 +1,84 @@
 """Offline Linux/macOS smoke test using disposable keys and synthetic books only."""
+import base64
 import hashlib
 import http.client
 import json
 import os
 from pathlib import Path
+import shutil
 import socket
 import subprocess
 import sys
 import tarfile
 import tempfile
+import textwrap
 import time
 
 from install_sol import root
 from test_reader_themes import fixtures
+
+
+def check_signing(tmp, publisher, key, pin, version, artifact, prior, replay, wrong_key):
+    # Run the actual signing workflow shell offline, including its cleanup traps.
+    workflow = (root/'.github/workflows/sol-sign.yml').read_text()
+    assert workflow.count('secrets.SOL_CHANNEL_KEY_B64') == 1
+
+    def step(name):
+        section = workflow.split('      - name: '+name, 1)[1]
+        return textwrap.dedent(section.split('        run: |\n', 1)[1].split('\n      - ', 1)[0])
+
+    checks = r'''gh() {
+      case "$*" in
+        attestation\ verify*) [[ "${PROOF:-ok}" == ok ]] ;;
+        api*actions/workflows/*) echo "${RESULT:-success}" ;;
+        api*releases?per*) echo "${COUNT:-0}" ;;
+        api*matching-refs*) echo "${TAGS:-0}" ;;
+        api*ref/heads*) echo "${HEAD_SHA:-$GITHUB_SHA}" ;;
+        release\ download*) cp "$HISTORY" "$RUNNER_TEMP/previous.bin" ;;
+        *) exit 29 ;;
+      esac
+    }
+''' + step('Require reviewed source')
+    sign = step('Sign using only the protected')
+    directory = tmp/'sign'
+    directory.mkdir()
+    (directory/'solpublish').symlink_to(Path(shutil.which(publisher)).absolute())
+    (directory/'incoming').mkdir()
+    shutil.copyfile(artifact, directory/'incoming'/artifact.name)
+    record = directory/'sol-channel.bin'
+    summary = directory/'summary'
+    env = dict(PATH=os.environ['PATH'], HOME=str(directory), RUNNER_TEMP=str(directory),
+               GITHUB_STEP_SUMMARY=str(summary), GITHUB_SHA='f'*40, VERSION=version, PIN=pin,
+               PREVIOUS='first', COMPATIBLE='', DIGEST=hashlib.sha256(artifact.read_bytes()).hexdigest())
+
+    def exercise(script, success, **params):
+        cmd = subprocess.run(['bash', '-c', script], cwd=directory, env={**env, **params},
+                             capture_output=True)
+        for fixture in (key, wrong_key):
+            raw = fixture.read_bytes()
+            assert raw not in cmd.stdout+cmd.stderr and base64.b64encode(raw) not in cmd.stdout+cmd.stderr
+        assert not list(directory.glob('thoth-key.*'))
+        assert (cmd.returncode == 0) == success
+        assert record.exists() == (success and script == sign)
+        if record.exists():
+            assert hashlib.sha256(record.read_bytes()).hexdigest() in summary.read_text()
+            record.unlink()
+
+    for bad in (dict(PROOF='bad'), dict(HEAD_SHA='stale'), dict(COUNT='1'), dict(TAGS='1'),
+                dict(RESULT='failure'), dict(DIGEST='0'*64), dict(COMPATIBLE='0.1.0'),
+                dict(PREVIOUS='a'*64, HISTORY=str(prior))):
+        exercise(checks, False, **bad)
+    exercise(checks, True)
+    for value in ('', 'invalid!', base64.b64encode(wrong_key.read_bytes()).decode()):
+        exercise(sign, False, SOL_CHANNEL_KEY_B64=value)
+    encoded = base64.b64encode(key.read_bytes()).decode()
+    exercise(sign, True, SOL_CHANNEL_KEY_B64=encoded)
+    for history in (prior, replay):
+        previous = hashlib.sha256(history.read_bytes()).hexdigest()
+        exercise(checks, True, PREVIOUS=previous, HISTORY=str(history))
+        exercise(sign, history == prior, SOL_CHANNEL_KEY_B64=encoded, PREVIOUS=previous,
+                 COMPATIBLE='0.1.0' if history == prior else '')
+    print('PASS protected first and successor signing, key cleanup, preflight refusals and replay rejection')
 
 
 def check(tmp):
@@ -116,6 +182,9 @@ def check(tmp):
             refused = subprocess.run([*accepted, *overrides, '--output', tmp/'bad'],
                                      env=env, capture_output=True, text=True)
             assert refused.returncode != 0 and not (tmp/'bad').exists(), overrides
+        wrong_key = tmp/'wrong.key'
+        run(sol, 'channel', 'new', 'wrong', '--out', wrong_key)
+        check_signing(tmp, publisher, key, pin, source['version'], artifact, prior, next_record, wrong_key)
         print('PASS release rebuild, prior pin, signature, monotonic upgrade, replay and compatibility checks')
     print('PASS deterministic signed package, verified bootstrap, unchanged contract, private reader and library')
 
