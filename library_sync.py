@@ -231,7 +231,7 @@ def _sync_one(root,row,fetcher):
             (actual==row['sha256'] or old.get('source_sha256')==row['sha256'])):
             with sqlite3.connect(root/'search.db',timeout=30) as db:
                 count=db.execute('SELECT count(*) FROM page WHERE book=?',(row['id'],)).fetchone()[0]
-            if count==len(old.get('parts',[])) and count>0:
+            if count==len(old.get('parts',[])) and count>0 and old.get('tags')==row.get('tags'):
                 return 'cached'
             meta,pages=index_managed(row,target)
             write_index(root,meta,pages,target)

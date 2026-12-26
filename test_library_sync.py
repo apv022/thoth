@@ -91,6 +91,15 @@ def check():
         except SystemExit as exc:
             assert 'No reviewed editions' in str(exc)
         assert calls==['123']
+        # Metadata-only shelf additions must be visible without downloading a
+        # previously verified ebook or replacing its bytes.
+        row['tags']=[['Test','Fixture'],['Psychology','Foundations']]
+        index.write_text(json.dumps([row]))
+        assert sync(root,index,fetch_first,pause=lambda _:None,shelf='Psychology')=={'indexed':1}
+        assert next(b for b in read_catalog(root) if b['id']=='123')['tags']==row['tags']
+        assert digest(root/'books/123.epub')==digest(first)
+        assert sync(root,index,fetch_first,pause=lambda _:None,shelf='Psychology')=={'cached':1}
+        assert calls==['123']
         # Imported owner-provided material remains local, and exact duplicates
         # are not added twice even when presented with a different filename.
         private=tmp/'private.epub';make_epub(private,'Owner provided original section. '*10,title='Owner fixture',edition='99')

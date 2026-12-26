@@ -7,7 +7,7 @@ from fetch import Path, ET, zipfile, base, books, package, selections, url
 categories=dict(chinese='Philosophy', philosophy='Philosophy', economics='Economics & politics',
  labor='Economics & politics',esotericism='Esotericism',theosophy='Esotericism',
  folklore='Paganism & folklore',finnic='Paganism & folklore',religion='Religion',
- newton='Newton & science',sufi='Mysticism',mysticism='Mysticism')
+ newton='Newton & science',sufi='Mysticism',mysticism='Mysticism',psychology='Psychology')
 
 def epub(f):
     i=f.stem
@@ -81,6 +81,8 @@ def build():
                 if scan:
                     meta.update(scan)
                     if i.startswith('math') and i[4:] in candidates: tags=candidates[i[4:]]
+                    if i in ('psychological_types','psychologyofdeme00junguoft'):
+                        tags=[*tags,('psychology','Analytical psychology')]
                 meta.update(id=i,format=fmt,sha256=digest,tags=[[categories[l],t] for l,t in tags])
                 catalog.append(meta)
                 seen.add(digest)

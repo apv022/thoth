@@ -42,7 +42,7 @@ git pull --ff-only && python3 thoth.py update
 ```
 
 To refresh just the reader, use `python3 thoth.py update --app-only`.
-For a focused shelf, use `python3 thoth.py update --shelf Sikh`; this retains other cached books.
+For a focused shelf, use `python3 thoth.py update --shelf Sikh` or `python3 thoth.py update --shelf Psychology`; this retains other cached books. See [Psychology reading paths and modern references](PSYCHOLOGY.md).
 You can open the reading room while acquisition runs. If you stop it, rerun the update to resume.
 
 A default pool of four network workers stages downloads in parallel, with a minimum one-second interval between requests to each source family, one transactional verifier/writer, and no new requests after HTTP 429 or a 503 with Retry-After. Interrupted updates safely resume. Use `--workers 1` for serial mode. The same private library is reused. Every managed file is checked against its recorded checksum; only missing, corrupted or changed source revisions are fetched. Pinned scanned PDFs must match their reviewed SHA-256 exactly. Regenerated Gutenberg EPUBs must retain the previously reviewed ID, explicit U.S. public-domain statement, title, author, translator and language; the downloaded checksum and source catalog checksum are recorded separately. Existing archives, user-imported books and good cached editions are not removed. A prior direct-install library path is retained; prior portable `v1.0.0`/selected caches are adopted in place.
