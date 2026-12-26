@@ -47,7 +47,7 @@ the direction is explicit. Contrasts and uncertainties remain in each topic's
 comparison text rather than invented support or contradiction arrows.
 
 Pan the dotted canvas by scrolling, swiping or dragging empty space with a mouse.
-Use Fit all, Actual size, +/− or Ctrl+wheel. Keyboard users can focus the diagram,
+The generated map initially fits all boxes. Use Fit all, Actual size, +/−, pinch or Ctrl+wheel. Keyboard users can focus the diagram,
 move with the arrow keys, and press Home to fit. Large topics are paginated in
 sets of twelve readings or related questions. **Export visible design** downloads
 only generated boxes and links in the portable `name/boxes/links` JSON design

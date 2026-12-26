@@ -382,8 +382,7 @@ function researchMap(t){
     pager(readingPager,model.readingTotal,ro,'readings',n=>{ro=n;selected='topic';draw()});
     pager(relatedPager,model.relatedTotal,lo,'related questions',n=>{lo=n;selected='topic';draw()});
     if(first){first=false;requestAnimationFrame(()=>{if(viewport.isConnected){
-      zoom(viewport.clientWidth<700?.82:Math.min(1,viewport.clientWidth/model.width),false);
-      viewport.scrollLeft=0;viewport.scrollTop=0;
+      fit();
     }})}else zoom(scale,false);
   }
   viewport.addEventListener('keydown',e=>{
@@ -393,6 +392,12 @@ function researchMap(t){
     else if(['+','=','-','Home'].includes(e.key)){e.preventDefault();if(e.key==='Home')fit();else zoom(scale*(e.key==='-'?1/1.2:1.2))}
   });
   viewport.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom(scale*(e.deltaY>0?1/1.12:1.12))}},{passive:false});
+  // Single-finger swipes remain native scrolling; a two-finger gesture zooms the map.
+  let pinch=null;
+  const distance=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  viewport.addEventListener('touchstart',e=>{if(e.touches.length===2)pinch={d:Math.max(1,distance(e)),scale}},{passive:true});
+  viewport.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();zoom(pinch.scale*distance(e)/pinch.d)}},{passive:false});
+  for(const type of ['touchend','touchcancel'])viewport.addEventListener(type,()=>{pinch=null},{passive:true});
   let drag=null;
   viewport.addEventListener('pointerdown',e=>{
     if(e.pointerType==='touch'||e.button!==0||e.target.closest('button'))return;
