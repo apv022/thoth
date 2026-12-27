@@ -193,6 +193,9 @@ def main():
     parser.add_argument('--sol-dir',type=Path,default=default_sol(),
                         help='Host Sol profile (defaults to SOL_DIR or the normal platform path)')
     tasks=parser.add_subparsers(dest='task',required=True)
+    artwork=tasks.add_parser('cover',help='Choose typography or refresh artwork from a local edition')
+    artwork.add_argument('edition')
+    artwork.add_argument('action',choices=['type','refresh'])
     study_task=tasks.add_parser('study',help='Manage local study work, imports and agent passes')
     study_task.add_argument('options',nargs=argparse.REMAINDER)
     for task in ('install','update'):
@@ -212,6 +215,13 @@ def main():
     os.umask(0o077)
     root,portable=choose_library(args.sol_dir.expanduser().resolve())
     data=args.sol_dir.expanduser().resolve()/'appdata/thoth'
+    if args.task=='cover':
+        from covers import cover
+        book=next((b for b in read_catalog(root) if b['id']==args.edition),None)
+        if not book: raise SystemExit('Unknown local edition')
+        artwork=cover(root,book,args.action)
+        print('Local artwork' if artwork else 'Typographic cover')
+        return
     if args.task=='study':
         import research
         try:

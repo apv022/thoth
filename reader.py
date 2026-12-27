@@ -3,6 +3,7 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit,parse_qs,unquote
 import sqlite3, mimetypes, json, re, shutil, zipfile, subprocess, threading
 from contextlib import closing
+from covers import cover
 from fetch import books,base,Path
 
 def load_catalog():
@@ -75,6 +76,8 @@ class Reader(BaseHTTPRequestHandler):
         elif path.startswith('/file/') and path[6:] in catalog:
             b=catalog[path[6:]]
             file=books/(b['id']+'.'+b['format'])
+        elif path.startswith('/cover/'):
+            return self.serve_cover(path[7:])
         elif path.startswith('/pdf-page/'):
             return self.pdf_page(path[len('/pdf-page/'):], parse_qs(u.query))
         elif path.startswith('/epub/'):
@@ -98,6 +101,44 @@ class Reader(BaseHTTPRequestHandler):
         with file.open('rb') as f:
             self.headers_for(file.stat().st_size,mimetypes.guess_type(str(file))[0])
             shutil.copyfileobj(f,self.wfile)
+
+    def do_POST(self):
+        if self.path != '/cover':
+            return self.send_error(404)
+        if self.headers.get('Sol-Agent') or self.headers.get_content_type() != 'application/json':
+            return self.send_error(403)
+        try:
+            size = int(self.headers.get('Content-Length',0))
+            if not 0 < size <= 512:
+                raise ValueError()
+            args = json.loads(self.rfile.read(size))
+            if not isinstance(args['id'],str) or args['action'] not in ('refresh','type'):
+                raise ValueError()
+        except (KeyError,TypeError,ValueError):
+            return self.send_error(400)
+        return self.serve_cover(args['id'], args['action'])
+
+    def serve_cover(self, edition, action=None):
+        book = catalog.get(edition)
+        if not book:
+            return self.send_error(404)
+        try:
+            result = cover(base,book,action)
+        except (OSError,ValueError,sqlite3.Error):
+            return self.send_error(503)
+        if action and result:
+            # The lazy image GET will read the refreshed cache entry.
+            result = ('application/json', b'{"artwork":true}')
+        self.send_response(200 if result else 204)
+        self.send_header('Cache-Control','private, no-store')
+        self.send_header('X-Content-Type-Options','nosniff')
+        if result:
+            mime, raw = result
+            self.send_header('Content-Type',mime)
+            self.send_header('Content-Length',str(len(raw)))
+        self.end_headers()
+        if result:
+            self.wfile.write(raw)
 
     def pdf_page(self, edition, query):
         book = catalog.get(edition)

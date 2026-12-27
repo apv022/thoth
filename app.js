@@ -203,11 +203,55 @@ function options(id, values) {
 function traditions(){
   options('tradition',books.flatMap(b=>b.tags.filter(([c])=>!$('category').value||c===$('category').value).map(t=>t[1])));
 }
+// The adjacent title names the book. Keep decorative jackets out of the
+// accessibility tree and reserve their space even while a slow scan renders.
+function jacket(b){
+  const cover=node('span','');
+  cover.className='jacket';
+  cover.dataset.edition=b.id;
+  cover.setAttribute('aria-hidden','true');
+  let tone=0;
+  for(const c of b.id)tone=(tone*31+c.codePointAt(0))%5;
+  cover.dataset.tone=tone;
+  cover.append(node('strong',b.title),node('span',b.author||b.edition||b.format.toUpperCase()));
+  const img=new Image();
+  img.alt='';img.loading='lazy';img.decoding='async';
+  img.onload=()=>cover.classList.add('illustrated');
+  img.onerror=()=>img.remove();
+  img.src='/cover/'+encodeURIComponent(b.id)+'?v='+(b.coverVersion||0);
+  cover.append(img);
+  return cover;
+}
+async function changeCover(action){
+  const edition=book;
+  const buttons=$('cover-actions').querySelectorAll('button');
+  buttons.forEach(btn=>btn.disabled=true);
+  $('cover-status').textContent='Updating cover…';
+  try{
+    const response=await fetch('/cover',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({id:edition.id,action})});
+    if(!response.ok)throw Error();
+    edition.coverVersion=(edition.coverVersion||0)+1;
+    for(const cover of document.querySelectorAll('.jacket')){
+      if(cover.dataset.edition===edition.id)cover.replaceWith(jacket(edition));
+    }
+    if(book===edition)$('cover-status').textContent=action==='type'?'Using typography.':
+      response.status===204?'No usable local artwork. Using typography.':'Cover refreshed from this edition.';
+  }catch{
+    if(book===edition)$('cover-status').textContent='Could not update this cover. Try again.';
+  }finally{buttons.forEach(btn=>btn.disabled=false)}
+}
+$('refresh-cover').onclick=()=>changeCover('refresh');
+$('type-cover').onclick=()=>changeCover('type');
 function addCards(){
   for(const b of results.slice(shown,shown+60)){
     const card=node('article',''), hit=hits[b.id];
-    card.append(node('small',languageName(b.language).toUpperCase()+'   /   '+b.format.toUpperCase()+'   /   '+b.date.slice(0,4)),
-      button(b.title,()=>openBook(b,hit?.[0])),node('div',credits(b)),node('p',b.tags.map(t=>t[1]).join(' · ')));
+    const cover=jacket(b), details=node('div','');
+    const open=()=>openBook(b,hit?.[0]);
+    card.onclick=e=>{if(e.target.closest('.jacket'))open()};
+    card.append(cover,details);
+    details.append(node('small',languageName(b.language).toUpperCase()+'   /   '+b.format.toUpperCase()+'   /   '+b.date.slice(0,4)),
+      button(b.title,open),node('div',credits(b)),node('p',b.tags.map(t=>t[1]).join(' · ')));
     if(hit)card.append(node('div',hit[1]));
     $('list').append(card);
   }
@@ -248,7 +292,9 @@ function openBook(b,n){
   book=b;rememberRecent(b);closeMenu();
   $('reading').hidden=false;$('browse').hidden=true;
   $('title').textContent=b.title;
-  $('info').textContent=[credits(b),b.edition,b.date,b.language,b.rights,'SHA-256 '+b.sha256].filter(Boolean).join(' · ');
+  $('edition-cover').replaceChildren(jacket(b));
+  $('cover-status').textContent='';
+  $('info').textContent=['ID '+b.id,credits(b),b.edition,b.date,b.language,b.rights,'SHA-256 '+b.sha256].filter(Boolean).join(' · ');
   $('source').hidden=!/^https?:\/\//.test(b.source||'');
   if(!$('source').hidden)$('source').href=b.source;
   $('download').href='/file/'+b.id;

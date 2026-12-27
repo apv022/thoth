@@ -111,7 +111,7 @@ sequence or assume rollback compatibility after changing data formats.
 
 ```bash
 cd ../thoth-out
-args=(--app thoth --repository apv022/thoth --version 1.1.0 --publisher "${PIN:?}"
+args=(--app thoth --repository apv022/thoth --version 1.1.1 --publisher "${PIN:?}"
       --artifact linux-amd64=thoth-linux-amd64.tar --first)
 solpublish sign "${args[@]}" --key "${CHANNEL_KEY_FILE:?}" --out sol-channel.bin
 # On the independent verifier, recreate the same args and run

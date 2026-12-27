@@ -106,6 +106,7 @@ class SolReader(reader.Reader):
 
     def do_POST(self):
         if not self.allowed(): return
+        if self.path=='/cover': return super().do_POST()
         if self.path=='/study-edit':
             if self.headers.get('Sol-Agent') or self.headers.get_content_type()!='application/json':
                 return self.send_error(403)

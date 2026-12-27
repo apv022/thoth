@@ -19,7 +19,7 @@ from threading import Thread
 
 from install_sol import stage, root
 
-def fixture_pdf():
+def fixture_pdf(cover=False):
     def stream(data, attrs=b''):
         return b'<< /Length %d ' % len(data) + attrs + b' >>\nstream\n' + data + b'\nendstream'
     objects = [
@@ -28,7 +28,10 @@ def fixture_pdf():
         b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 280 360] /Resources << /Font << /F1 5 0 R >> >> /Contents 6 0 R >>',
         b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 280 360] /Resources << /XObject << /Scan 8 0 R >> >> /Contents 7 0 R >>',
         b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
-        stream(b'BT /F1 24 Tf 40 300 Td (Text PDF) Tj ET'),
+        stream(b'.08 .20 .32 rg 0 0 280 360 re f .95 .78 .48 RG 14 14 252 332 re S '
+               b'.95 .78 .48 rg BT /F1 26 Tf 49 252 Td (Fixture EPUB) Tj ET '
+               b'140 192 m 178 148 l 140 104 l 102 148 l h S 140 180 m 166 148 l 140 116 l 114 148 l h S'
+               if cover else b'BT /F1 24 Tf 40 300 Td (Text PDF) Tj ET'),
         stream(b'q 280 0 0 360 0 0 cm /Scan Do Q'),
         stream(bytes((255, 0, 255, 255)), b'/Type /XObject /Subtype /Image /Width 2 /Height 2 /ColorSpace /DeviceGray /BitsPerComponent 8'),
     ]
@@ -42,25 +45,79 @@ def fixture_pdf():
     raw += b''.join(b'%010d 00000 n \n' % p for p in positions[1:])
     return raw + b'trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n' % (len(positions), start)
 
-def fixtures(data):
+def fixtures(data, artwork=False):
     books = data/'books'
     books.mkdir(parents=True)
     common = dict(author='',translator='',edition='Fixture',language='en',date='2026-01-01',
                   sha256='',source='http://localhost/',rights='Synthetic fixture',tags=[['Test','Test']])
     entries = [dict(common, id='epub', title='Fixture EPUB', format='epub', tags=[['Esotericism','Test']], parts=['first.xhtml','second.xhtml']),
                dict(common, id='pdf', title='Fixture PDF', format='pdf', tags=[['Religion','Test']], parts=['1','2'])]
+    if artwork:
+        entries.append(dict(common, id='plain', title='A Book of Quiet Hours', author='Sample Author', format='epub', parts=['text.xhtml']))
     (data/'catalog.json').write_text(json.dumps(entries))
     (books/'pdf.pdf').write_bytes(fixture_pdf())
     with zipfile.ZipFile(books/'epub.epub', 'w') as out:
+        if artwork:
+            out.writestr('META-INF/container.xml','<container><rootfile full-path="OPS/book.opf"/></container>')
+            out.writestr('OPS/book.opf','<package><manifest><item properties="cover-image" href="Images/front%20art.png" media-type="image/png"/></manifest></package>')
+            art=subprocess.check_output(['pdftoppm','-f','1','-singlefile','-scale-to','200','-png','-'],input=fixture_pdf(cover=True),stderr=subprocess.DEVNULL)
+            out.writestr('OPS/Images/front art.png',art)
         out.writestr('first.xhtml','''<!doctype html><html><head>
 <style>body{background:white;color:black} span{background:#fafafa;color:#080808}</style>
 </head><body><p><span>Choose discernment</span></p><p><a href="second.xhtml">Next in book</a></p>
 <img alt="color fixture" src="pixel.svg"></body></html>''')
         out.writestr('second.xhtml','<!doctype html><html><body><p>Second chapter</p>' + '<p>Long reading sample with flowing text. </p>' * 100 + '</body></html>')
         out.writestr('pixel.svg','<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect width="24" height="24" fill="red"/></svg>')
+    if artwork:
+        with zipfile.ZipFile(books/'plain.epub','w') as out:
+            out.writestr('META-INF/container.xml','<container><rootfile full-path="book.opf"/></container>')
+            out.writestr('book.opf','<package><metadata><meta name="cover" content="front"/></metadata><manifest><item id="front" href="https://example.invalid/private.jpg" media-type="image/jpeg"/></manifest></package>')
+            out.writestr('text.xhtml','<html><body><p>Text only</p></body></html>')
     with sqlite3.connect(data/'search.db') as db:
         db.execute('CREATE VIRTUAL TABLE page USING fts5(book,part,body)')
         db.execute('INSERT INTO page VALUES (?,?,?)', ('pdf',0,'Text PDF'))
+
+def check_cover_cache(folder, data):
+    from unittest.mock import patch
+    import covers
+    import sys
+    catalog=(data/'catalog.json').read_bytes()
+    original={p:p.read_bytes() for p in (data/'books').iterdir()}
+    epub,pdf,plain=json.loads(catalog)
+    with patch.object(covers,'MAX_ENTRIES',2):
+        front=covers.cover(data,epub)
+        assert front and front[0] in ('image/png','image/jpeg')
+        with patch.object(covers,'extract',side_effect=AssertionError('Cache miss')):
+            assert covers.cover(data,epub)==front
+        assert covers.cover(data,pdf)[0]=='image/png'
+        assert covers.cover(data,plain) is None
+        with sqlite3.connect(data/'.thoth-covers/covers.sqlite3') as db:
+            assert db.execute('SELECT count(*) FROM art').fetchone()==(2,)
+    with patch.object(covers,'MAX_BYTES',1):
+        assert covers.cover(data,epub,'refresh')
+        with sqlite3.connect(data/'.thoth-covers/covers.sqlite3') as db:
+            assert db.execute('SELECT count(*) FROM art').fetchone()==(0,)
+    # Exercise EPUB 2 metadata and automatic invalidation after a new edition.
+    with zipfile.ZipFile(data/'books/legacy.epub','w') as out:
+        out.writestr('META-INF/container.xml','<container><rootfile full-path="book.opf"/></container>')
+        out.writestr('book.opf','<package><metadata><meta name="cover" content="front"/></metadata><manifest><item id="front" href="front.png" media-type="image/png"/></manifest></package>')
+        with zipfile.ZipFile(data/'books/epub.epub') as src:
+            out.writestr('front.png',src.read('OPS/Images/front art.png'))
+    legacy=dict(epub,id='legacy')
+    assert covers.cover(data,legacy)==front
+    (data/'books/legacy.epub').write_bytes(b'broken fixture')
+    assert covers.cover(data,legacy) is None
+    profile=folder/'cli'
+    marker=profile/'apps/thoth/library-root'
+    marker.parent.mkdir(parents=True)
+    marker.write_text(str(data))
+    command=[sys.executable,str(root/'thoth.py'),'--sol-dir',str(profile),'cover','epub']
+    subprocess.run(command+['type'],check=True)
+    assert covers.cover(data,epub) is None
+    subprocess.run(command+['refresh'],check=True)
+    assert covers.cover(data,epub)==front
+    assert (data/'catalog.json').read_bytes()==catalog
+    assert all(p.read_bytes()==raw for p,raw in original.items())
 
 def check():
     if not shutil.which('pdftoppm'):
@@ -68,7 +125,8 @@ def check():
     with tempfile.TemporaryDirectory() as tmp:
         folder=Path(tmp)
         data=folder/'data'
-        fixtures(data)
+        fixtures(data,artwork=True)
+        check_cover_cache(folder,data)
         from test_study import fixture
         from study import validate
         wireframes=fixture()
@@ -108,6 +166,13 @@ def check():
             assert request('/wireframes.json',False)[0]==403
             assert request('/%2e%2e/wireframes.json')[0]==404
             assert request('/.research.json')[0]==404
+            assert request('/cover/epub',False)[0]==403
+            assert request('/cover',body=b'{}',agent=True)[0]==403
+            assert request('/cover',False,b'{}')[0]==403
+            assert request('/cover/unknown')[0]==404
+            assert request('/cover/plain')[0]==204
+            assert request('/cover/epub')[1] in ('image/jpeg','image/png')
+            assert request('/cover/pdf')[2].startswith(b'\x89PNG')
             assert request('/pdf-page/pdf?page=1',False)[0]==403
             for n in range(1, 3):
                 status,mime,raw=request(f'/pdf-page/pdf?page={n}')

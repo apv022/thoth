@@ -13,7 +13,7 @@ the library lives under the host's private Sol appdata (usually
 `library/local/books`. See [publication and rights](PUBLICATION.md) before redistributing files.
 There is no account, CDN or public service required to read cached books.
 
-## Install on a Sol host (v1.1.0)
+## Install on a Sol host (v1.1.1)
 
 On the computer where books should live, install and start Sol. You need Git, Python 3.11+
 with SQLite FTS5, and Poppler (`pdftotext` and `pdftoppm`) for PDFs. On Ubuntu,
@@ -61,11 +61,19 @@ python3 thoth.py update --shelf Sikh
 The source ledger preserves the archive links; additional leads are in [the queue](queue.tsv). Copyright for the historical scans was reviewed using the original publication dates and creator dates, not the date supplied by an uploader. The Canadian term extension on 30 December 2022 did not revive already expired protection ([CIPO guide](https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/guide-copyright?wbdisable=true)). Exact modern translations, modern commentary and later re-editions require their own review.
 
 
+### Book covers
+
+Thoth loads covers as you browse. It uses a local EPUB’s declared cover image or a thumbnail of the first PDF page. Missing, unsupported and remote artwork gets a typeset cover using the edition title and author. Thoth never queries an online cover service. The original book, catalog, index, reading positions and highlights are unchanged.
+
+Open the title in the reader for a larger cover and the edition ID. **Use typography** keeps the typeset design for that edition across clients. **Refresh from book** clears that choice and rebuilds local artwork. From the checkout, replace `EDITION_ID` with the local ID and run `python3 thoth.py cover EDITION_ID type` or `python3 thoth.py cover EDITION_ID refresh`. Reload open shelves after CLI changes.
+
+The private `.thoth-covers/` directory beside the local catalog holds these choices and up to 256 recently used entries with at most 32 MiB of image data. Updated files are detected automatically. Poppler renders PDFs. If Pillow is installed, Thoth downsizes embedded PNG, JPEG or WebP images up to 8 MiB and 20 megapixels. Without Pillow it serves embedded raster files up to 2 MiB directly. Only use and share editions and artwork you have rights to.
+
 ### Reading room navigation
 
 Choose **Enter fullscreen** beside Actions to hide the library and read with compact page controls. Use **Exit fullscreen** or Escape to return. Where native fullscreen is unavailable, the reader fills the available app window. To focus on indexed PDF text, expand **Page text** before entering fullscreen.
 
-Thoth 1.1.0 uses a black desktop category sidebar, per-category cached edition counts, a slide-in left mobile sidebar (open with the floating menu button or rightward edge swipe; close with the close button, backdrop, leftward swipe or Escape) and recent books saved only in the current browser. Selecting a shelf scopes metadata and full-text search before the result limit is applied. The app and reading pages always use dark mode, irrespective of the device preference. In the reader, arrow buttons, unmodified keyboard arrows, and horizontal mobile swipes move between PDF pages or EPUB spine sections (not artificial EPUB pages). Vertical scrolling, text selection and pinch/zoom remain available. The original PDF remains accessible for exact colors and native viewer tools. Your existing highlights, reading positions, private library and book files are preserved when upgrading.
+Thoth 1.1.1 uses a black desktop category sidebar, per-category cached edition counts, a slide-in left mobile sidebar (open with the floating menu button or rightward edge swipe; close with the close button, backdrop, leftward swipe or Escape) and recent books saved only in the current browser. Selecting a shelf scopes metadata and full-text search before the result limit is applied. The app and reading pages always use dark mode, irrespective of the device preference. In the reader, arrow buttons, unmodified keyboard arrows, and horizontal mobile swipes move between PDF pages or EPUB spine sections (not artificial EPUB pages). Vertical scrolling, text selection and pinch/zoom remain available. The original PDF remains accessible for exact colors and native viewer tools. Your existing highlights, reading positions, private library and book files are preserved when upgrading.
 
 ### Jung and Hermetic alchemy editions
 
@@ -179,7 +187,7 @@ The [signed package guide](sol/RELEASE.md#signed-sol-sdk-builds) describes the o
 
 ### Portable Sol installation
 
-See [the release guide](sol/RELEASE.md) for direct installation with Sol and first-run library import. To build your own portable directory and tarball run `python3 package_sol.py ../thoth` with a fresh destination, then `sol app install ../thoth`. The current app version is 1.1.0; data remains the separately pinned v1.0.0 ZIP format. Rebuilding the library changes the ZIP checksums; to use a rebuilt collection install directly from its checkout with `python3 install_sol.py`. No GitHub CLI is needed at runtime. The historical release filenames and checksums are not proof that release assets are currently available.
+See [the release guide](sol/RELEASE.md) for direct installation with Sol and first-run library import. To build your own portable directory and tarball run `python3 package_sol.py ../thoth` with a fresh destination, then `sol app install ../thoth`. The current app version is 1.1.1; data remains the separately pinned v1.0.0 ZIP format. Rebuilding the library changes the ZIP checksums; to use a rebuilt collection install directly from its checkout with `python3 install_sol.py`. No GitHub CLI is needed at runtime. The historical release filenames and checksums are not proof that release assets are currently available.
 
 Build application-only packages with `python3 package_sol.py /path/to/new/thoth`; do not publish personal or unverified book files.
 

@@ -16,6 +16,7 @@ const path=require('node:path');
         await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
       };
       const errors=[];
+      page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==process.argv[2])errors.push(r.url())});
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto(process.argv[2]);
       assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'/icon.svg');
@@ -56,11 +57,38 @@ const path=require('node:path');
       if(label==='mobile')await toggle.click();
       await page.locator('#shelf-nav [data-shelf="Religion"]').click();
       await page.waitForFunction(()=>document.querySelector('#count').textContent.startsWith('1 of'));
+      await page.locator('#list .illustrated[data-edition="pdf"]').waitFor();
       if(label==='mobile')await toggle.click();
       await page.locator('#shelf-nav [data-shelf=""]').click();
       await page.locator('#full').uncheck();
       await page.locator('#query').fill('');
-      await page.locator('#list').getByRole('button',{name:'Fixture EPUB'}).click();
+      await page.locator('#list .illustrated[data-edition="epub"]').waitFor();
+      await page.locator('#list .illustrated[data-edition="pdf"]').waitFor();
+      await page.locator('#list [data-edition="plain"] img').waitFor({state:'detached'});
+      assert.equal(await page.locator('[data-edition="plain"] strong').textContent(),'A Book of Quiet Hours');
+      assert.equal(await page.locator('#list .jacket img').first().getAttribute('loading'),'lazy');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      if(process.env.THOTH_TEST_SCREENSHOTS)await page.screenshot({path:path.join(process.env.THOTH_TEST_SCREENSHOTS,label+'-covers.png'),fullPage:true});
+      const front=page.locator('#list [data-edition="epub"]');
+      if(label==='mobile')await front.tap();else await front.click();
+      await page.locator('#title').click();
+      await page.locator('#edition-cover .illustrated').waitFor();
+      if(label==='mobile'){
+        await page.setViewportSize({width:320,height:640});
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        await page.setViewportSize(viewport);
+      }
+      const progress=await page.evaluate(()=>localStorage.getItem('position:epub'));
+      await page.getByRole('button',{name:'Use typography'}).click();
+      await page.getByText('Using typography.',{exact:true}).waitFor();
+      assert.equal(await page.locator('#edition-cover .illustrated').count(),0);
+      await page.getByRole('button',{name:'Refresh from book'}).click();
+      await page.locator('#edition-cover .illustrated').waitFor();
+      assert.equal(await page.evaluate(()=>localStorage.getItem('position:epub')),progress);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      if(process.env.THOTH_TEST_SCREENSHOTS)await page.screenshot({path:path.join(process.env.THOTH_TEST_SCREENSHOTS,label+'-detail.png')});
+      await page.locator('#title').click();
+
       const epub=page.frameLocator('#frame iframe');
       const text=epub.getByText('Choose discernment');
       await text.waitFor();
@@ -277,7 +305,7 @@ const path=require('node:path');
       await page.waitForSelector('[data-node]');
       assert.equal(await page.locator('[data-node]').count(),previous+1);
       assert.deepEqual(errors,[]);
-      console.log(label+': Fullscreen, resume, Sol staged EPUB contrast, navigation & highlights; text + scanned PDF previews, zoom, page text and original fallback passed');
+      console.log(label+': Local covers, search, detail, fullscreen, resume, Sol staged EPUB contrast, navigation & highlights; text + scanned PDF previews, zoom, page text and original fallback passed');
       await page.close();
     }
   }finally{await browser.close()}
