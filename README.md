@@ -13,6 +13,13 @@ the library lives under the host's private Sol appdata (usually
 `library/local/books`. See [publication and rights](PUBLICATION.md) before redistributing files.
 There is no account, CDN or public service required to read cached books.
 
+**Source preview.** Start with a shelf to narrow the library, then filter by language or format. These views use the standalone reader with 50 synthetic catalog entries and typographic covers. No books were downloaded.
+
+<p align="center">
+<a href="docs/tour/thoth-desktop.webp"><img src="docs/tour/thoth-desktop.webp" alt="Reading room with a shelf of fictional science titles" width="75%"></a>
+<a href="docs/tour/thoth-mobile.webp"><img src="docs/tour/thoth-mobile.webp" alt="Reading room at phone width" width="21%"></a>
+</p>
+
 ## Install on a Sol host (v1.1.1)
 
 On the computer where books should live, install and start Sol. You need Git, Python 3.11+
