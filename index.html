@@ -20,13 +20,14 @@
 <main id="main">
 <section id="browse">
 <div id="masthead"><img src="/icon.svg" alt="" width="32" height="32"><span>Bibliotheca Solis</span><span>Library of the Sun</span></div>
-<h1 id="shelf-title">Explore the catalog</h1>
-<p class="muted" id="shelf-description">Search your books and imported records.</p>
+<div class="shelf-heading"><h1 id="shelf-title">Catalog</h1><p id="count" role="status">Opening catalog…</p></div>
+<p class="muted" id="shelf-description"></p>
 <form id="filters">
-<input type="search" id="query" aria-label="Search" placeholder="Title, author, ISBN or DOI…" maxlength="128">
+<input type="search" id="query" aria-label="Search" placeholder="Title, author, ISBN or DOI" maxlength="128">
+<button type="submit" aria-label="Search" title="Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
+<button type="button" id="filter-toggle" aria-controls="facets" aria-expanded="false">Filters</button>
+<div id="facets" hidden>
 <label><input type="checkbox" id="full"> Inside books</label>
-<button>Search</button>
-<div id="facets">
 <select id="category" aria-label="Category"></select><select id="tradition" aria-label="Tradition"></select><select id="language" aria-label="Language"></select><select id="format" aria-label="Format"></select>
 <button type="reset">Clear</button>
 </div></form>
@@ -36,7 +37,6 @@
 <button data-scope="metadata" aria-pressed="false">Records</button>
 <button data-scope="recent" aria-pressed="false">Recent</button>
 </nav>
-<p id="count" role="status">Opening catalog…</p>
 <div id="list"></div><button id="more" hidden>Show more</button>
 </section>
 <dialog id="edition-dialog" aria-labelledby="edition-title">

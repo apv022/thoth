@@ -28,6 +28,7 @@ function describe(b){
   const fields=$('edition-facts');
   fields.replaceChildren();
   for(const [label,value] of [
+    ['Passage match',hits[b.id]?.[1]],['Subjects',b.tags.map(t=>t[1]).join(' · ')],
     ['Edition',b.edition],['Published',b.date==='undated'?'Date unknown':b.date],
     ['Language',languageName(b.language)],['Format',b.format==='work'?'Work record':b.format.toUpperCase()],
     ['ISBN',b.isbn],['DOI',b.doi],['Also indexed as',b.aliases?.join(' · ')],
@@ -249,8 +250,10 @@ function renderShelves(){const c=$('shelf-nav'), current=$('category').value, ca
     c.append(btn)
   }
   for(const btn of c.querySelectorAll('button')){if(btn.dataset.shelf===current)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')}
-  $('shelf-title').textContent=current||'Explore the catalog';
-  $('shelf-description').textContent=current?'Browse and search this collection.':hosted?'Search this open collection. No account needed.':'Search your books and locally cached metadata.';
+  $('shelf-title').textContent=current||'Catalog';
+  const active=['category','tradition','language','format','full'].some(id=>id==='full'?$(id).checked:$(id).value);
+  $('filter-toggle').classList.toggle('active',active);
+  $('filter-toggle').textContent=active?'Filters •':'Filters';
 }
 function options(id, values) {
   $(id).replaceChildren(new Option('All '+({category:'categories',tradition:'traditions',language:'languages',format:'formats'})[id],''),
@@ -269,6 +272,7 @@ function jacket(b){
   let tone=0;
   for(const c of b.id)tone=(tone*31+c.codePointAt(0))%5;
   cover.dataset.tone=tone;
+  if(b.title.length>26)cover.classList.add('long-title');
   cover.append(node('strong',b.title),node('span',b.author||b.edition||b.format.toUpperCase()));
   if(b.metadataOnly||b.sample)return cover;
   const img=new Image();
@@ -302,22 +306,31 @@ $('refresh-cover').onclick=()=>changeCover('refresh');
 $('type-cover').onclick=()=>changeCover('type');
 function addCards(){
   for(const b of results.slice(shown,shown+60)){
-    const card=node('article',''), hit=hits[b.id];
-    const cover=jacket(b), details=node('div','');
-    const open=()=>b.metadataOnly?detailsPage(b):openBook(b,hit?.[0]);
-    card.onclick=e=>{if(e.target.closest('.jacket'))open()};
-    card.append(cover,details);
-    details.append(node('small',languageName(b.language).toUpperCase()+'   /   '+b.format.toUpperCase()+'   /   '+(b.date==='undated'?'N.D.':b.date.slice(0,4))),
-      button(b.title,open),node('div',credits(b)),node('p',b.tags.map(t=>t[1]).join(' · ')));
-    const foot=node('footer','');
-    const label=b.metadataOnly?'Metadata only':b.sample?'Open sample':'Read now';
-    const info=button('Details',()=>detailsPage(b));
-    info.setAttribute('aria-label','Details for '+b.title);
-    const badge=node('span',label);if(b.metadataOnly)badge.className='record';
-    foot.append(badge,info);
-    card.append(foot);
-    if(hit)card.append(node('div',hit[1]));
-    $('list').append(card);
+    const entry=node('article',''), hit=hits[b.id];
+    const title=node('strong',b.title);
+    const byline=b.author||b.translator||b.edition;
+    const caption=button('',()=>detailsPage(b));
+    caption.className='caption';
+    caption.setAttribute('aria-haspopup','dialog');
+    caption.title=[b.title,byline].filter(Boolean).join(' · ');
+    if(b.metadataOnly){
+      caption.setAttribute('aria-label',b.title);
+      caption.setAttribute('aria-description','Catalog record. View edition details.');
+      caption.append(jacket(b));
+    }else{
+      const read=button('',()=>openBook(b,hit?.[0]));
+      read.className='read-cover';
+      read.title=hit?'Read matching passage':'Open reader';
+      read.setAttribute('aria-label',b.title);
+      read.setAttribute('aria-description',read.title);
+      read.append(jacket(b));
+      entry.append(read);
+      caption.setAttribute('aria-label','Details for '+b.title);
+    }
+    caption.append(title);
+    if(byline)caption.append(node('span',byline));
+    entry.append(caption);
+    $('list').append(entry);
   }
   shown+=60;
   $('more').hidden=shown>=results.length;
@@ -360,6 +373,11 @@ async function filter(){
   shown=0;addCards();
   if(!results.length)$('list').append(node('p',availability==='recent'?'Open a book to start your reading shelf.':'No matching editions. Try fewer filters or a different spelling.'));
 }
+$('filter-toggle').onclick=()=>{
+  const panel=$('facets');
+  panel.hidden=!panel.hidden;
+  $('filter-toggle').setAttribute('aria-expanded',String(!panel.hidden));
+};
 $('filters').onsubmit=e=>{e.preventDefault();filter()};
 $('filters').onreset=()=>setTimeout(()=>{chooseScope('all');traditions();filter()},0);
 $('category').onchange=()=>{traditions();filter()};

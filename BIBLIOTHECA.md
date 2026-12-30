@@ -14,7 +14,7 @@ python3 bibliography.py --profile "$demo" search Japji
 python3 bibliography.py --profile "$demo" serve
 ```
 
-The two imports add two records and then zero. Visit the printed loopback address in a browser. Search **ਜਪੁਜੀ**, **Japji**, **Nanak Jap** or **First Impressions**. Open Details and copy the address to link to an edition. Use Read now to open the original two-section CC0 reading sample. Advance to the second section and return via Recent. No account, key, extension, CDN or relay is required.
+The two imports add two records and then zero. Visit the printed loopback address in a browser. Search **ਜਪੁਜੀ**, **Japji**, **Nanak Jap** or **First Impressions**. Select the title for details and copy the address to link to an edition. Select a readable cover in Read now to open the original two-section CC0 reading sample. Advance to the second section and return via Recent. No account, key, extension, CDN or relay is required.
 
 The hosted reader builds a disposable sample in a temporary directory. Its HTTP allowlist serves the shared UI, sample chapters, open metadata and sample passage search. It cannot serve arbitrary files, private libraries, setup, cover edits or study actions. The public profile must contain only reviewed public metadata. Each client keeps progress in its own browser. A hosted reader needs a connection to its host. The server can see queries and client IPs. The built-in handler omits access logs. For a future internet deployment, use a dedicated origin, TLS reverse proxy, request and concurrency limits, and a logging policy. The included loopback service is for evaluation.
 

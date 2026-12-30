@@ -50,6 +50,7 @@ const path=require('node:path');
       await page.locator('#list article').first().waitFor();
       assert.equal(await page.locator('#list article').count(),1);
       assert.equal(await page.locator('#shelf-title').textContent(),'Esotericism');
+      await page.locator('#filter-toggle').click();
       await page.locator('#full').check();
       await page.locator('#query').fill('Text PDF');
       await page.locator('#filters button[type=submit],#filters > button').first().click();
