@@ -23,22 +23,31 @@ function describe(b){
   detailReturn=document.activeElement;
   $('edition-title').textContent=b.title;
   $('edition-author').textContent=credits(b);
-  $('edition-art').replaceChildren(jacket(b));
+  const art=jacket(b);
+  $('edition-art').replaceChildren(art);
   $('edition-status').textContent=b.metadataOnly?'Catalog record · No local file':b.sample?'Open reading sample':'In your library';
   const external=$('edition-external');
   external.replaceChildren();
   const record=b.metadataOnly?b:b.record;
   const access=record?.operator&&record.access;
-  if(access&&access.url.startsWith('https://'+access.host+'/')){
+  if(access&&(access.url.startsWith('https://'+access.host+'/')||
+      (access.sha256&&record.id.startsWith('peer-')&&access.url.startsWith(record.source+'/')))){
     const label=access.kind==='download'?'Download '+access.media.toUpperCase():
       access.kind==='lend'?'Check borrowing options':'View provider record';
-    const link=node('a',label);
-    link.href=access.url;
-    link.target='_blank';
-    link.rel='noopener noreferrer';
-    link.referrerPolicy='no-referrer';
-    external.append(link,node('small','Opens '+access.host+' · '+record.operator+
+    const control=node(access.sha256?'button':'a',label);
+    external.append(control,node('small','Provider · '+access.host+' · '+record.operator+
       (access.rights?' · '+access.rights:'')));
+    if(access.sha256){
+      const status=node('small','Checked against the provider’s SHA-256 before saving.');
+      status.setAttribute('role','status');
+      external.append(status);
+      PeerAssets.download(access,control,status);
+    }else{
+      control.href=access.url;
+      control.target='_blank';
+      control.rel='noopener noreferrer';
+      control.referrerPolicy='no-referrer';
+    }
   }
   external.hidden=!external.childElementCount;
   const fields=$('edition-facts');
@@ -48,10 +57,10 @@ function describe(b){
     ['Edition',b.edition],['Published',b.date==='undated'?'Date unknown':b.date],
     ['Language',languageName(b.language)],['Format',b.format==='work'?'Work record':b.format.toUpperCase()],
     ['ISBN',b.isbn],['DOI',b.doi],['Also indexed as',b.aliases?.join(' · ')],
-    ['Indexed sources',b.provenance?.join(' · ')],['Reported by',b.sources?.join(' · ')],['Catalog operator',b.operator||b.record?.operator],['Metadata provider',b.provider||b.record?.provider],
+    ['Cover','Typeset fallback'],['Indexed sources',b.provenance?.join(' · ')],['Reported by',b.sources?.join(' · ')],['Catalog operator',b.operator||b.record?.operator],['Metadata provider',b.provider||b.record?.provider],
     ['External availability',b.availability||b.record?.availability],
     ['Matched record',b.record?.source],['Metadata',b.metadata_license||b.record?.metadata_license],['File & artwork',b.rights],
-    ['Source',b.source||'Local edition'],['Provenance',b.signer?'Signature verified on import · Claims supplied by the signer':b.metadataOnly?'Imported record · Publisher unverified':'Local catalog'],
+    ['Source',b.source||'Local edition'],['Provenance',b.signer?'Signature verified on import · Claims supplied by the signer':b.key?'Live peer result · Provider claims unverified':b.metadataOnly?'Imported record · Publisher unverified':'Local catalog'],
     ['Signer',b.signer],['Event',b.eventId],['SHA-256',b.sha256]
   ]){
     if(!value)continue;
@@ -59,6 +68,15 @@ function describe(b){
     if(label==='Source'&&!b.operator&&/^https:\/\//.test(value)){
       const a=node('a',value);a.href=value;a.target='_blank';a.rel='noopener noreferrer';
       entry.replaceChildren(a);
+    }
+    if(label==='Cover'){
+      const update=()=>{
+        entry.textContent=art.classList.contains('illustrated')?
+          (b.art?'Provider illustration · '+b.art.provider+' · '+b.art.rights:'Local edition artwork'):
+          'Typeset fallback'+(b.art&&!$('peer-covers').checked?' · Peer covers are off':'');
+      };
+      update();
+      new MutationObserver(update).observe(art,{attributes:true,attributeFilter:['class']});
     }
     fields.append(node('dt',label),entry);
   }
@@ -69,6 +87,9 @@ function describe(b){
 }
 $('edition-close').onclick=()=>$('edition-dialog').close();
 $('edition-dialog').onclose=()=>{
+  const art=$('edition-art').firstElementChild;
+  if(art)PeerAssets.discard(art);
+  $('edition-art').replaceChildren();
   if(!$('browse').hidden)detailReturn?.focus({preventScroll:true});
   const url=new URL(location.href);
   url.searchParams.delete('edition');
@@ -355,7 +376,7 @@ function switchCatalog(enabled){
   if(enabled)localQuery=$('query').value;
   $('query').value=enabled?'':localQuery;
   $('query').placeholder=enabled?'Search selected peers':'Title, author, ISBN or DOI';
-  PeerSearch.clear();
+  PeerSearch.clear();resetArt();
   selectionPages([]);
   books=enabled?[]:localBooks;
   $('peer-status').textContent='Select peers, then submit a search. Leave blank for a sample.';
@@ -449,7 +470,7 @@ function peerSetup(extra){
     label.append(box,text);
     $('peer-list').append(label);
     box.onchange=()=>{
-      PeerSearch.clear();
+      PeerSearch.clear();resetArt();
       selectionPages([]);
       $('filters').querySelector('[type=submit]').disabled=!selected().length;
       showPage([],'Submit to search selected peers.');
@@ -458,9 +479,19 @@ function peerSetup(extra){
   $('index-view').onclick=()=>{if(!discover)switchCatalog(true)};
   $('catalog-view').onclick=()=>{if(discover)switchCatalog(false)};
 }
+function resetArt(){
+  PeerAssets.clear();
+  $('peer-covers').checked=false;
+  $('cover-opt').hidden=true;
+}
+$('peer-covers').onchange=()=>{
+  if(!$('peer-covers').checked)PeerAssets.clear();
+  filter();
+};
 function showPage(rows,status){
   const saved=facets.map(id=>[id,$(id).value]);
   books=rows;populate();
+  $('cover-opt').hidden=!rows.some(b=>b.art);
   for(const [id,v] of saved){
     if(v&&[...$(id).options].some(o=>o.value===v))$(id).value=v;
     if(id==='category')traditions();
@@ -501,7 +532,10 @@ function jacket(b){
   cover.dataset.tone=tone;
   if(b.title.length>26)cover.classList.add('long-title');
   cover.append(node('strong',b.title),node('span',b.author||b.edition||b.format.toUpperCase()));
-  if(b.metadataOnly||b.sample)return cover;
+  if(b.metadataOnly||b.sample){
+    if(b.art&&discover&&$('peer-covers').checked)PeerAssets.watch(cover,b.art);
+    return cover;
+  }
   const img=new Image();
   img.alt='';img.loading='lazy';img.decoding='async';
   img.onload=()=>cover.classList.add('illustrated');
@@ -597,6 +631,7 @@ async function filter(){
     (hits[b.id]||indexed?.has(b.id)||indexed?.has(b.record?.id)||fold([b.title,credits(b),b.edition,b.tags.flat(),b.id,b.isbn,b.doi,...(b.aliases||[])].join(' ')).includes(fold(q))));
   if(availability==='recent')results.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id));
   $('count').textContent=results.length+' of '+books.length+' editions'+(books.length||discover?'':' · Get books to start reading');
+  for(const el of $('list').querySelectorAll('.jacket'))PeerAssets.discard(el);
   $('list').replaceChildren();
   shown=0;addCards();
   if(discover&&!books.length&&$('peer-status').textContent.includes('answered')&&!$('peer-status').textContent.includes('Searching'))$('list').append(node('p','No records returned.'));

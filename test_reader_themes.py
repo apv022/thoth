@@ -119,7 +119,30 @@ def check_cover_cache(folder, data):
     assert (data/'catalog.json').read_bytes()==catalog
     assert all(p.read_bytes()==raw for p,raw in original.items())
 
-def check(selection=None):
+def illustrated_shelf(data):
+    import demo_peers
+    import html
+    entries=json.loads((data/'catalog.json').read_text())
+    shelf=[]
+    for i,row in enumerate(demo_peers.records()):
+        art=demo_peers.ART/f'{i}.png'
+        if not art.is_file():
+            continue
+        key=f'demo-{i}'
+        shelf.append(dict(entries[0],id=key,title=row['title'],author=row['author'],
+                          edition='Synthetic EPUB',rights='Original fixture and illustration · CC0',
+                          tags=[[row['category'],row['subject']]],parts=['text.xhtml']))
+        with zipfile.ZipFile(data/'books'/f'{key}.epub','w') as out:
+            out.writestr('mimetype','application/epub+zip')
+            out.writestr('META-INF/container.xml','<container><rootfile full-path="book.opf"/></container>')
+            out.writestr('book.opf','<package><manifest><item properties="cover-image" href="cover.png" media-type="image/png"/></manifest></package>')
+            out.write(art,'cover.png')
+            out.writestr('text.xhtml',f"<html><body><h1>{html.escape(row['title'])}</h1><p>The last star vanished as the first bird sang.</p></body></html>")
+    shelf.sort(key=lambda b:(b['id']!='demo-0',b['title']))
+    (data/'catalog.json').write_text(json.dumps(shelf+entries))
+
+
+def check(selection=None,illustrated=False,paired=False):
     if not shutil.which('pdftoppm'):
         raise SystemExit('Install Poppler pdftoppm to run these PDF checks')
     with tempfile.TemporaryDirectory() as tmp:
@@ -127,6 +150,8 @@ def check(selection=None):
         data=folder/'data'
         fixtures(data,artwork=True)
         check_cover_cache(folder,data)
+        if illustrated:
+            illustrated_shelf(data)
         from test_study import fixture
         from study import validate
         wireframes=fixture()
@@ -221,6 +246,14 @@ def check(selection=None):
                 thread=Thread(target=bridge.serve_forever,daemon=True)
                 thread.start()
                 try:
+                    if paired:
+                        subprocess.run(['node',str(root/'test_peers.cjs'),
+                                        f'http://127.0.0.1:{bridge.server_port}','paired'],check=True,timeout=75)
+                        return
+                    if illustrated:
+                        subprocess.run(['node',str(root/'test_local_art.cjs'),
+                                        f'http://127.0.0.1:{bridge.server_port}'],check=True,timeout=75)
+                        return
                     if selection:
                         assert request('/selected-peers.json')[0]==404
                         assert request('/selected-page',False,b'{}')[0]==403

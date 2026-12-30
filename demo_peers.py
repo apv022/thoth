@@ -1,6 +1,7 @@
 """Run two synthetic catalogs and an empty Bibliotheca profile on loopback."""
 from contextlib import ExitStack, contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -34,7 +35,45 @@ def records():
     return rows
 
 
+ART=Path(__file__).parent/'samples/covers'
+
+
+def attach_fixtures(server,rows,side):
+    server.assets={}
+    server.hits=[]
+    server.rows=[]
+    for i in [*range(side,len(rows),2),*([0] if side else [])]:
+        row=rows[i].copy()
+        server.rows.append(row)
+        image=ART/f'{i}.png'
+        if image.is_file():
+            data=image.read_bytes()
+            path=f'/covers/{i}.png'
+            server.assets[path]=('image/png',data)
+            row['cover']=dict(path=path,sha256=hashlib.sha256(data).hexdigest(),
+                              rights='Original demo illustration · CC0')
+        if i==side:
+            data=(row['title']+'\n\nThe last star vanished as the first bird sang.\n'
+                  'Original Bibliotheca Solis fixture · CC0\n').encode()
+            path=f'/open/{i}.txt'
+            server.assets[path]=('text/plain',data)
+            row['access']=dict(kind='download',media='txt',path=path,bytes=len(data),
+                               rights='Original demo text · CC0',sha256=hashlib.sha256(data).hexdigest())
+
+
 class Peer(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.server.hits.append((self.path,self.headers.get('Referer'),self.headers.get('Cookie')))
+        if self.path not in self.server.assets:
+            return self.send_error(404)
+        mime,data=self.server.assets[self.path]
+        self.send_response(200)
+        self.send_header('Content-Type',mime)
+        self.send_header('Access-Control-Allow-Origin','*')
+        self.send_header('Content-Length',str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
     def log_message(self,*args):
         pass
 
@@ -49,7 +88,7 @@ class Peer(BaseHTTPRequestHandler):
             time.sleep(.28)
             if q=='atlas':
                 return self.send_error(503)
-        matches=[r for r in self.server.rows if q in ' '.join(r.values()).casefold()]
+        matches=[r for r in self.server.rows if q in ' '.join(v for v in r.values() if isinstance(v,str)).casefold()]
         raw=json.dumps(dict(schema='bibliotheca-search/1',records=matches[:min(32,data['limit'])])).encode()
         self.server.responses.append(len(raw))
         self.send_response(200)
@@ -70,7 +109,7 @@ def demo():
         rows=records()
         for i,name in enumerate(['East','West']):
             server=stack.enter_context(ThreadingHTTPServer(('127.0.0.1',0),Peer))
-            server.rows=rows[i::2]+([rows[0]] if i else [])
+            attach_fixtures(server,rows,i)
             server.slow=bool(i)
             server.requests=[]
             server.responses=[]

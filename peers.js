@@ -33,15 +33,28 @@ const PeerSearch=(()=>{
     const row={key,title,author,edition,language,date,format,doi,isbn,metadataOnly:true,parts:[],
       tags:[[category,subject]],operator:peer.name,provider:peer.name,sources:[peer.name],
       source:peer.origin,rights:'Provider metadata only. No file rights inferred.',availability:'Unknown'};
+    // Reject untrusted image hints independently of bibliographic data.
+    const art=raw.cover;
+    if(art&&typeof art.path==='string'&&/^\/covers\/[A-Za-z0-9_-]{1,80}\.png$/.test(art.path)&&
+       typeof art.sha256==='string'&&/^[a-f0-9]{64}$/.test(art.sha256)&&typeof art.rights==='string'){
+      try{
+        row.art={url:peer.origin+art.path,sha256:art.sha256,rights:clean(art.rights,120),provider:peer.name};
+      }catch{/* Fall back to the typeset jacket. */}
+    }
     if(raw.access){
       const {kind,path}=raw.access;
       if(!['download','lend','reference'].includes(kind)||!/^\/[\w~-][\w./~-]{0,180}$/.test(clean(path,182))||
-          path.split('/').some(p=>p==='.'||p==='..')||!peer.origin.startsWith('https://'))throw Error();
-      row.access={kind,host:new URL(peer.origin).hostname,url:peer.origin+path};
+          path.split('/').some(p=>p==='.'||p==='..')||(!peer.origin.startsWith('https://')&&!/^http:\/\/127\.0\.0\.1:\d{4,5}$/.test(peer.origin)))throw Error();
+      row.access={kind,host:new URL(peer.origin).host,url:peer.origin+path};
       if(kind==='download'){
         const media=clean(raw.access.media,4);
         if(!['txt','pdf','epub'].includes(media)||!path.endsWith('.'+media))throw Error();
         Object.assign(row.access,{media,rights:clean(raw.access.rights,100)});
+        if('sha256' in raw.access||'bytes' in raw.access){
+          const {sha256,bytes}=raw.access;
+          if(typeof sha256!=='string'||!/^[a-f0-9]{64}$/.test(sha256)||!Number.isInteger(bytes)||bytes<1||bytes>8388608)throw Error();
+          Object.assign(row.access,{sha256,bytes});
+        }else if(!peer.origin.startsWith('https://'))throw Error();
         row.availability='File offered by provider';
       }else row.availability=kind==='lend'?'Borrowing information':'Reference only';
     }
@@ -79,6 +92,7 @@ const PeerSearch=(()=>{
       const prev=group.find(r=>(!r.isbn||!b.isbn||r.isbn===b.isbn)&&(!r.doi||!b.doi||r.doi===b.doi));
       if(prev){
         if(!prev.sources.includes(b.provider))prev.sources.push(b.provider);
+        prev.art||=b.art;
         prev.isbn||=b.isbn;prev.doi||=b.doi;
         if(!prev.tags.some(([c,t])=>c===b.tags[0][0]&&t===b.tags[0][1]))prev.tags.push(...b.tags);
       }else{
@@ -116,4 +130,115 @@ const PeerSearch=(()=>{
     });
   }
   return {search,stop,clear(){stop();cache.clear()}};
+})();
+
+// Private per-tab peer transfers. Only paths validated in record() reach this code.
+const PeerAssets=(()=>{
+  const cache=new Map(), waiting=new Map(), controllers=new Set();
+  const mime={png:'image/png',txt:'text/plain',pdf:'application/pdf',epub:'application/epub+zip'};
+  let running=0;
+  async function receive(asset,media,limit){
+    const controller=new AbortController();
+    controllers.add(controller);
+    const timer=setTimeout(()=>controller.abort(),media==='png'?4000:15000);
+    try{
+      const r=await fetch(asset.url,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
+        cache:'no-store',signal:controller.signal});
+      if(!r.ok||r.headers.get('content-type')?.split(';')[0].trim()!==mime[media]||
+         Number(r.headers.get('content-length'))>limit)throw Error();
+      const stream=r.body.getReader(),chunks=[];
+      let size=0;
+      for(;;){
+        const {value,done}=await stream.read();
+        if(done)break;
+        size+=value.length;
+        if(size>limit)throw Error();
+        chunks.push(value);
+      }
+      if(asset.bytes&&size!==asset.bytes)throw Error();
+      const blob=new Blob(chunks,{type:mime[media]});
+      const bytes=await blob.arrayBuffer();
+      const hash=await crypto.subtle.digest('SHA-256',bytes);
+      if([...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('')!==asset.sha256)throw Error();
+      const view=new DataView(bytes);
+      if(media==='png'&&(view.getUint32(0)!==0x89504e47||view.getUint32(4)!==0x0d0a1a0a||
+         view.getUint32(12)!==0x49484452||view.getUint32(16)>480||view.getUint32(20)>720))throw Error();
+      if(media==='txt'&&new TextDecoder('utf-8',{fatal:true}).decode(bytes).includes('\0'))throw Error();
+      if(media==='pdf'&&new TextDecoder().decode(bytes.slice(0,5))!=='%PDF-')throw Error();
+      if(media==='epub'&&(view.getUint32(0)!==0x504b0304||new TextDecoder().decode(bytes.slice(30,58))!=='mimetypeapplication/epub+zip'))throw Error();
+      if(controller.signal.aborted)throw Error();
+      return blob;
+    }finally{
+      clearTimeout(timer);controller.abort();controllers.delete(controller);
+    }
+  }
+  function download(asset,control,status){
+    control.onclick=async()=>{
+      control.disabled=true;
+      status.textContent='Checking provider file…';
+      try{
+        const blob=await receive(asset,asset.media,asset.bytes);
+        if(!control.isConnected)return;
+        const link=document.createElement('a');
+        link.href=URL.createObjectURL(blob);
+        link.download=asset.url.split('/').pop();
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+        status.textContent='Size, type and provider SHA-256 matched.';
+      }catch{status.textContent='File unavailable or verification failed. Nothing saved.'}
+      finally{control.disabled=false}
+    };
+  }
+  function load(art){
+    const key=art.url+'#'+art.sha256;
+    const old=cache.get(key);
+    if(old&&old.until>Date.now())return old.data;
+    if(cache.size>=32)cache.delete(cache.keys().next().value);
+    const entry={data:receive(art,'png',131072),until:Date.now()+30000};
+    cache.set(key,entry);
+    setTimeout(()=>{if(cache.get(key)===entry)cache.delete(key)},30000);
+    return entry.data;
+  }
+  async function draw(el,art){
+    const bitmap=await createImageBitmap(await load(art));
+    try{
+      if(!el.isConnected||!document.getElementById('peer-covers').checked)return;
+      const canvas=document.createElement('canvas');
+      canvas.width=240;canvas.height=360;
+      const ctx=canvas.getContext('2d');
+      const scale=Math.min(240/bitmap.width,360/bitmap.height);
+      const w=bitmap.width*scale,h=bitmap.height*scale;
+      ctx.fillStyle='#252525';ctx.fillRect(0,0,240,360);
+      ctx.drawImage(bitmap,(240-w)/2,(360-h)/2,w,h);
+      el.append(canvas);
+      el.classList.add('illustrated');
+      el.dataset.art='provider';
+    }finally{bitmap.close()}
+  }
+  function pump(){
+    while(waiting.size&&running<3){
+      const [el,art]=waiting.entries().next().value;
+      waiting.delete(el);
+      if(!el.isConnected)continue;
+      const rect=el.getBoundingClientRect();
+      if(rect.bottom<=0||rect.top>=innerHeight)continue;
+      observer.unobserve(el);running++;
+      draw(el,art).catch(()=>{el.dataset.art='unavailable'}).finally(()=>{running--;pump()});
+    }
+  }
+  const refs=new WeakMap();
+  const observer=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(isIntersecting&&target.isConnected&&refs.has(target))waiting.set(target,refs.get(target));
+      else waiting.delete(target);
+    }
+    pump();
+  });
+  function watch(el,art){refs.set(el,art);observer?.observe(el)}
+  function discard(el){waiting.delete(el);refs.delete(el);observer?.unobserve(el)}
+  function clear(){
+    observer?.disconnect();waiting.clear();cache.clear();
+    for(const c of controllers)c.abort();
+  }
+  return {watch,discard,clear,download};
 })();

@@ -29,6 +29,7 @@ class Tests(unittest.TestCase):
         with demo_peers.demo() as (url,servers,root,app):
             subprocess.run(['node','test_peers.cjs',url],check=True,timeout=75)
             for server,queries in zip(servers,[['','atlas','botany'],['','atlas']]):
+                self.assertEqual(server.hits,[])
                 self.assertEqual([q for q,*_ in server.requests],queries*2)
                 self.assertTrue(all(not ref and not cookies for _,_,ref,cookies in server.requests))
                 print('initial request and response body bytes',server.requests[0][1],server.responses[0])

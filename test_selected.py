@@ -55,6 +55,7 @@ class Tests(unittest.TestCase):
                 shutil.copyfile(peer_root/'peers.json',pins)
                 subprocess.run(['node','test_selected.cjs',url,'export',root],check=True,timeout=45)
                 for server in servers:
+                    self.assertEqual(server.hits,[])
                     self.assertEqual([q for q,*_ in server.requests],['','atlas'])
                 self.assertFalse((peer_root/'empty').exists())
             # Servers have stopped. Every following step must work offline.
