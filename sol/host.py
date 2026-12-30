@@ -79,7 +79,10 @@ def action(name, args):
     finally:
         db.close()
 
+from peer_catalog import configured
+
 class SolReader(reader.Reader):
+    peers=configured(os.environ.get('SOLIS_PEERS'))
     discovery_profile=study_root
     def log_message(self,*args):
         pass

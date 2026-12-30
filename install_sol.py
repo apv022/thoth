@@ -29,7 +29,7 @@ def stage(folder, portable=False, library=None):
     for name in ('catalog.json', 'search.db', 'books'):
         if not portable and not (library / name).exists():
             raise SystemExit('Extract the offline library first.')
-    for name in ('research.py','study.py','library_sync.py','build.py','board.js','study.html','study.css','study.js','app.js','style.css','index.html','reader.py','bibliography.py','catalog_sources.py','covers.py','fetch.py','queue.tsv','catalog.json','LICENSE','epub-theme.css'):
+    for name in ('research.py','study.py','library_sync.py','build.py','board.js','study.html','study.css','study.js','app.js','style.css','index.html','reader.py','bibliography.py','catalog_sources.py','peer_catalog.py','peers.js','covers.py','fetch.py','queue.tsv','catalog.json','LICENSE','epub-theme.css'):
         shutil.copyfile(root/name, folder/name)
     for name in ('app.json','icon.svg','ICON-LICENSE.txt'):
         shutil.copyfile(root/'sol'/name, folder/name)

@@ -5,6 +5,7 @@ import sqlite3, mimetypes, json, re, shutil, zipfile, subprocess, threading
 from contextlib import closing
 from covers import cover
 import bibliography
+from catalog_sources import REGISTRY
 from fetch import books,base,Path
 
 def load_catalog():
@@ -52,6 +53,7 @@ class Reader(BaseHTTPRequestHandler):
         self.end_headers()
 
     hosted = False
+    peers = ()
     discovery_profile = None
     include_nodes = True
 
@@ -60,7 +62,7 @@ class Reader(BaseHTTPRequestHandler):
             rows = bibliography.search(self.discovery_profile or base, query[:128], include_nodes=self.include_nodes)
         except (OSError,sqlite3.Error):
             return self.send_error(503)
-        raw=json.dumps(dict(hosted=self.hosted,records=rows),ensure_ascii=False).encode()
+        raw=json.dumps(dict(hosted=self.hosted,records=rows,peers=self.peers,coverage=REGISTRY if not query else {}),ensure_ascii=False).encode()
         self.send_response(200)
         self.send_header('Cache-Control','private, no-store')
         self.send_header('Content-Type','application/json')
@@ -90,7 +92,7 @@ class Reader(BaseHTTPRequestHandler):
             self.send_header('Content-Length',str(len(raw)))
             self.end_headers()
             return self.wfile.write(raw)
-        elif path in ['/board.js','/study.html','/study.css','/study.js','/','/queue.tsv','/catalog.json','/app.js','/style.css','/epub-theme.css','/navigation.js']:
+        elif path in ['/board.js','/study.html','/study.css','/study.js','/','/queue.tsv','/catalog.json','/app.js','/peers.js','/style.css','/epub-theme.css','/navigation.js']:
             file=Path(path[1:] or 'index.html')
             if not file.is_file(): return self.send_error(404)
         elif path.startswith('/file/') and path[6:] in catalog:

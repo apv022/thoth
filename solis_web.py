@@ -35,7 +35,10 @@ def sample(root):
     (root/'catalog.json').write_text(json.dumps([record]))
 
 
-def serve(profile,port,share_nodes=False):
+def serve(profile,port,share_nodes=False,peer_file=None):
+    from peer_catalog import configured
+    trusted=configured(peer_file)
+    origins=' '.join(p['origin'] for p in trusted)
     import fetch
     profile=profile.resolve()
     os.chdir(Path(__file__).resolve().parent)
@@ -47,6 +50,7 @@ def serve(profile,port,share_nodes=False):
         import reader
         class Public(reader.Reader):
             hosted=True
+            peers=trusted
             include_nodes=share_nodes
             discovery_profile=profile
 
@@ -56,12 +60,12 @@ def serve(profile,port,share_nodes=False):
             def end_headers(self):
                 self.send_header('Referrer-Policy','no-referrer')
                 self.send_header('X-Content-Type-Options','nosniff')
-                self.send_header('Content-Security-Policy',"default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'self'")
+                self.send_header('Content-Security-Policy',f"default-src 'self'; connect-src 'self' {origins}; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'self'")
                 super().end_headers()
 
             def do_GET(self):
                 if urlsplit(self.path).path not in {
-                        '/','/style.css','/app.js','/icon.svg','/catalog','/discovery',
+                        '/','/style.css','/app.js','/peers.js','/icon.svg','/catalog','/discovery',
                         '/search','/epub-theme.css','/epub/daylight/0.xhtml','/epub/daylight/1.xhtml'}:
                     return self.send_error(404)
                 super().do_GET()

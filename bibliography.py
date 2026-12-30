@@ -228,6 +228,7 @@ def main():
                    help='Approve an exact HTTPS hostname for authorized snapshot actions')
     p.add_argument('--authorized',required=True,action='store_true')
     p=commands.add_parser('serve')
+    p.add_argument('--peers',type=Path,help='Explicit trusted browser search origins')
     p.add_argument('--share-node-metadata',action='store_true')
     p.add_argument('--port',type=int,default=8788)
     args=parser.parse_args()
@@ -240,7 +241,7 @@ def main():
         if not args.profile:
             parser.error('Choose an explicit public metadata profile')
         from solis_web import serve
-        return serve(args.profile,args.port,args.share_node_metadata)
+        return serve(args.profile,args.port,args.share_node_metadata,args.peers)
     from install_sol import default_sol
     profile=args.profile or default_sol()/'appdata/thoth'
     if args.command=='index':
