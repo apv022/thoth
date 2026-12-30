@@ -19,7 +19,7 @@ jobs:
       - run: |
           python3 -m venv "$RUNNER_TEMP/solis-env"
           "$RUNNER_TEMP/solis-env/bin/pip" install -r requirements-discovery.txt
-          THOTH_TEST_CHROMIUM="$(command -v google-chrome)" THOTH_TEST_SCREENSHOTS=/tmp/thoth-preview "$RUNNER_TEMP/solis-env/bin/python" -m unittest test_bibliography test_catalog_sources test_peers
+          THOTH_TEST_CHROMIUM="$(command -v google-chrome)" THOTH_TEST_SCREENSHOTS=/tmp/thoth-preview "$RUNNER_TEMP/solis-env/bin/python" -m unittest test_bibliography test_catalog_sources test_peers test_selected
           node test_peer_bounds.cjs
           python3 test_library_sync.py
           python3 -m unittest test_study test_research
@@ -29,7 +29,7 @@ jobs:
       - run: |
           mkdir -p /tmp/thoth-deliverables
           python3 package_sol.py /tmp/thoth-deliverables/thoth
-          git archive --format=tar.gz --prefix=thoth-source/ -o /tmp/thoth-deliverables/thoth-source.tar.gz HEAD LICENSE README.md PUBLICATION.md READING-LIST.md .gitignore catalog.json queue.tsv app.js index.html style.css epub-theme.css research.py board.js study.py study.css study.html study.js STUDY.md BIBLIOTHECA.md SOURCE_COVERAGE.md PEERS.md catalog_sources.py peer_catalog.py peers.js demo_peers.py samples/node.json samples/provider.json bibliography.py solis_web.py solis_nostr.py requirements-discovery.txt samples/open-catalog.json covers.py reader.py fetch.py build.py rights.py verify.py bundle.py thoth.py library_sync.py private_book_import.py install_sol.py package_sol.py sol sources
+          git archive --format=tar.gz --prefix=thoth-source/ -o /tmp/thoth-deliverables/thoth-source.tar.gz HEAD LICENSE README.md PUBLICATION.md READING-LIST.md .gitignore catalog.json queue.tsv app.js index.html style.css epub-theme.css research.py board.js study.py study.css study.html study.js STUDY.md BIBLIOTHECA.md SOURCE_COVERAGE.md PEERS.md catalog_sources.py peer_catalog.py selected_catalogs.py peers.js demo_peers.py samples/node.json samples/provider.json bibliography.py solis_web.py solis_nostr.py requirements-discovery.txt samples/open-catalog.json covers.py reader.py fetch.py build.py rights.py verify.py bundle.py thoth.py library_sync.py private_book_import.py install_sol.py package_sol.py sol sources
       - uses: actions/upload-artifact@v4
         with:
           name: thoth-sol-app-and-source

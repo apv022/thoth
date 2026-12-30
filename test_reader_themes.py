@@ -119,7 +119,7 @@ def check_cover_cache(folder, data):
     assert (data/'catalog.json').read_bytes()==catalog
     assert all(p.read_bytes()==raw for p,raw in original.items())
 
-def check():
+def check(selection=None):
     if not shutil.which('pdftoppm'):
         raise SystemExit('Install Poppler pdftoppm to run these PDF checks')
     with tempfile.TemporaryDirectory() as tmp:
@@ -136,6 +136,9 @@ def check():
         shell.mkdir()
         stage(shell, portable=True)
         (shell/'library-root').write_text(str(data))
+        if selection:
+            (folder/'private').mkdir()
+            shutil.copyfile(selection/'peers.json',folder/'private/selected-peers.json')
         addr=folder/'reader.sock'
         proc=subprocess.Popen([str(shell/'thoth')],cwd=shell,env=dict(os.environ,SOL_APP_LISTEN='unix://'+str(addr),SOL_APP_DATA=str(folder/'private')))
         try:
@@ -218,6 +221,19 @@ def check():
                 thread=Thread(target=bridge.serve_forever,daemon=True)
                 thread.start()
                 try:
+                    if selection:
+                        assert request('/selected-peers.json')[0]==404
+                        assert request('/selected-page',False,b'{}')[0]==403
+                        assert request('/selected-page',body=b'{}',agent=True)[0]==403
+                        assert request('/selected-page',body=b'{}')[0]==400
+                        subprocess.run(['node',str(root/'test_selected.cjs'),
+                                        f'http://127.0.0.1:{bridge.server_port}','sol',selection],check=True)
+                        hit=json.loads(request('/_sol/actions/thoth.search',body=b'{"query":"Atlas of Distant Suns"}')[2])
+                        assert hit['total']==1 and hit['results'][0]['metadataOnly']
+                        key=hit['results'][0]['id']
+                        assert request('/file/'+key)[0]==404
+                        assert request('/selected-catalogs.sqlite3')[0]==404
+                        return
                     subprocess.run(['node', str(root/'test_reader_themes.cjs'),
                                     f'http://127.0.0.1:{bridge.server_port}'],check=True)
                     import bibliography

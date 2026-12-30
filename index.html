@@ -27,6 +27,15 @@
 <p>Selected peers see your query and IP when you submit. Filters stay local.</p>
 <div id="peer-list"></div>
 </section>
+<details id="selection" hidden>
+<summary>Index a catalog page</summary>
+<p id="selection-note"></p>
+<div><select id="selection-peer" aria-label="Catalog page"></select>
+<input id="selection-file" type="file" accept=".json,application/json" aria-label="Metadata snapshot" hidden></div>
+<label><input type="checkbox" id="selection-rights"> I have permission to index these records.</label>
+<button id="selection-action" disabled>Save metadata page</button>
+<span id="selection-status" role="status"></span>
+</details>
 <form id="filters">
 <input type="search" id="query" aria-label="Search" placeholder="Title, author, ISBN or DOI" maxlength="128">
 <button type="submit" aria-label="Search" title="Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>

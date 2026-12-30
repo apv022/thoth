@@ -35,7 +35,7 @@ def sample(root):
     (root/'catalog.json').write_text(json.dumps([record]))
 
 
-def serve(profile,port,share_nodes=False,peer_file=None):
+def serve(profile,port,share_nodes=False,peer_file=None,share_selected=False):
     from peer_catalog import configured
     trusted=configured(peer_file)
     origins=' '.join(p['origin'] for p in trusted)
@@ -52,6 +52,7 @@ def serve(profile,port,share_nodes=False,peer_file=None):
             hosted=True
             peers=trusted
             include_nodes=share_nodes
+            include_selected=share_selected
             discovery_profile=profile
 
             def log_message(self,*args):

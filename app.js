@@ -48,7 +48,7 @@ function describe(b){
     ['Edition',b.edition],['Published',b.date==='undated'?'Date unknown':b.date],
     ['Language',languageName(b.language)],['Format',b.format==='work'?'Work record':b.format.toUpperCase()],
     ['ISBN',b.isbn],['DOI',b.doi],['Also indexed as',b.aliases?.join(' · ')],
-    ['Reported by',b.sources?.join(' · ')],['Catalog operator',b.operator||b.record?.operator],['Metadata provider',b.provider||b.record?.provider],
+    ['Indexed sources',b.provenance?.join(' · ')],['Reported by',b.sources?.join(' · ')],['Catalog operator',b.operator||b.record?.operator],['Metadata provider',b.provider||b.record?.provider],
     ['External availability',b.availability||b.record?.availability],
     ['Matched record',b.record?.source],['Metadata',b.metadata_license||b.record?.metadata_license],['File & artwork',b.rights],
     ['Source',b.source||'Local edition'],['Provenance',b.signer?'Signature verified on import · Claims supplied by the signer':b.metadataOnly?'Imported record · Publisher unverified':'Local catalog'],
@@ -75,7 +75,7 @@ $('edition-dialog').onclose=()=>{
   history.replaceState(history.state,'',url);
 };
 function detailsPage(b){
-  if(b.sources)return describe(b);
+  if(b.id.startsWith('peer-'))return describe(b);
   const url=new URL(location.href);
   url.searchParams.delete('book');url.searchParams.delete('page');
   url.searchParams.set('edition',b.id);
@@ -356,6 +356,7 @@ function switchCatalog(enabled){
   $('query').value=enabled?'':localQuery;
   $('query').placeholder=enabled?'Search selected peers':'Title, author, ISBN or DOI';
   PeerSearch.clear();
+  selectionPages([]);
   books=enabled?[]:localBooks;
   $('peer-status').textContent='Select peers, then submit a search. Leave blank for a sample.';
   $('filters').querySelector('[type=submit]').disabled=enabled&&!selected().length;
@@ -368,6 +369,67 @@ function switchCatalog(enabled){
 function selected(){
   return peers.filter((_,i)=>$('peer-list').children[i].querySelector('input').checked);
 }
+let canImport=false,exportPages=[],pins=[],savedPages=[];
+function selectionPages(pages){
+  exportPages=pages;
+  canImport=!discover&&pins.length>0;
+  const options=canImport?pins:pages.map(p=>p.peer);
+  $('selection').hidden=canImport?discover:!pages.length;
+  $('selection-peer').replaceChildren(...options.map((p,i)=>new Option(
+    p.name+(canImport?'':' · '+pages[i].records.length+' records'),String(i))));
+  $('selection-file').hidden=!canImport;
+  $('selection-file').value='';
+  $('selection-note').textContent='Save one provider’s returned page for offline indexing. Includes up to 32 records, before local filters. No files, access links or query text.';
+  $('selection').querySelector('summary').textContent=canImport?'Index a catalog page':'Save a metadata page';
+  $('selection-action').textContent='Save metadata page';
+  selectionReset();
+}
+function selectionReset(){
+  if(canImport){
+    const peer=pins[Number($('selection-peer').value)];
+    const previous=savedPages.find(p=>p.origin===peer.origin);
+    $('selection-action').textContent=previous?'Replace selected page':'Index selected page';
+    $('selection-note').textContent=peer.origin+' · '+(previous?
+      'Replaces '+previous.count+' records saved on '+previous.stamp.slice(0,10)+'.':'No page saved yet.')+
+      ' Choose an authorized metadata page. No provider is contacted.';
+  }
+  $('selection-rights').checked=false;
+  $('selection-action').disabled=true;
+  $('selection-status').textContent='';
+}
+$('selection-peer').onchange=$('selection-file').onchange=selectionReset;
+$('selection-rights').onchange=()=>{
+  $('selection-action').disabled=!$('selection-rights').checked||(canImport&&!$('selection-file').files.length);
+};
+$('selection-action').onclick=async()=>{
+  const i=Number($('selection-peer').value);
+  if(!$('selection-rights').checked)return;
+  selectionReset();
+  try{
+    if(canImport){
+      const file=$('selection-file').files[0];
+      if(!file||file.size>98304)throw Error();
+      const name=pins[i].name;
+      const page=JSON.parse(await file.text());
+      if(page.peer.name!==name||page.peer.origin!==pins[i].origin)throw Error();
+      const response=await fetch('/selected-page',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name,authorized:true,page})});
+      if(!response.ok)throw Error();
+      location.reload();
+    }else{
+      const blob=new Blob([JSON.stringify(exportPages[i])],{type:'application/json'});
+      if(blob.size>98304)throw Error();
+      const link=node('a','');
+      link.download='bibliotheca-page-'+(i+1)+'.json';
+      link.href=URL.createObjectURL(blob);
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+      $('selection-status').textContent='Metadata prepared. Use the operator CLI or import it in Sol.';
+    }
+  }catch{
+    $('selection-status').textContent='Could not process this page. Check the provider, file and limits.';
+  }
+};
 function peerSetup(extra){
   const coverage=$('coverage').querySelector('dl');
   for(const [name,status] of Object.entries(extra.coverage||{})){
@@ -375,6 +437,9 @@ function peerSetup(extra){
     coverage.append(node('dt',display),node('dd',status));
   }
   peers=extra.peers||[];
+  pins=extra.selectionPins||[];
+  savedPages=extra.selections||[];
+  selectionPages([]);
   $('views').hidden=!peers.length;
   for(const peer of peers){
     const label=node('label',''),box=node('input','');
@@ -385,6 +450,7 @@ function peerSetup(extra){
     $('peer-list').append(label);
     box.onchange=()=>{
       PeerSearch.clear();
+      selectionPages([]);
       $('filters').querySelector('[type=submit]').disabled=!selected().length;
       showPage([],'Submit to search selected peers.');
     };
@@ -414,8 +480,10 @@ function submitPeers(){
   const chosen=selected(),q=$('query').value.trim();
   if(!chosen.length)return;
   policyBlocked=false;
+  selectionPages([]);
   showPage([],'Searching…');
-  PeerSearch.search(chosen,q,(rows,pending,failed)=>{
+  PeerSearch.search(chosen,q,(rows,pending,failed,pages)=>{
+    if(!pending)selectionPages(pages);
     const n=chosen.length;
     const state=(n-pending-failed)+' of '+n+' peers answered'+(pending?' · Searching…':'')+(failed?' · '+failed+' unavailable':'');
     showPage(rows,policyBlocked?'App policy blocks external search. Use hosted Discover or return to Library.':state+' · Page counts only');

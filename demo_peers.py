@@ -90,6 +90,7 @@ def demo():
 
 
 if __name__=='__main__':
-    with demo() as (url,_,_,app):
+    with demo() as (url,servers,root,app):
         print(url,flush=True)
+        print("Temporary synthetic peer list",root/"peers.json",flush=True)
         app.wait()

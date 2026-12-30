@@ -56,13 +56,21 @@ class Reader(BaseHTTPRequestHandler):
     peers = ()
     discovery_profile = None
     include_nodes = True
+    include_selected = True
+    selection_pins = ()
 
     def discovery(self, query):
         try:
-            rows = bibliography.search(self.discovery_profile or base, query[:128], include_nodes=self.include_nodes)
+            profile=self.discovery_profile or base
+            rows=bibliography.search(profile,query[:128],include_nodes=self.include_nodes,
+                                     include_selected=self.include_selected)
+            result=dict(hosted=self.hosted,records=rows,peers=self.peers,coverage=REGISTRY if not query else {})
+            if self.selection_pins and not query:
+                import selected_catalogs
+                result.update(selectionPins=self.selection_pins,selections=selected_catalogs.catalogs(profile))
         except (OSError,sqlite3.Error):
             return self.send_error(503)
-        raw=json.dumps(dict(hosted=self.hosted,records=rows,peers=self.peers,coverage=REGISTRY if not query else {}),ensure_ascii=False).encode()
+        raw=json.dumps(result,ensure_ascii=False).encode()
         self.send_response(200)
         self.send_header('Cache-Control','private, no-store')
         self.send_header('Content-Type','application/json')

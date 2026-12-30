@@ -91,6 +91,16 @@ const PeerSearch=(()=>{
       term&&r.title.toLowerCase().startsWith(term)?3:term&&r.title.toLowerCase().includes(term)?2:1;
     return [...map.values()].flat().sort((a,b)=>score(b)-score(a)||b.sources.length-a.sources.length||a.title.localeCompare(b.title));
   }
+  function snapshot(peer,rows){
+    const fields=['title','author','edition','date','language','format','doi','isbn'];
+    const records=rows.map(row=>{
+      const [category,subject]=row.tags[0];
+      const record={category,subject};
+      for(const key of fields)if(row[key])record[key]=row[key];
+      return record;
+    });
+    return {schema:'bibliotheca-selected/1',peer,records};
+  }
   function stop(){active?.abort();active=null}
   function search(peers,q,update){
     stop();
@@ -101,7 +111,8 @@ const PeerSearch=(()=>{
       try{pages[i]=await fetchPage(peer,q,controller.signal)}
       catch{failed++}
       if(!--pending)clearTimeout(timer);
-      if(controller===active)update(merge(pages,q),pending,failed);
+      if(controller===active)update(merge(pages,q),pending,failed,
+        pages.flatMap((page,index)=>page?.length?[snapshot(peers[index],page)]:[]));
     });
   }
   return {search,stop,clear(){stop();cache.clear()}};

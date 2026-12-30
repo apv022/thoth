@@ -164,10 +164,26 @@ def backup(db):
     return encode(dict(schema=SCHEMA,records=rows)).encode()
 
 
-def search(profile,query='', *, include_nodes=False):
+def match_terms(query):
+    terms=''.join(c if unicodedata.category(c)[0] in 'LNM' else ' ' for c in unicodedata.normalize('NFC',query)).split()
+    if not terms:
+        return None
+    match=' AND '.join('"'+t+'"*' for t in terms[:12])
+    if re.fullmatch('[0-9Xx -]{10,20}',query):
+        try:
+            match='"'+isbn13(query)+'"'
+        except ValueError:
+            pass
+    return match
+
+
+def search(profile,query='', *, include_nodes=False,include_selected=False):
     rows=_search(profile,query,False)
     if include_nodes:
         rows.extend(_search(profile,query,True))
+    if include_selected:
+        import selected_catalogs
+        rows.extend(selected_catalogs.search(profile,query))
     return rows
 
 
@@ -177,15 +193,9 @@ def _search(profile,query,nodes):
         return []
     with closing(connect(profile,nodes=nodes)) as db:
         if query:
-            terms=''.join(c if unicodedata.category(c)[0] in 'LNM' else ' ' for c in unicodedata.normalize('NFC',query)).split()
-            if not terms:
+            match=match_terms(query)
+            if not match:
                 return []
-            match=' AND '.join('"'+t+'"*' for t in terms[:12])
-            if re.fullmatch('[0-9Xx -]{10,20}',query):
-                try:
-                    match='"'+isbn13(query)+'"'
-                except ValueError:
-                    pass
             return [prefix+i for (i,) in db.execute(
                 'SELECT id FROM lookup WHERE lookup MATCH ? ORDER BY rank',(match,))]
         rows=[]
@@ -227,7 +237,16 @@ def main():
     p.add_argument('--allow-provider',action='append',default=[],metavar='HOST',
                    help='Approve an exact HTTPS hostname for authorized snapshot actions')
     p.add_argument('--authorized',required=True,action='store_true')
+    commands.add_parser('selections')
+    for cmd in ('select','unselect'):
+        p=commands.add_parser(cmd)
+        p.add_argument('--peer',required=True)
+        if cmd=='select':
+            p.add_argument('--peers',type=Path,required=True)
+            p.add_argument('--authorized',action='store_true',required=True)
+            p.add_argument('file',type=Path)
     p=commands.add_parser('serve')
+    p.add_argument('--share-selected',action='store_true')
     p.add_argument('--peers',type=Path,help='Explicit trusted browser search origins')
     p.add_argument('--share-node-metadata',action='store_true')
     p.add_argument('--port',type=int,default=8788)
@@ -241,17 +260,31 @@ def main():
         if not args.profile:
             parser.error('Choose an explicit public metadata profile')
         from solis_web import serve
-        return serve(args.profile,args.port,args.share_node_metadata,args.peers)
+        return serve(args.profile,args.port,args.share_node_metadata,args.peers,args.share_selected)
     from install_sol import default_sol
     profile=args.profile or default_sol()/'appdata/thoth'
+    if args.command in ('select','unselect','selections'):
+        import selected_catalogs as selected
+        from peer_catalog import configured
+        if args.command=='select':
+            with args.file.open('rb') as f:
+                peer,rows=selected.unpack(f.read(selected.MAX_BYTES+1),configured(args.peers),args.peer)
+            selected.update(profile,peer,rows)
+        if args.command=='unselect':
+            peer=next((p for p in selected.catalogs(profile) if p['name']==args.peer),None)
+            if not peer:
+                parser.error('Unknown selection')
+            selected.update(profile,peer,None)
+        print(encode(selected.catalogs(profile)))
+        return
     if args.command=='index':
         from catalog_sources import ingest
         with args.file.open('rb') as f:
             print(ingest(profile,args.provider,args.operator,f.read(MAX_BYTES+1),args.allow_provider),'new node records')
         return
     if args.command=='search':
-        ids=set(search(profile,args.query,include_nodes=True)) if args.query else None
-        for row in search(profile,include_nodes=True):
+        ids=set(search(profile,args.query,include_nodes=True,include_selected=True)) if args.query else None
+        for row in search(profile,include_nodes=True,include_selected=True):
             if ids is None or row['id'] in ids:
                 print(row['id'],row['title'],row['author'],row['source'])
         return

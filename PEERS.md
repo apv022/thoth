@@ -47,3 +47,39 @@ The loopback test ran two independent HTTP listeners and an empty hosted profile
 Each sample search sent two 19-byte bodies and received 4,646 and 4,757 bytes. At the same mix, 100,000 uncached two-peer searches would transfer roughly 0.94 GB of response bodies directly from peers to browsers. This excludes HTTP/TLS overhead and initial app delivery. Bibliotheca pays no central indexing or transfer bill for those results. Hosting, traffic and independent catalog operation depend on where they run. No paid infrastructure was provisioned. Loopback timings are illustrative, not internet latency percentiles.
 
 Run `python3 -m unittest test_peers` with the existing discovery and Playwright test dependencies and `node test_peer_bounds.cjs` for validation, timeout and response bounds. See [source coverage](SOURCE_COVERAGE.md) for unsupported historical collections.
+
+## Index only the provider pages you use
+
+Discover remains a read-only metasearch frontend. Run the existing demo, select both synthetic providers, submit an empty search and expand **Save a metadata page**. Choose one successful provider, review the count, confirm permission and save the JSON. The page contains the provider's bounded result before local filters, without the query, access actions, images or files. Repeat for another provider only if needed. A narrower new query gives a narrower replacement. The next section uses placeholder filenames.
+
+### Standalone operator
+
+Start with an operator-controlled peer list in the same format as above. Both the name and origin must match the page. The temporary demo list uses random ports, so preserve it while the demo runs. A real operator should pin known origins independently. Never grant trust based on a page's own claims. The snapshot is unsigned and the name and origin checks do not prove its authenticity.
+
+```sh
+profile="$(mktemp -d)"
+python3 bibliography.py --profile "$profile" select --peers peers.json --peer "Example catalog" --authorized page.json
+python3 bibliography.py --profile "$profile" selections
+python3 bibliography.py --profile "$profile" search Astronomy
+python3 bibliography.py --profile "$profile" serve --share-selected
+```
+
+Use a dedicated standalone profile. The last command exposes **all selected metadata** in that profile to its viewers. The default server hides selections, including when only --share-node-metadata is set. No browser can write to the standalone server. To keep live Discover available alongside the index, also pass --peers peers.json. Search the Library tab without contacting peers.
+
+Refresh by rerunning the select command with a newly saved page for the same pinned provider, then reload the reader. Only that provider's previous page is replaced. A failed or empty response cannot clear it. To remove a selection, run `python3 bibliography.py --profile "$profile" unselect --peer "Example catalog"`. Removing a peer from the live search configuration does not remove saved metadata. Retain the original approved pages for backups.
+
+### Sol owner
+
+The source-installed CLI uses the app's private profile when --profile is omitted. To authorize UI imports separately, put an independently reviewed list of allowed name/origin pairs in `$SOL_APP_DATA/selected-peers.json` on the host and restart the app. The usual location is `$SOL_DIR/appdata/thoth/selected-peers.json`. No import control is enabled without this list. SOLIS_PEERS alone does not grant import permission.
+
+On a paired device, open **Library → Index a catalog page**, select the matching provider, review the previous count and date if present, choose the saved JSON and confirm permission. The app submits that metadata to its own authenticated origin. The endpoint requires Sol-Self, rejects agent and app callers, and accepts only a pinned provider with explicit authorization. A page cannot register a provider. The Library and thoth.search action work after the provider goes offline. The CLI also supports removing a selection.
+
+The [Sol app API](https://github.com/apv022/sol/blob/d4fded0eeb2a985fa8e53645dfa3acc42c5ee150/design/API.md#7-dial-live-streams-to-a-peers-app) scopes dial to an authenticated person's app, with same-app limits for the owner's devices. It provides no arbitrary HTTPS dialer. The [UI host](https://github.com/apv022/sol/blob/d4fded0eeb2a985fa8e53645dfa3acc42c5ee150/internal/apphost/ui.go#L24-L33) enforces same-origin connections. Live cross-origin searches belong in the standalone frontend. Paired import uses the ordinary owner UI and requests no new scope. No gateway, outbound relay, file acquisition or automatic polling was added.
+
+### Limits and provenance
+
+A selection is one bibliotheca-selected/1 JSON object with peer and records fields. The envelope limit is 96 KiB, with 1–32 records per origin and four origins per profile. The required fields are title, author, edition, date, language, format, category and subject. ISBN and DOI are optional. Unknown fields are rejected. The selected-catalogs.sqlite3 file contains only provider information, timestamps, records and their FTS5 index. SQLite overhead is additional. No reading files, CC0 metadata, operator node imports or progress are migrated.
+
+The importer validates the full page and rolls back conflicting identities in a single transaction. Duplicate edition identities within a page are rejected. Shared edition fingerprints across sources appear once and retain provider attribution. Source counts describe the current saved pages. A saved page alone confers no right to read a file. It never enters Nostr publishing, CC0 export or the file allowlist.
+
+Run `python3 -m unittest test_selected` with the existing browser-test prerequisites. It saves pages from two independent fixture listeners, stops them, and tests the CLI, standalone reader and staged paired app under the standard CSP.

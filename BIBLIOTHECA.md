@@ -3,6 +3,7 @@
 This review build evolves Thoth in place. The installed ID, executable, routes, action names, appdata and localStorage keys stay compatible. The [Bibliotheca Solis mark](sol/icon.svg) uses the geometry of Lapis Philosophorum. The catalog covers your local books and a limited cache of imported open records. A result does not imply that a digital file exists or that its text or artwork can be redistributed.
 
 Try [Discover across independent catalogs](PEERS.md) with `python3 demo_peers.py`. Remote search stays off unless peers are configured and selected.
+To save only the provider pages you need, follow the [selective offline indexing guide](PEERS.md#index-only-the-provider-pages-you-use).
 
 For authorized operator snapshots, offline provider formats and unsupported sources, see [Catalog sources](SOURCE_COVERAGE.md).
 

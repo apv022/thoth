@@ -33,13 +33,13 @@ def action(name, args):
     books = dict(reader.catalog)
     indexed=set()
     if name in ('thoth.search','thoth.edition','thoth.cite'):
-        records=reader.bibliography.search(study_root,include_nodes=True)
+        records=reader.bibliography.search(study_root,include_nodes=True,include_selected=True)
         for b in records:
             books.setdefault(b['id'],b)
     if name == 'thoth.search':
         q = args.get('query','').strip()[:128]
         if q and records:
-            indexed=set(reader.bibliography.search(study_root,q,include_nodes=True))
+            indexed=set(reader.bibliography.search(study_root,q,include_nodes=True,include_selected=True))
         hits = reader.search(q) if args.get('full') and q else {}
         offset = max(0,int(args.get('offset',0)))
         results = []
@@ -79,10 +79,16 @@ def action(name, args):
     finally:
         db.close()
 
+import selected_catalogs
 from peer_catalog import configured
 
 class SolReader(reader.Reader):
+    pins=study_root/'selected-peers.json'
     peers=configured(os.environ.get('SOLIS_PEERS'))
+    try:
+        selection_pins=configured(pins) if pins.is_file() else []
+    except (OSError,ValueError,RecursionError):
+        selection_pins=[]
     discovery_profile=study_root
     def log_message(self,*args):
         pass
@@ -119,6 +125,23 @@ class SolReader(reader.Reader):
 
     def do_POST(self):
         if not self.allowed(): return
+        if self.path=='/selected-page':
+            if (not self.selection_pins or self.headers.get('Sol-Agent') or self.headers.get('Sol-App')
+                    or self.headers.get_content_type()!='application/json'):
+                return self.send_error(403)
+            try:
+                size=int(self.headers.get('Content-Length',0))
+                if not 0<size<=selected_catalogs.MAX_BYTES+512:
+                    return self.send_error(413)
+                data=json.loads(self.rfile.read(size))
+                if data['authorized'] is not True:
+                    return self.send_error(403)
+                peer,rows=selected_catalogs.unpack(reader.bibliography.encode(data['page']).encode(),
+                                                  self.selection_pins,data['name'])
+                selected_catalogs.update(study_root,peer,rows)
+                return self.reply(200,dict(count=len(rows)))
+            except (ValueError,IndexError,KeyError,TypeError,RecursionError,sqlite3.Error,OSError):
+                return self.reply(400,dict(error='Invalid or conflicting selection. Previous data retained.'))
         if self.path=='/cover': return super().do_POST()
         if self.path=='/study-edit':
             if self.headers.get('Sol-Agent') or self.headers.get_content_type()!='application/json':
