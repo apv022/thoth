@@ -495,8 +495,7 @@ def cli(root, legacy, argv):
         validate(graph, opt.drafts)
         directory.mkdir(mode=0o700)
         study.write(directory / study.NAME, encode(graph))
-        for name in study.ASSETS:
-            study.write(directory / name, (study.HERE / name).read_bytes())
+        study.write_assets(directory)
         result = {"exported": len(graph["topics"])}
     elif opt.command == "verify-online":
         graph = call("state", {})["graph"]

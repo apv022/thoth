@@ -21,6 +21,15 @@ LIMIT = 8 * 1024**2
 ASSETS = ("study.html", "study.css", "study.js", "board.js")
 
 
+def write_assets(directory):
+    for name in ASSETS:
+        write(directory / name, (HERE / name).read_bytes())
+    icon = HERE / "sol/icon.svg"
+    if not icon.is_file():
+        icon = HERE / "icon.svg"  # Staged Sol app
+    write(directory / "icon.svg", icon.read_bytes())
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -436,8 +445,7 @@ def main():
         args.target.mkdir(exist_ok=True, parents=True)
         require(args.target.resolve() != root.resolve(), "use separate output")
         changed = sync(root, args.target, args.drafts)
-        for name in ASSETS:
-            write(args.target / name, (HERE / name).read_bytes())
+        write_assets(args.target)
         print("Updated" if changed else "Corpus unchanged")
     elif args.cmd == "index":
         print(

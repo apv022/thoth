@@ -271,6 +271,8 @@ const path=require('node:path');
       if(mobile)await page.click('#menu-toggle');
       await page.click('#study-link');
       await page.waitForSelector('.grid');
+      assert.equal(await page.locator('link[rel=icon]').getAttribute('href'),'/icon.svg');
+      await page.locator(mobile?'header .thoth-logo':'aside .thoth-logo').evaluate(img=>img.decode());
       if(mobile)await page.click('#toggle');
       await page.fill('#query','ink');
       await page.press('#query','Enter');

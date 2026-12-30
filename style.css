@@ -155,6 +155,7 @@ header .brand{font:600 1.18rem Georgia,serif;color:var(--sun);letter-spacing:-.0
 header .brand img{width:28px;height:28px}
 #masthead,.detail-top,article footer{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
 #masthead{font-size:.7rem;text-transform:uppercase;font-weight:650;letter-spacing:.15em;color:var(--sun);border-bottom:1px solid #393731;padding:.5rem 0 .9rem;margin-bottom:1.6rem}
+#masthead img{display:none}
 #masthead span+span{color:#aea99e}
 #shelf-title,#edition-title{font:normal clamp(2.2rem,4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.04em}
 #filters{background:#1a1a18;border:1px solid #393834;padding:1rem}
@@ -203,6 +204,7 @@ article>div:last-child:not(:nth-child(2)){padding-bottom:.8rem}
 @media(max-width:959px){
   body:has(#reading[hidden]) #menu-toggle{position:absolute;top:max(.65rem,env(safe-area-inset-top));bottom:auto;left:max(1rem,env(safe-area-inset-left));width:44px;height:44px;border-radius:10px;box-shadow:none}
   body:has(#reading[hidden]) #swipe-edge{width:14px}
-  #masthead{padding-left:56px;min-height:52px}
+  #masthead{padding:0 0 1rem 56px;min-height:50px;justify-content:flex-start}
+  #masthead img{display:block}
   #masthead span+span{display:none}
 }

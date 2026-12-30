@@ -2,7 +2,7 @@
 
 [Try the catalog review build](BIBLIOTHECA.md) with a disposable profile, an anonymous web reader and optional signed Nostr discovery. The existing Thoth installation and data identifiers are preserved.
 
-<img src="sol/icon.svg" width="64" height="64" alt="Thoth ibis logo">
+<img src="sol/icon.svg" width="64" height="64" alt="Bibliotheca Solis logo">
 
 A multilingual, offline EPUB and PDF reading room. Install it on a computer running
 [Sol](https://github.com/apv022/sol), browse a source-reviewed collection, search the downloaded
@@ -203,7 +203,7 @@ has working paired-app access. Inspect the book's edition notice and checksum be
 
 ## License
 
-Thoth's application code is licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). The authentic G26 ibis glyph outline is derived from Noto Sans Egyptian Hieroglyphs (SIL OFL 1.1); see [glyph notice and license](sol/ICON-LICENSE.txt). The book texts, scans, translations, source metadata, and any third-party materials retain their own rights and attribution; this software license does not relicense them. The catalog's U.S. public-domain statements do not establish worldwide redistribution rights. Keep the original source and notices attached, and review [publication and rights](PUBLICATION.md) before distributing edition files.
+Thoth's application code is licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). The [Bibliotheca Solis logo](sol/ICON-LICENSE.txt) is an original geometric adaptation of Emblem XXI from *Atalanta Fugiens* (1618). The book texts, scans, translations, source metadata, and any third-party materials retain their own rights and attribution; this software license does not relicense them. The catalog's U.S. public-domain statements do not establish worldwide redistribution rights. Keep the original source and notices attached, and review [publication and rights](PUBLICATION.md) before distributing edition files.
 
 ## Collection selection
 
