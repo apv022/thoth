@@ -246,6 +246,9 @@ def main():
             p.add_argument('--authorized',action='store_true',required=True)
             p.add_argument('file',type=Path)
     p=commands.add_parser('serve')
+    p.add_argument('--public-catalogs',action='store_true',help='Enable direct browser search of official sources')
+    p.add_argument('--local-cache',action='store_true',help='Offer private browser caching with public search')
+    p.add_argument('--sample',action='store_true',help='Include an original CC0 reader test story')
     p.add_argument('--share-selected',action='store_true')
     p.add_argument('--peers',type=Path,help='Explicit trusted browser search origins')
     p.add_argument('--share-node-metadata',action='store_true')
@@ -260,9 +263,15 @@ def main():
         if not args.profile:
             parser.error('Choose an explicit public metadata profile')
         from solis_web import serve
-        return serve(args.profile,args.port,args.share_node_metadata,args.peers,args.share_selected)
-    from install_sol import default_sol
-    profile=args.profile or default_sol()/'appdata/thoth'
+        return serve(args.profile,args.port,args.share_node_metadata,args.peers,args.share_selected,
+                     public=args.public_catalogs,sample=args.sample,local_cache=args.local_cache)
+    profile=args.profile
+    if not profile:
+        try:
+            from install_sol import default_sol
+        except ModuleNotFoundError:
+            parser.error('Specify --profile PATH for offline catalog commands in the web package')
+        profile=default_sol()/'appdata/thoth'
     if args.command in ('select','unselect','selections'):
         import selected_catalogs as selected
         from peer_catalog import configured

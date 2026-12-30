@@ -143,7 +143,7 @@ class Tests(unittest.TestCase):
             '--authorized','--allow-provider','provider.example')
         (self.profile/'catalog.json').write_text('private fixture')
         p=subprocess.Popen([sys.executable,ROOT/'bibliography.py','--profile',self.profile,
-                            'serve','--share-node-metadata','--port','0'],stdout=subprocess.PIPE,text=True)
+                            'serve','--sample','--share-node-metadata','--port','0'],stdout=subprocess.PIPE,text=True)
         try:
             url=p.stdout.readline().strip()
             self.assertTrue(url.startswith('http://127.0.0.1:'))

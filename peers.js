@@ -60,25 +60,39 @@ const PeerSearch=(()=>{
     }
     return row;
   }
-  async function fetchPage(peer,q,signal){
-    const key=JSON.stringify([peer.origin,q]);
-    const cached=cache.get(key);
-    if(cached&&cached.until>Date.now())return cached.page;
-    const response=await fetch(peer.origin+'/v1/search',{method:'POST',body:JSON.stringify({q,limit:32}),
-      credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal});
-    if(!response.ok||!response.headers.get('content-type')?.startsWith('application/json'))throw Error();
+  async function json(response,limit){
+    if(!response.ok||response.headers.get('content-type')?.split(';')[0].trim()!=='application/json'||
+       Number(response.headers.get('content-length'))>limit){
+      await response.body?.cancel();
+      throw Error();
+    }
     const reader=response.body.getReader(), decoder=new TextDecoder('utf-8',{fatal:true});
     let bytes=0,text='';
-    for(;;){
-      const {done,value}=await reader.read();
-      if(done)break;
-      bytes+=value.length;
-      if(bytes>98304){await reader.cancel();throw Error()}
-      text+=decoder.decode(value,{stream:true});
+    try{
+      for(;;){
+        const {done,value}=await reader.read();
+        if(done)break;
+        bytes+=value.length;
+        if(bytes>limit)throw Error();
+        text+=decoder.decode(value,{stream:true});
+      }
+      return JSON.parse(text+decoder.decode());
+    }finally{await reader.cancel().catch(()=>{})}
+  }
+  async function fetchPage(peer,q,signal,number){
+    const key=JSON.stringify([peer.kind,peer.origin,q,number]);
+    const cached=cache.get(key);
+    if(cached&&cached.until>Date.now())return cached.page;
+    let rows;
+    if(peer.kind)rows=await PublicCatalog.lookup(peer,q,signal,number);
+    else{
+      const response=await fetch(peer.origin+'/v1/search',{method:'POST',body:JSON.stringify({q,limit:32}),
+        credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal});
+      const page=await json(response,98304);
+      if(page.schema!=='bibliotheca-search/1'||!Array.isArray(page.records)||page.records.length>32)throw Error();
+      rows=page.records.map(r=>record(r,peer));
     }
-    const page=JSON.parse(text+decoder.decode());
-    if(page.schema!=='bibliotheca-search/1'||!Array.isArray(page.records)||page.records.length>32)throw Error();
-    const rows=page.records.map(r=>record(r,peer));
+    if(signal.aborted)throw Error();
     if(cache.size>=8)cache.delete(cache.keys().next().value);
     const entry={page:rows,until:Date.now()+30000};
     cache.set(key,entry);
@@ -91,12 +105,18 @@ const PeerSearch=(()=>{
       const group=map.get(b.key)||[];
       const prev=group.find(r=>(!r.isbn||!b.isbn||r.isbn===b.isbn)&&(!r.doi||!b.doi||r.doi===b.doi));
       if(prev){
-        if(!prev.sources.includes(b.provider))prev.sources.push(b.provider);
+        const sources=[...new Set([...prev.sources,...b.sources])];
+        // Keep a download paired with the origin and rights of its own record.
+        if(!prev.formats?.length&&prev.access?.kind!=='download'&&(b.formats?.length||b.access?.kind==='download')){
+          const {tags,id,art}=prev;
+          Object.assign(prev,b,{tags,id,art:b.art||art});
+        }
+        prev.sources=sources;
         prev.art||=b.art;
         prev.isbn||=b.isbn;prev.doi||=b.doi;
-        if(!prev.tags.some(([c,t])=>c===b.tags[0][0]&&t===b.tags[0][1]))prev.tags.push(...b.tags);
+        for(const tag of b.tags)if(!prev.tags.some(([c,t])=>c===tag[0]&&t===tag[1]))prev.tags.push(tag);
       }else{
-        group.push({...b,tags:[...b.tags],sources:[b.provider],id:'peer-'+(++sequence)});
+        group.push({...b,tags:[...b.tags],sources:[...b.sources],id:b.id||'peer-'+(++sequence)});
         map.set(b.key,group);
       }
     }
@@ -116,20 +136,31 @@ const PeerSearch=(()=>{
     return {schema:'bibliotheca-selected/1',peer,records};
   }
   function stop(){active?.abort();active=null}
-  function search(peers,q,update){
+  function search(peers,q,update,number=1){
     stop();
-    const controller=active=new AbortController(),pages=[];
-    let pending=peers.length,failed=0;
-    const timer=setTimeout(()=>controller.abort(),3500);
-    peers.forEach(async(peer,i)=>{
-      try{pages[i]=await fetchPage(peer,q,controller.signal)}
-      catch{failed++}
-      if(!--pending)clearTimeout(timer);
-      if(controller===active)update(merge(pages,q),pending,failed,
-        pages.flatMap((page,index)=>page?.length?[snapshot(peers[index],page)]:[]));
-    });
+    const controller=active=new AbortController(),pages=[],errors=[];
+    let next=0,pending=peers.length,failed=0;
+    const timer=setTimeout(()=>controller.abort(),peers.some(peer=>peer.kind)?10000:3500);
+    controller.signal.addEventListener('abort',()=>clearTimeout(timer),{once:true});
+    async function worker(){
+      while(controller===active&&next<peers.length){
+        const i=next++,peer=peers[i];
+        try{
+          if(controller.signal.aborted)throw Error();
+          pages[i]=await fetchPage(peer,q,controller.signal,number);
+        }catch(e){
+          failed++;
+          errors.push(peer.name+(e?.reason?' · '+e.reason:controller.signal.aborted?' · timed out':''));
+        }
+        if(!--pending)clearTimeout(timer);
+        if(controller===active)update(merge(pages,q),pending,failed,
+          pages.flatMap((page,index)=>page?.length&&!peers[index].kind?[snapshot(peers[index],page)]:[]),errors,
+          peers.filter((p,i)=>pages[i]?.more));
+      }
+    }
+    for(let i=0;i<Math.min(4,peers.length);i++)worker();
   }
-  return {search,stop,clear(){stop();cache.clear()}};
+  return {search,stop,json,isbn13,merge,clear(){stop();cache.clear()}};
 })();
 
 // Private per-tab peer transfers. Only paths validated in record() reach this code.
@@ -200,6 +231,7 @@ const PeerAssets=(()=>{
     return entry.data;
   }
   async function draw(el,art){
+    if(art.official)return PublicCatalog.cover(el,art);
     const bitmap=await createImageBitmap(await load(art));
     try{
       if(!el.isConnected||!document.getElementById('peer-covers').checked)return;
@@ -235,9 +267,13 @@ const PeerAssets=(()=>{
     pump();
   });
   function watch(el,art){refs.set(el,art);observer?.observe(el)}
-  function discard(el){waiting.delete(el);refs.delete(el);observer?.unobserve(el)}
+  function discard(el){
+    if(refs.get(el)?.official)PublicCatalog.discard(el);
+    waiting.delete(el);refs.delete(el);observer?.unobserve(el);
+  }
   function clear(){
     observer?.disconnect();waiting.clear();cache.clear();
+    if(typeof PublicCatalog!=='undefined')PublicCatalog.clear();
     for(const c of controllers)c.abort();
   }
   return {watch,discard,clear,download};

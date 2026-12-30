@@ -1,6 +1,6 @@
 # Bibliotheca Solis · Library of the Sun
 
-[Try the catalog review build](BIBLIOTHECA.md) with a disposable profile, an anonymous web reader and optional signed Nostr discovery. The existing Thoth installation and data identifiers are preserved.
+[Run the standalone Bibliotheca Solis frontend](WEB.md) with `python3 solis_web.py`. Choose **Sources** to search provider indexes directly. Use `--local-cache` for optional offline result lookup. See the [Sol and local catalog guide](BIBLIOTHECA.md) and [adapter pipeline](ADAPTERS.md). The existing Thoth installation and data identifiers are preserved.
 
 <img src="sol/icon.svg" width="64" height="64" alt="Bibliotheca Solis logo">
 

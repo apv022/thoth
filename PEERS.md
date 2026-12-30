@@ -1,10 +1,10 @@
 # Discover across independent catalogs
 
-Run `python3 demo_peers.py` from the checkout. Open the printed loopback URL, select **Discover**, check Synthetic East and Synthetic West and submit an empty search. Enable **Show covers** to see original illustrations. Open **Atlas of Distant Suns** or **The Night Meridian** for a direct download of a short, original CC0 text from East or West respectively. Explore Science, then Astronomy or Botany. Filters apply to the returned page. Try **Atlas** to simulate one unavailable peer. Stop the command to close all three loopback servers. The 50 synthetic editions, one duplicate and two peer services are fixtures. No outside catalog, credentials or third-party service are needed.
+For the standalone public site see [Web edition](WEB.md). For the isolated test harness run `python3 demo_peers.py` from the checkout. Open the printed loopback URL, select **Discover**, check Synthetic East and Synthetic West and submit an empty search. Enable **Show covers** to see original illustrations. Open **Atlas of Distant Suns** or **The Night Meridian** for a direct download of a short, original CC0 text from East or West respectively. Explore Science, then Astronomy or Botany. Filters apply to the returned page. Try **Atlas** to simulate one unavailable peer. Stop the command to close all three loopback servers. The 50 synthetic editions, one duplicate and two peer services are fixtures. No outside catalog, credentials or third-party service are needed.
 
 ## Enable a peer deliberately
 
-The default configuration has no remote peers. Supply a JSON file containing one to four distinct, independently reviewed names and origins.
+Custom peers start disabled. The standalone web edition separately offers built-in search APIs. Supply a JSON file containing one to four distinct, independently reviewed names and origins.
 
 ```json
 [{"name":"Example catalog","origin":"https://catalog.example"}]
@@ -14,7 +14,7 @@ This reserved example is not a live service. For hosted mode, run `python3 bibli
 
 Only list operators you trust with reader search terms and whose metadata and access links you may display. Names and addresses in this file are public to users of the corresponding frontend. Use canonical HTTPS DNS origins without credentials, path or query. Explicit loopback test origins of the form http://127.0.0.1:PORT are also supported. Never deploy a test list to a shared frontend. No network address is inferred from a response or signature. The server never fetches peer URLs.
 
-Readers select peers individually. Entering Discover starts with a blank query. Only form submission sends a request. Browser requests reveal the user's IP, Origin, query and normal browser metadata to selected operators, who may log them. No reader history, cookies, referrer, local filters or identity are sent. Changing selection cancels pending requests and clears the cache. Returning to Library restores the local query. The last displayed results remain in the page while browsing. The in-memory response cache holds up to eight peer/query pages for 30 seconds. There is no browser persistence of peer results, durable query history or search database. Existing local shelf, 500-row operator and CC0 indexes, local lazy cover cache and opt-in Nostr catalog exchange stay separate.
+Readers select peers individually. Entering Discover starts with a blank query. Only form submission sends a request. Browser requests reveal the user's IP, Origin, query and normal browser metadata to selected operators, who may log them. No reader history, cookies, referrer, local filters or identity are sent. Changing selection cancels pending requests and clears the cache. Returning to Library restores the local query. The last displayed results remain in the page while browsing. The in-memory response cache holds up to eight peer/query pages for 30 seconds. The standard frontend has no durable query history. Only the personal browser cache can save result metadata after opt-in. Existing local shelf, 500-row operator and CC0 indexes, local lazy cover cache and opt-in Nostr catalog exchange stay separate.
 
 ## Query protocol v1
 
@@ -30,7 +30,7 @@ Return application/json with at most 32 metadata records and 96 KiB of decoded r
 ]}
 ```
 
-Required fields are shown above except access. Use a year or undated, a language code, a short format token and one category and subject per record. DOI and checksum-valid ISBN are optional. Input is treated as text. Counts describe the distinct editions in the returned pages only. A provider can advertise journal, map, book or other bibliographic media without authorizing file access. Results render progressively, sorted by exact identifier or title, title prefix, substring, number of sources and title. Normalized title, author, edition, language, year and format must agree to merge. Conflicting ISBNs or DOIs stay separate. The first configured matching source supplies the edition action. All corroborating names are shown. There is no cross-provider total or persistent link for ephemeral results.
+Required fields are shown above except access. Use a year or undated, a language code, a short format token and one category and subject per record. DOI and checksum-valid ISBN are optional. Input is treated as text. Counts describe the distinct editions in the returned pages only. A provider can advertise journal, map, book or other bibliographic media without authorizing file access. Results render progressively, sorted by exact identifier or title, title prefix, substring, number of sources and title. Normalized title, author, edition, language, year and format must agree to merge. Conflicting ISBNs or DOIs stay separate. The first matching download retains its own source and rights. Otherwise the first configured match supplies the action. All corroborating names are shown. There is no cross-provider total or persistent link for ephemeral results.
 
 Optional access actions use a plain absolute path on the same configured HTTPS origin. Supported kinds are reference, lend and download. Download requires media txt, epub or pdf, a matching extension and a provider rights statement. For example, `{"kind":"download","path":"/open/sky.txt","media":"txt","rights":"Author grants distribution under CC0"}`. A rights statement is a claim. Verify permissions before configuring a source. An action without a digest opens the provider directly after a click. That provider controls delivery, redirects and authentication. The client does not verify files reached through ordinary navigation.
 
@@ -44,7 +44,7 @@ For checked downloads, add both `sha256` and `bytes` to a download action. Only 
 
 The demo uses 24 original synthetic book jackets under samples/covers. Their numbered filenames correspond to the original row positions in demo_peers.records(). We dedicate these original illustrations and the two tiny demonstration texts to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). They are test artwork for fictional editions, never substitutes for historical edition artwork.
 
-Search runs at most four requests per submission with a shared 3.5-second deadline. Redirects, malformed responses and oversized pages fail that peer. Successful peers stay visible. No background retries, harvested endpoints, file proxies or crawling. This is a small custom protocol, not an OPDS compliance claim.
+Peer-only search runs up to four requests with a shared 3.5-second deadline. A mixed web query uses the [standalone deadline](WEB.md#privacy-and-networking). Redirects, malformed responses and oversized pages fail that peer. Successful peers stay visible. No background retries, harvested endpoints, file proxies or crawling. This is a small custom protocol, not an OPDS compliance claim.
 
 ## Signed discovery without automatic connections
 

@@ -20,13 +20,18 @@
 <main id="main">
 <section id="browse">
 <div id="masthead"><img src="/icon.svg" alt="" width="32" height="32"><span>Bibliotheca Solis</span><span>Library of the Sun</span></div>
-<nav id="views" hidden aria-label="Catalog view"><button id="catalog-view" aria-pressed="true">Library</button><button id="index-view" aria-pressed="false">Discover</button></nav>
+<nav id="views" hidden aria-label="Catalog view"><button id="catalog-view" aria-pressed="true">Library</button><button id="index-view" aria-pressed="false">Discover</button><button id="cached-view" aria-pressed="false" hidden>Cached</button></nav>
+<section id="cache-panel" hidden>
+<label><input type="checkbox" id="cache-opt">Keep results for 24 hours</label>
+<span id="cache-note" role="status"></span><button id="clear-cache">Clear cache</button>
+</section>
 <div class="shelf-heading"><h1 id="shelf-title">Catalog</h1><p id="count" role="status">Opening catalog…</p></div>
 <p class="muted" id="shelf-description"></p>
 <section id="peer-options" hidden>
-<p>Selected peers see your query and IP when you submit. Filters stay local.</p>
+<p id="peer-privacy">Selected peers see your query and IP when you submit. Filters stay local.</p>
+<button id="source-picker" aria-expanded="false" aria-controls="peer-list" hidden>Choose sources</button>
 <div id="peer-list"></div>
-<label id="cover-opt" hidden><input type="checkbox" id="peer-covers"> Show covers · peers see visible titles</label>
+<label id="cover-opt" hidden><input type="checkbox" id="peer-covers"> Show covers <span id="cover-notice">· peers see visible titles</span></label>
 </section>
 <details id="selection" hidden>
 <summary>Index a catalog page</summary>
@@ -53,9 +58,15 @@
 <button data-scope="metadata" aria-pressed="false">Records</button>
 <button data-scope="recent" aria-pressed="false">Recent</button>
 </nav>
-<div id="peer-status" role="status" hidden></div>
+<nav id="access-tabs" aria-label="Provider access" hidden>
+<button data-access="downloads" aria-pressed="true">Downloads <span></span></button>
+<button data-access="references" aria-pressed="false">References <span></span></button>
+<button data-access="loans" aria-pressed="false">Borrow <span></span></button>
+</nav>
+<div class="query-state"><div id="peer-status" role="status" hidden></div><button id="cancel-query" hidden>Stop search</button></div>
+<section id="start-search" hidden aria-label="Suggested searches"></section>
 <nav id="shortcuts" hidden aria-label="Browse subjects"></nav>
-<div id="list"></div><button id="more" hidden>Show more</button>
+<div id="list"></div><button id="more" hidden>Show more</button><button id="next-page" hidden>More from sources</button>
 <details id="coverage"><summary>Source coverage</summary><p>Supported formats describe metadata imports. No live collection access is implied.</p><dl></dl></details>
 </section>
 <dialog id="edition-dialog" aria-labelledby="edition-title">

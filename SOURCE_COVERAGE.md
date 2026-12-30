@@ -1,6 +1,26 @@
 # Catalog sources
 
-This inventory covers the requested historical Anna’s Archive source families. Inclusion records reported provenance only. It does not establish current holdings, permission, completeness or a connection to that service. Bibliotheca Solis searches records supplied to the local profile. None of these adapters sends a query, follows links, reads book files or contacts a provider.
+The historical inventory below records reported Anna’s Archive source families. A name in the inventory does not establish current service coverage, redistribution rights or reachability. The [web frontend](WEB.md) has separate live adapters. Local snapshots are optional.
+
+## Browser interfaces
+
+| Source | Live route and scope | File availability |
+| --- | --- | --- |
+| [Internet Archive](https://archive.org/developers/search.html) | Advanced Search for open text items, then [item metadata](https://archive.org/developers/md-read.html) on opening | Listed PDF, EPUB and TXT where access and license checks pass |
+| [Zenodo](https://developers.zenodo.org/#records) | Guest search of published open works, [metadata and license policy](https://about.zenodo.org/policies/) | Same-record PDF, EPUB or TXT with an accepted open license |
+| [Open Library](https://openlibrary.org/dev/docs/api/search) | Work facts, [direct cover images](https://openlibrary.org/dev/docs/api/covers) and borrowing flags | Reference or lending information |
+| [DOAJ](https://doaj.org/api/v4/docs) | Article search, [CC0 metadata](https://doaj.org/terms/) | Article reference |
+| [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/) | Public bibliographic works queries | DOI reference |
+| [OpenAlex](https://help.openalex.org/api/authentication/) | First public results page, subject to the shared keyless IP quota | Work reference |
+| [HathiTrust](https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/bibliographic-api/) | Single identifier lookup, pd and full view only | Holding reference |
+| [e-rara](https://www.e-rara.ch/wiki/apiinfo) | One local citation and IIIF thumbnail for the featured 1617 edition | PDF link published by the holding institution. No collection search |
+| Operator endpoints | Up to four reviewed origins in [the v1 protocol](ADAPTERS.md) | Per-record provider offer |
+
+Internet Archive and Zenodo are checked initially. The others require selection. Check the UI for unavailable sources. The app never claims full provider counts. A listing can change between search and navigation. The metadata license does not grant rights to a book, cover or file.
+
+FMHY’s public reading directory lists Z-Library and Library Genesis alongside other reading tools and public-domain resources. It is a directory. No verified reusable search endpoint was identified there for either service. Its listings do not register providers. An independent catalog operator can expose its own records through the same versioned protocol.
+
+[Open Library’s official bulk metadata page](https://openlibrary.org/developers/dumps) also lists torrent distribution. That is an operator transport option, outside normal browser search. This app does not ingest those dumps or participate in swarms.
 
 ## Try an operator snapshot
 
@@ -19,7 +39,7 @@ Open the printed loopback address and search for Sparrow. Select the cover or ti
 
 Only use metadata you may index. The operator label is supplied locally and does not verify identity. Confirm provenance and permissions out of band. The hosted mode excludes all node records unless explicitly started with `--share-node-metadata`, which exposes **every node record in the selected profile**. Use a dedicated public profile and verify display and redistribution rights first.
 
-## Source coverage
+## Historical inventory and offline parsers
 
 | Reported family | Registry key | Supported metadata or alternative |
 | --- | --- | --- |
@@ -29,7 +49,7 @@ Only use metadata you may index. The operator label is supplied locally and does
 | Sci-Hub | sci-hub | Unsupported. Use Crossref and authorized institutional metadata. |
 | Z-Library | z-library | Unsupported. Use Open Library or publisher snapshots. |
 | Z-Library Chinese collection | z-library-chinese | Unsupported. Use authorized multilingual catalogs. |
-| Internet Archive and controlled digital lending | ia | Open text metadata subset only. No lending records or access. |
+| Internet Archive and controlled digital lending | ia | Open text metadata subset. No controlled digital lending integration. |
 | DuXiu and Chaoxing | duxiu-chaoxing | Unsupported. Use authorized library records with original titles and aliases. |
 | Direct uploads | direct-uploads | No file uploads. Operators may provide authorized node metadata. |
 | MagzDB | magzdb | Unsupported. Use publisher periodical records or Crossref. |
@@ -44,7 +64,7 @@ Only use metadata you may index. The operator label is supplied locally and does
 
 ## Accepted inputs
 
-Replace `node` and the filename in the example with the corresponding provider key and an already authorized small local response. These are **offline parsers**, with no API keys, requests, pagination or bulk collection. Observe each provider’s current terms, attribution rules and rate limits when obtaining permitted snapshots independently. Provider formats are tested against synthetic examples only.
+Replace `node` and the filename in the example with the corresponding provider key and an already authorized small local response. These are **offline parsers**, with no API keys, requests, pagination or bulk collection. Observe each provider’s current terms, attribution rules and rate limits when obtaining permitted snapshots independently. These parsers use synthetic regression fixtures. The web adapters above are separate.
 
 * **node** uses `bibliotheca-solis/node/1` and a records array. Supply title, author, edition, language, date, format and a public HTTPS bibliographic citation without credentials, query or fragment. Use the [edition contract](BIBLIOTHECA.md) for optional aliases, ISBN and DOI. Availability may be unknown (default), open or authorized. These are claims about external access, never local readability. A citation alone never creates a file action. Keep tokens, private notes and personal data out of metadata.
 * **openlibrary** accepts [Search API](https://openlibrary.org/dev/docs/api/search) docs with a work key, title and optional author_name and first_publish_year. An aggregate work does not assert the language or rights of a particular edition.

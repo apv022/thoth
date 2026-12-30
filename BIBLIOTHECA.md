@@ -2,12 +2,13 @@
 
 This review build evolves Thoth in place. The installed ID, executable, routes, action names, appdata and localStorage keys stay compatible. The [Bibliotheca Solis mark](sol/icon.svg) uses the geometry of Lapis Philosophorum. The catalog covers your local books and a limited cache of imported open records. A result does not imply that a digital file exists or that its text or artwork can be redistributed.
 
-Try [Discover across independent catalogs](PEERS.md) with `python3 demo_peers.py`. Remote search stays off unless peers are configured and selected. Use **Show covers** for opt-in viewport artwork and edition details for the provider or fallback status.
-To save only the provider pages you need, follow the [selective offline indexing guide](PEERS.md#index-only-the-provider-pages-you-use).
+## Search live catalogs
 
-For authorized operator snapshots, offline provider formats and unsupported sources, see [Catalog sources](SOURCE_COVERAGE.md).
+Run `python3 solis_web.py` and open the printed address. The [web guide](WEB.md) covers real-provider search, direct file links, the personal metadata cache and a portable ZIP for a dedicated domain. Only selected sources receive a submitted query. No relay or account is required.
 
-## Try it without a Sol installation
+For custom endpoints see [the adapter guide](ADAPTERS.md) and [source coverage](SOURCE_COVERAGE.md). The optional `python3 demo_peers.py` command in the repository runs a separate synthetic regression demo. Follow the [selective indexing guide](PEERS.md#index-only-the-provider-pages-you-use) to keep operator-selected metadata pages.
+
+## Explore a disposable profile
 
 From the checkout, with Python 3.11+ and SQLite FTS5, run these commands in one shell.
 
@@ -16,12 +17,12 @@ demo="$(mktemp -d)"
 python3 bibliography.py --profile "$demo" import samples/open-catalog.json
 python3 bibliography.py --profile "$demo" import samples/open-catalog.json
 python3 bibliography.py --profile "$demo" search Japji
-python3 bibliography.py --profile "$demo" serve
+python3 bibliography.py --profile "$demo" serve --sample
 ```
 
 The two imports add two records and then zero. Visit the printed loopback address in a browser. Search **ਜਪੁਜੀ**, **Japji**, **Nanak Jap** or **First Impressions**. Select the title for details and copy the address to link to an edition. Select a readable cover in Read now to open the original two-section CC0 reading sample. Advance to the second section and return via Recent. No account, key, extension, CDN or relay is required.
 
-The hosted reader builds a disposable sample in a temporary directory. Its HTTP allowlist serves the shared UI, sample chapters, open metadata and sample passage search. It cannot serve arbitrary files, private libraries, setup, cover edits or study actions. The public profile must contain only reviewed public metadata. Each client keeps progress in its own browser. A hosted reader needs a connection to its host. The server can see queries and client IPs. The built-in handler omits access logs. For a future internet deployment, use a dedicated origin, TLS reverse proxy, request and concurrency limits, and a logging policy. The included loopback service is for evaluation.
+The `--sample` flag includes the original test story and two in-memory chapters. Omit it for metadata alone. Add `--public-catalogs` to offer a separate direct search view. The profile must contain only reviewed public metadata. Profile searches go to the selected server, which omits access logs. Live Discover queries go directly to providers. Each client keeps reading progress in its own browser.
 
 ## Sol mode
 
