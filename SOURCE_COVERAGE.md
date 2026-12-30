@@ -1,0 +1,59 @@
+# Catalog sources
+
+This inventory covers the requested historical Anna’s Archive source families. Inclusion records reported provenance only. It does not establish current holdings, permission, completeness or a connection to that service. Bibliotheca Solis searches records supplied to the local profile. None of these adapters sends a query, follows links, reads book files or contacts a provider.
+
+## Try an operator snapshot
+
+The synthetic [sample](samples/node.json) is reusable for local testing. These commands create a disposable profile. The second import adds zero records.
+
+```sh
+profile="$(mktemp -d)"
+python3 bibliography.py sources
+python3 bibliography.py --profile "$profile" index node samples/node.json --operator demo --authorized
+python3 bibliography.py --profile "$profile" index node samples/node.json --operator demo --authorized
+python3 bibliography.py --profile "$profile" search Sparrow
+python3 bibliography.py --profile "$profile" serve --share-node-metadata
+```
+
+Open the printed loopback address and search for Sparrow. Select the cover or title to see the operator, citation, availability claim and rights. No book is needed. For source-installed Sol, use the intended appdata profile instead. Reload the catalog after indexing. Node records participate in Sol search and edition details but never enter its reader file allowlist.
+
+Only use metadata you may index. The operator label is supplied locally and does not verify identity. Confirm provenance and permissions out of band. The hosted mode excludes all node records unless explicitly started with `--share-node-metadata`, which exposes **every node record in the selected profile**. Use a dedicated public profile and verify display and redistribution rights first.
+
+## Source coverage
+
+| Reported family | Registry key | Supported metadata or alternative |
+| --- | --- | --- |
+| Library Genesis Russian fork | libgen-rs | Unsupported. Use authorized library catalogs or Open Library. |
+| Library Genesis second fork | libgen-li | Unsupported. Use authorized edition snapshots. |
+| LibGen scientific journal collections | sci-mag | Unsupported. Use Crossref DOI records. |
+| Sci-Hub | sci-hub | Unsupported. Use Crossref and authorized institutional metadata. |
+| Z-Library | z-library | Unsupported. Use Open Library or publisher snapshots. |
+| Z-Library Chinese collection | z-library-chinese | Unsupported. Use authorized multilingual catalogs. |
+| Internet Archive and controlled digital lending | ia | Open text metadata subset only. No lending records or access. |
+| DuXiu and Chaoxing | duxiu-chaoxing | Unsupported. Use authorized library records with original titles and aliases. |
+| Direct uploads | direct-uploads | No file uploads. Operators may provide authorized node metadata. |
+| MagzDB | magzdb | Unsupported. Use publisher periodical records or Crossref. |
+| Nexus and STC | nexus-stc | Unsupported. Use DOI records or authorized institutional catalogs. |
+| HathiTrust | hathitrust | HathiFiles public-domain full-view holdings metadata subset. |
+| Open Library | openlibrary | Work-level search metadata. No inferred edition ISBN or access. |
+| WorldCat and OCLC | oclc | Disabled. Requires [OCLC authorization](https://www.oclc.org/developer/api/oclc-apis/worldcat-search-api.en.html) and applicable reuse rights. |
+| Google Books | google-books | Disabled. No API credentials or blanket storage rights assumed. Review [Books terms](https://developers.google.com/books/terms) and [branding](https://developers.google.com/books/branding) before any integration. |
+| Unspecified metadata providers | other-metadata | Unsupported by default. Use independently authorized node records only. |
+| Additional scholarly alternative | crossref | Selected bibliographic facts from works responses. No abstracts or full text. |
+| Independent catalogs | node | Operator-provided bibliographic snapshots. No service subscription or reader identity required. |
+
+## Accepted inputs
+
+Replace `node` and the filename in the example with the corresponding provider key and an already authorized small local response. These are **offline parsers**, with no API keys, requests, pagination or bulk collection. Observe each provider’s current terms, attribution rules and rate limits when obtaining permitted snapshots independently. Provider formats are tested against synthetic examples only.
+
+* **node** uses `bibliotheca-solis/node/1` and a records array. Supply title, author, edition, language, date, format and a public HTTPS bibliographic citation without credentials, query or fragment. Use the [edition contract](BIBLIOTHECA.md) for optional aliases, ISBN and DOI. Availability may be unknown (default), open or authorized. These are claims about external access, never local readability. No source link is activated for node-index records. Keep file URLs, tokens, private notes and personal data out of metadata.
+* **openlibrary** accepts [Search API](https://openlibrary.org/dev/docs/api/search) docs with a work key, title and optional author_name and first_publish_year. An aggregate work does not assert the language or rights of a particular edition.
+* **ia** accepts [Advanced Search](https://archive.org/advancedsearch.php) response.docs. Require identifier, title, texts mediatype, explicit false access-restricted-item and a Creative Commons public domain mark, CC0 1.0, BY 4.0 or BY-SA 4.0 license URL. Missing proof rejects the batch. Rights labels are unverified provider claims.
+* **hathitrust** accepts headerless [HathiFiles](https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/hathifiles/) TSV extracts with access allow, rights pd and numeric bibliographic key. Repeated holdings of one bibliographic record collapse. Verify jurisdiction separately.
+* **crossref** accepts [REST works](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) message.items with DOI and title. It uses first author and issued year where available. [Metadata licensing](https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information) does not grant rights to articles.
+
+## Limits and backup
+
+Each snapshot is limited to 4 MiB and 500 rows. Each profile has a separate 500-record node index in node-index.sqlite3 and a 500-record public CC0 sidecar. Neither cap describes the local reading library. Imports are atomic and additive. Matching identifiers and fingerprints use the existing edition checks. The first record retains its attribution and availability on duplicate import. Conflicting identity fields abort the batch. Separate catalogs can still describe the same work. This is not a global union catalog.
+
+Keep original authorized snapshots, operator names and provider keys for offline replay into a fresh profile. Rebuild in a new profile for corrections or withdrawals. No background sync runs. The public export and Nostr signing paths read only the CC0 database. Node permissions never convert into a CC0 declaration. No metadata licenses confer file or artwork rights.

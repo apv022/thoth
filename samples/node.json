@@ -1,0 +1,13 @@
+{
+  "schema": "bibliotheca-solis/node/1",
+  "records": [{
+    "title": "The Sparrow Observatory",
+    "author": "Sample Author",
+    "edition": "Synthetic test edition",
+    "language": "en",
+    "date": "2026",
+    "format": "print",
+    "availability": "authorized",
+    "source": "https://example.org/catalog/sparrow"
+  }]
+}

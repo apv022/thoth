@@ -35,6 +35,17 @@ const [url,mode]=process.argv.slice(2);
       assert.ok(jacket.width>=80&&jacket.width<160&&Math.abs(jacket.height-jacket.width*1.5)<2);
       assert.ok(await page.locator('#list button').evaluateAll(items=>items.every(b=>b.offsetHeight>=44)));
       await shot('catalog');
+      if(mode==='sol'){
+        await q.fill('Sparrow');
+        await press(button('The Sparrow Observatory'));
+        await page.locator('#edition-dialog[open]').waitFor();
+        assert.match(await page.locator('#edition-facts').textContent(),/Operator reports authorized external access/);
+        assert.equal(await page.locator('#edition-read').isVisible(),false);
+        assert.equal(await page.locator('#edition-facts a').count(),0);
+        await shot('node');
+        await press(button('Close edition details'));
+        await q.fill('');
+      }
       await press(button('Records'));
       await press(page.locator('#filter-toggle'));
       await page.locator('#language').selectOption('pa');

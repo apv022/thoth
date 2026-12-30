@@ -53,10 +53,11 @@ class Reader(BaseHTTPRequestHandler):
 
     hosted = False
     discovery_profile = None
+    include_nodes = True
 
     def discovery(self, query):
         try:
-            rows = bibliography.search(self.discovery_profile or base, query[:128])
+            rows = bibliography.search(self.discovery_profile or base, query[:128], include_nodes=self.include_nodes)
         except (OSError,sqlite3.Error):
             return self.send_error(503)
         raw=json.dumps(dict(hosted=self.hosted,records=rows),ensure_ascii=False).encode()

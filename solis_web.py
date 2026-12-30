@@ -35,7 +35,7 @@ def sample(root):
     (root/'catalog.json').write_text(json.dumps([record]))
 
 
-def serve(profile,port):
+def serve(profile,port,share_nodes=False):
     import fetch
     profile=profile.resolve()
     os.chdir(Path(__file__).resolve().parent)
@@ -47,6 +47,7 @@ def serve(profile,port):
         import reader
         class Public(reader.Reader):
             hosted=True
+            include_nodes=share_nodes
             discovery_profile=profile
 
             def log_message(self,*args):

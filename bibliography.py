@@ -57,6 +57,13 @@ def isbn13(value):
 def normalize(raw):
     if not isinstance(raw,dict) or set(raw)-FIELDS or raw.get('metadata_license')!='CC0-1.0':
         raise ValueError('Only the CC0 metadata schema is accepted')
+    return edition(raw)
+
+
+def edition(raw):
+    # Shared field checks. Nostr and the portable public catalog always use normalize.
+    if not isinstance(raw,dict) or set(raw)-FIELDS:
+        raise ValueError('Unexpected edition fields')
     row={k:text(v) for k,v in raw.items() if k!='aliases'}
     aliases=raw.get('aliases',[])
     if not isinstance(aliases,list) or len(aliases)>10:
@@ -92,9 +99,9 @@ def identity(row):
     return hashlib.sha256(encode(key).encode()).hexdigest()
 
 
-def connect(profile):
+def connect(profile, *, nodes=False):
     profile.mkdir(mode=0o700,parents=True,exist_ok=True)
-    db=sqlite3.connect(profile/'bibliotheca.sqlite3')
+    db=sqlite3.connect(profile/('node-index.sqlite3' if nodes else 'bibliotheca.sqlite3'))
     db.executescript('''
       CREATE TABLE IF NOT EXISTS editions(id TEXT PRIMARY KEY, isbn TEXT UNIQUE, doi TEXT UNIQUE,
           fingerprint TEXT UNIQUE, record TEXT, event TEXT);
@@ -157,10 +164,18 @@ def backup(db):
     return encode(dict(schema=SCHEMA,records=rows)).encode()
 
 
-def search(profile,query=''):
-    if not (profile/'bibliotheca.sqlite3').is_file():
+def search(profile,query='', *, include_nodes=False):
+    rows=_search(profile,query,False)
+    if include_nodes:
+        rows.extend(_search(profile,query,True))
+    return rows
+
+
+def _search(profile,query,nodes):
+    prefix='node-' if nodes else 'bib-'
+    if not (profile/('node-index.sqlite3' if nodes else 'bibliotheca.sqlite3')).is_file():
         return []
-    with closing(connect(profile)) as db:
+    with closing(connect(profile,nodes=nodes)) as db:
         if query:
             terms=''.join(c if unicodedata.category(c)[0] in 'LNM' else ' ' for c in unicodedata.normalize('NFC',query)).split()
             if not terms:
@@ -171,13 +186,15 @@ def search(profile,query=''):
                     match='"'+isbn13(query)+'"'
                 except ValueError:
                     pass
-            return ['bib-'+i for (i,) in db.execute(
+            return [prefix+i for (i,) in db.execute(
                 'SELECT id FROM lookup WHERE lookup MATCH ? ORDER BY rank',(match,))]
         rows=[]
         for key,raw,proof in db.execute('SELECT id,record,event FROM editions ORDER BY id'):
             row=json.loads(raw)
-            row.update(id='bib-'+key,metadataOnly=True,tags=[['Open catalog','CC0 metadata']],
+            row.update(id=prefix+key,metadataOnly=True,tags=[['Open catalog','CC0 metadata']],
                        parts=[],rights='Metadata only. No file or artwork rights granted.')
+            if nodes:
+                row['tags']=[['Node catalogs',row['operator']]]
             if proof:
                 event=json.loads(proof)
                 row.update(signer=event['pubkey'],eventId=event['id'])
@@ -202,19 +219,36 @@ def main():
         else:
             p.add_argument('--trust',action='append',required=True)
             p.add_argument('--send-search',help='Opt in to sending this search to NIP-50 relays')
+    commands.add_parser('sources')
+    p=commands.add_parser('index')
+    p.add_argument('provider')
+    p.add_argument('file',type=Path)
+    p.add_argument('--operator',required=True)
+    p.add_argument('--authorized',required=True,action='store_true')
     p=commands.add_parser('serve')
+    p.add_argument('--share-node-metadata',action='store_true')
     p.add_argument('--port',type=int,default=8788)
     args=parser.parse_args()
+    if args.command=='sources':
+        from catalog_sources import REGISTRY
+        for source,status in REGISTRY.items():
+            print(source,status,sep='\t')
+        return
     if args.command=='serve':
         if not args.profile:
             parser.error('Choose an explicit public metadata profile')
         from solis_web import serve
-        return serve(args.profile,args.port)
+        return serve(args.profile,args.port,args.share_node_metadata)
     from install_sol import default_sol
     profile=args.profile or default_sol()/'appdata/thoth'
+    if args.command=='index':
+        from catalog_sources import ingest
+        with args.file.open('rb') as f:
+            print(ingest(profile,args.provider,args.operator,f.read(MAX_BYTES+1)),'new node records')
+        return
     if args.command=='search':
-        ids=set(search(profile,args.query)) if args.query else None
-        for row in search(profile):
+        ids=set(search(profile,args.query,include_nodes=True)) if args.query else None
+        for row in search(profile,include_nodes=True):
             if ids is None or row['id'] in ids:
                 print(row['id'],row['title'],row['author'],row['source'])
         return

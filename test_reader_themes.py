@@ -224,6 +224,11 @@ def check():
                     from contextlib import closing
                     with closing(bibliography.connect(folder/'private')) as db:
                         assert bibliography.load(db,(root/'samples/open-catalog.json').read_bytes())==2
+                    import catalog_sources
+                    assert catalog_sources.ingest(folder/'private','node','example',(root/'samples/node.json').read_bytes())==1
+                    node=json.loads(request('/_sol/actions/thoth.search',body=b'{"query":"Sparrow"}')[2])['results'][0]
+                    assert node['metadataOnly'] and node['id'].startswith('node-')
+                    assert request('/file/'+node['id'])[0]==404
                     assert request('/discovery',False)[0]==403
                     hit=json.loads(request('/_sol/actions/thoth.search',body=b'{"query":"Japji"}')[2])
                     assert hit['total']==1 and hit['results'][0]['metadataOnly']

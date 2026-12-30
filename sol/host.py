@@ -33,13 +33,13 @@ def action(name, args):
     books = dict(reader.catalog)
     indexed=set()
     if name in ('thoth.search','thoth.edition','thoth.cite'):
-        records=reader.bibliography.search(study_root)
+        records=reader.bibliography.search(study_root,include_nodes=True)
         for b in records:
             books.setdefault(b['id'],b)
     if name == 'thoth.search':
         q = args.get('query','').strip()[:128]
         if q and records:
-            indexed=set(reader.bibliography.search(study_root,q))
+            indexed=set(reader.bibliography.search(study_root,q,include_nodes=True))
         hits = reader.search(q) if args.get('full') and q else {}
         offset = max(0,int(args.get('offset',0)))
         results = []

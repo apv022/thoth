@@ -32,13 +32,15 @@ function describe(b){
     ['Edition',b.edition],['Published',b.date==='undated'?'Date unknown':b.date],
     ['Language',languageName(b.language)],['Format',b.format==='work'?'Work record':b.format.toUpperCase()],
     ['ISBN',b.isbn],['DOI',b.doi],['Also indexed as',b.aliases?.join(' · ')],
+    ['Catalog operator',b.operator||b.record?.operator],['Metadata provider',b.provider||b.record?.provider],
+    ['External availability',b.availability||b.record?.availability],
     ['Matched record',b.record?.source],['Metadata',b.metadata_license||b.record?.metadata_license],['File & artwork',b.rights],
     ['Source',b.source||'Local edition'],['Provenance',b.signer?'Signature verified on import · Claims supplied by the signer':b.metadataOnly?'Imported record · Publisher unverified':'Local catalog'],
     ['Signer',b.signer],['Event',b.eventId],['SHA-256',b.sha256]
   ]){
     if(!value)continue;
     const entry=node('dd',value);
-    if(label==='Source'&&/^https:\/\//.test(value)){
+    if(label==='Source'&&!b.operator&&/^https:\/\//.test(value)){
       const a=node('a',value);a.href=value;a.target='_blank';a.rel='noopener noreferrer';
       entry.replaceChildren(a);
     }
