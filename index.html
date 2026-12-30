@@ -20,15 +20,21 @@
 <main id="main">
 <section id="browse">
 <div id="masthead"><img src="/icon.svg" alt="" width="32" height="32"><span>Bibliotheca Solis</span><span>Library of the Sun</span></div>
+<nav id="views" hidden aria-label="Catalog view"><button id="catalog-view" aria-pressed="true">Library</button><button id="index-view" aria-pressed="false">Discover</button></nav>
 <div class="shelf-heading"><h1 id="shelf-title">Catalog</h1><p id="count" role="status">Opening catalog…</p></div>
 <p class="muted" id="shelf-description"></p>
+<section id="peer-options" hidden>
+<p>Selected peers see your query and IP when you submit. Filters stay local.</p>
+<div id="peer-list"></div>
+</section>
 <form id="filters">
 <input type="search" id="query" aria-label="Search" placeholder="Title, author, ISBN or DOI" maxlength="128">
 <button type="submit" aria-label="Search" title="Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
 <button type="button" id="filter-toggle" aria-controls="facets" aria-expanded="false">Filters</button>
 <div id="facets" hidden>
 <label><input type="checkbox" id="full"> Inside books</label>
-<select id="category" aria-label="Category"></select><select id="tradition" aria-label="Tradition"></select><select id="language" aria-label="Language"></select><select id="format" aria-label="Format"></select>
+<select id="category" aria-label="Category"></select><select id="tradition" aria-label="Subject"></select><select id="language" aria-label="Language"></select><select id="format" aria-label="Format"></select>
+<select id="provider" aria-label="Source"></select><select id="year" aria-label="Publication year"></select>
 <button type="reset">Clear</button>
 </div></form>
 <nav id="scope" aria-label="Availability">
@@ -37,7 +43,10 @@
 <button data-scope="metadata" aria-pressed="false">Records</button>
 <button data-scope="recent" aria-pressed="false">Recent</button>
 </nav>
+<div id="peer-status" role="status" hidden></div>
+<nav id="shortcuts" hidden aria-label="Browse subjects"></nav>
 <div id="list"></div><button id="more" hidden>Show more</button>
+<details id="coverage"><summary>Source coverage</summary><p>Supported formats describe metadata imports. No live collection access is implied.</p><dl></dl></details>
 </section>
 <dialog id="edition-dialog" aria-labelledby="edition-title">
 <div class="detail-top"><span id="edition-status"></span><button id="edition-close" aria-label="Close edition details">×</button></div>
@@ -79,5 +88,6 @@
 <div id="frame"></div>
 </section>
 </main>
+<script src="/peers.js"></script>
 <script src="/app.js"></script>
 </html>
