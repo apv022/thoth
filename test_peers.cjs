@@ -47,9 +47,13 @@ const path=require('node:path');
         await press('#catalog-view');
         assert.equal(await q.inputValue(),'private query');
         await q.fill('');
-        await page.locator('#list article').first().waitFor();
+        // Wait for the restored local jackets before closing the paired view.
+        for(const id of ['epub','pdf'])await page.locator('#list .illustrated[data-edition="'+id+'"]').waitFor();
+        await page.locator('#list .jacket[data-edition="plain"] img').waitFor({state:'detached'});
+        await count(3);
+        await shot('restored');
         assert.deepEqual(errors,[]);
-        console.log(name,'paired CSP denied external query, Library restored');
+        console.log(name,'paired CSP denied external query, Library and local EPUB, PDF and fallback covers restored');
         await page.close();
         continue;
       }
