@@ -57,6 +57,26 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.ingest('hathitrust',responses['hathitrust'].replace(b'allow',b'deny'))
 
+    def test_authorized_provider(self):
+        raw=(ROOT/'samples/provider.json').read_bytes()
+        with self.assertRaises(ValueError):
+            src.ingest(self.profile,'node','example',raw)
+        allowed=['provider.example']
+        for url in ['http://provider.example/a.txt','https://provider.example.evil.test/a.txt',
+                    'https://provider.example@other.example/a.txt','https://provider.example/../a.txt',
+                    'https://provider.example/a.txt?token=secret','https://provider.example/a.pdf']:
+            with self.assertRaises(ValueError):
+                src.ingest(self.profile,'node','example',
+                           raw.replace(b'https://provider.example/books/sparrow.txt',url.encode()),allowed)
+        for original,replacement in [(b'authorized',b'unknown'),(b'Original CC0 test text',b''),
+                                     (b'"download"',b'"unknown"')]:
+            with self.assertRaises(ValueError):
+                src.ingest(self.profile,'node','example',raw.replace(original,replacement),allowed)
+        self.assertEqual(src.ingest(self.profile,'node','example',raw,allowed),3)
+        self.assertEqual(bib.search(self.profile),[])
+        self.assertEqual({r['access']['kind'] for r in bib.search(self.profile,include_nodes=True)},
+                         {'lend','reference','download'})
+
     def test_atomic_rejection(self):
         data=json.loads(SAMPLE.read_bytes())
         row=data['records'][0]

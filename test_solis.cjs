@@ -19,6 +19,12 @@ const [url,mode]=process.argv.slice(2);
       const press=locator=>mobile?locator.tap():locator.click();
       const button=name=>page.getByRole('button',{name,exact:true});
       const q=page.locator('#query');
+      const visits=[];
+      const body='The sparrow watched the sun rise. Original CC0 test text.';
+      await page.context().route('https://provider.example/**',async route=>{
+        visits.push([route.request().url(),route.request().headers().referer]);
+        await route.fulfill({contentType:'text/plain',body});
+      });
       await page.goto(url);
       await button('Pride and Prejudice').waitFor();
       const mark=page.locator(mobile?'#masthead img':'.brand img');
@@ -35,17 +41,37 @@ const [url,mode]=process.argv.slice(2);
       assert.ok(jacket.width>=80&&jacket.width<160&&Math.abs(jacket.height-jacket.width*1.5)<2);
       assert.ok(await page.locator('#list button').evaluateAll(items=>items.every(b=>b.offsetHeight>=44)));
       await shot('catalog');
-      if(mode==='sol'){
-        await q.fill('Sparrow');
-        await press(button('The Sparrow Observatory'));
+      for(const [bird,label,path] of [
+        ['Sparrow','Download TXT','books/sparrow.txt'],
+        ['Wren','Check borrowing options','loans/wren'],
+        ['Finch','View provider record','catalog/finch']
+      ]){
+        await q.fill(bird);
+        await press(button('The '+bird+' Observatory'));
         await page.locator('#edition-dialog[open]').waitFor();
-        assert.match(await page.locator('#edition-facts').textContent(),/Operator reports authorized external access/);
+        const link=page.locator('#edition-external a');
+        assert.equal(await link.textContent(),label);
+        assert.equal(await link.getAttribute('href'),'https://provider.example/'+path);
         assert.equal(await page.locator('#edition-read').isVisible(),false);
         assert.equal(await page.locator('#edition-facts a').count(),0);
-        await shot('node');
+        if(bird==='Sparrow'){
+          assert.match(await page.locator('#edition-facts').textContent(),/Operator reports authorized external access/);
+          assert.deepEqual(visits,[]);
+          await page.waitForTimeout(350); // Let the browser's touch highlight fade.
+          await shot('node');
+        }
+        const [provider]=await Promise.all([page.waitForEvent('popup'),press(link)]);
+        await provider.waitForLoadState();
+        assert.equal(provider.url(),'https://provider.example/'+path);
+        assert.equal(await provider.evaluate(()=>window.opener===null),true);
+        if(bird==='Sparrow')assert.equal(await provider.locator('body').innerText(),body);
+        await provider.close();
+        assert.deepEqual(visits.pop(),['https://provider.example/'+path,undefined]);
+        assert.deepEqual(visits,[]);
         await press(button('Close edition details'));
         await q.fill('');
       }
+      console.log(mode,mobile?'touch':'desktop','provider text, loan and reference links opened directly without referrer');
       await press(button('Records'));
       await press(page.locator('#filter-toggle'));
       await page.locator('#language').selectOption('pa');
@@ -63,6 +89,7 @@ const [url,mode]=process.argv.slice(2);
       assert.ok((await page.locator('#edition-facts').textContent()).includes('CC0-1.0'));
       assert.equal(await page.locator('#edition-read').isVisible(),false);
       assert.equal(await page.locator('#edition-facts a').getAttribute('href'),'https://www.wikidata.org/wiki/Q972330');
+      assert.equal(await page.locator('#edition-external a').count(),0);
       await shot('detail');
       await press(button('Close edition details'));
       await press(button('Read now'));

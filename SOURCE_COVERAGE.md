@@ -46,11 +46,33 @@ Only use metadata you may index. The operator label is supplied locally and does
 
 Replace `node` and the filename in the example with the corresponding provider key and an already authorized small local response. These are **offline parsers**, with no API keys, requests, pagination or bulk collection. Observe each provider’s current terms, attribution rules and rate limits when obtaining permitted snapshots independently. Provider formats are tested against synthetic examples only.
 
-* **node** uses `bibliotheca-solis/node/1` and a records array. Supply title, author, edition, language, date, format and a public HTTPS bibliographic citation without credentials, query or fragment. Use the [edition contract](BIBLIOTHECA.md) for optional aliases, ISBN and DOI. Availability may be unknown (default), open or authorized. These are claims about external access, never local readability. No source link is activated for node-index records. Keep file URLs, tokens, private notes and personal data out of metadata.
+* **node** uses `bibliotheca-solis/node/1` and a records array. Supply title, author, edition, language, date, format and a public HTTPS bibliographic citation without credentials, query or fragment. Use the [edition contract](BIBLIOTHECA.md) for optional aliases, ISBN and DOI. Availability may be unknown (default), open or authorized. These are claims about external access, never local readability. A citation alone never creates a file action. Keep tokens, private notes and personal data out of metadata.
 * **openlibrary** accepts [Search API](https://openlibrary.org/dev/docs/api/search) docs with a work key, title and optional author_name and first_publish_year. An aggregate work does not assert the language or rights of a particular edition.
 * **ia** accepts [Advanced Search](https://archive.org/advancedsearch.php) response.docs. Require identifier, title, texts mediatype, explicit false access-restricted-item and a Creative Commons public domain mark, CC0 1.0, BY 4.0 or BY-SA 4.0 license URL. Missing proof rejects the batch. Rights labels are unverified provider claims.
 * **hathitrust** accepts headerless [HathiFiles](https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/hathifiles/) TSV extracts with access allow, rights pd and numeric bibliographic key. Repeated holdings of one bibliographic record collapse. Verify jurisdiction separately.
 * **crossref** accepts [REST works](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) message.items with DOI and title. It uses first author and issued year where available. [Metadata licensing](https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information) does not grant rights to articles.
+
+## Direct provider access
+
+[The provider fixture](samples/provider.json) shows three synthetic editions. The reserved host provider.example has no live service. Browser tests intercept it with an original CC0 text and synthetic landing pages. To inspect these controls locally, use a fresh disposable profile.
+
+```sh
+demo="$(mktemp -d)"
+python3 bibliography.py --profile "$demo" index node samples/provider.json --operator demo --authorized --allow-provider provider.example
+python3 bibliography.py --profile "$demo" serve --share-node-metadata
+```
+
+For real catalogs, verify provider authorization, file rights and public URLs independently before approving an exact host. Repeat `--allow-provider HOST` for additional providers. No host approval is taken from the snapshot. Only plain HTTPS paths are accepted. Credentials, query strings, nonstandard ports, fragments and traversal are rejected. Use stable, public, provider-controlled endpoints. Never include signed URLs, private tokens or links to unauthorized copies.
+
+| Optional access kind | What the reader sees | Required evidence |
+| --- | --- | --- |
+| download | Download TXT, PDF or EPUB | Approved URL with matching extension, media of txt, pdf or epub, nonempty rights statement, and availability set to authorized or open |
+| lend | Check borrowing options | Approved provider lending page. No assumption of borrower eligibility |
+| reference | View provider record | Approved bibliographic landing page. No file offer |
+
+The supported provider response adapters generate reference actions from identifiers on fixed provider domains. They never infer a download from a rights flag. Operator snapshots without access fields remain informational. Use a separate public profile when sharing, as provider URLs are visible to every reader of that profile.
+
+The browser opens the external site directly after a click, without sending a referrer or retaining an opener. Bibliotheca neither probes the endpoint nor transfers file bytes. The destination controls redirects, authentication, whether the file opens or saves, and any subsequent data collection. Provider claims and availability can change. Test every approved endpoint yourself before offering it to readers.
 
 ## Limits and backup
 

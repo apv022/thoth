@@ -139,9 +139,11 @@ class Tests(unittest.TestCase):
 
     def test_web(self):
         cli(self.profile,'import',FIXTURE)
+        cli(self.profile,'index','node',ROOT/'samples/provider.json','--operator','example',
+            '--authorized','--allow-provider','provider.example')
         (self.profile/'catalog.json').write_text('private fixture')
         p=subprocess.Popen([sys.executable,ROOT/'bibliography.py','--profile',self.profile,
-                            'serve','--port','0'],stdout=subprocess.PIPE,text=True)
+                            'serve','--share-node-metadata','--port','0'],stdout=subprocess.PIPE,text=True)
         try:
             url=p.stdout.readline().strip()
             self.assertTrue(url.startswith('http://127.0.0.1:'))

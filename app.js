@@ -24,7 +24,23 @@ function describe(b){
   $('edition-title').textContent=b.title;
   $('edition-author').textContent=credits(b);
   $('edition-art').replaceChildren(jacket(b));
-  $('edition-status').textContent=b.metadataOnly?'Catalog record · No file supplied':b.sample?'Open reading sample':'In your library';
+  $('edition-status').textContent=b.metadataOnly?'Catalog record · No local file':b.sample?'Open reading sample':'In your library';
+  const external=$('edition-external');
+  external.replaceChildren();
+  const record=b.metadataOnly?b:b.record;
+  const access=record?.operator&&record.access;
+  if(access&&access.url.startsWith('https://'+access.host+'/')){
+    const label=access.kind==='download'?'Download '+access.media.toUpperCase():
+      access.kind==='lend'?'Check borrowing options':'View provider record';
+    const link=node('a',label);
+    link.href=access.url;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.referrerPolicy='no-referrer';
+    external.append(link,node('small','Opens '+access.host+' · '+record.operator+
+      (access.rights?' · '+access.rights:'')));
+  }
+  external.hidden=!external.childElementCount;
   const fields=$('edition-facts');
   fields.replaceChildren();
   for(const [label,value] of [

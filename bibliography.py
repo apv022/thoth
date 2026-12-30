@@ -224,6 +224,8 @@ def main():
     p.add_argument('provider')
     p.add_argument('file',type=Path)
     p.add_argument('--operator',required=True)
+    p.add_argument('--allow-provider',action='append',default=[],metavar='HOST',
+                   help='Approve an exact HTTPS hostname for authorized snapshot actions')
     p.add_argument('--authorized',required=True,action='store_true')
     p=commands.add_parser('serve')
     p.add_argument('--share-node-metadata',action='store_true')
@@ -244,7 +246,7 @@ def main():
     if args.command=='index':
         from catalog_sources import ingest
         with args.file.open('rb') as f:
-            print(ingest(profile,args.provider,args.operator,f.read(MAX_BYTES+1)),'new node records')
+            print(ingest(profile,args.provider,args.operator,f.read(MAX_BYTES+1),args.allow_provider),'new node records')
         return
     if args.command=='search':
         ids=set(search(profile,args.query,include_nodes=True)) if args.query else None

@@ -1,0 +1,41 @@
+{
+  "schema": "bibliotheca-solis/node/1",
+  "records": [
+    {
+      "title": "The Sparrow Observatory",
+      "author": "Sample Author",
+      "edition": "Synthetic provider edition",
+      "language": "en",
+      "date": "2026",
+      "format": "text",
+      "availability": "authorized",
+      "source": "https://provider.example/catalog/sparrow",
+      "access": {
+        "kind": "download",
+        "url": "https://provider.example/books/sparrow.txt",
+        "media": "txt",
+        "rights": "Original CC0 test text"
+      }
+    },
+    {
+      "title": "The Wren Observatory",
+      "author": "Sample Author",
+      "edition": "Synthetic lending edition",
+      "language": "en",
+      "date": "2026",
+      "format": "print",
+      "source": "https://provider.example/catalog/wren",
+      "access": {"kind": "lend", "url": "https://provider.example/loans/wren"}
+    },
+    {
+      "title": "The Finch Observatory",
+      "author": "Sample Author",
+      "edition": "Synthetic reference edition",
+      "language": "en",
+      "date": "2026",
+      "format": "print",
+      "source": "https://provider.example/catalog/finch",
+      "access": {"kind": "reference", "url": "https://provider.example/catalog/finch"}
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 """Offline bibliographic adapters. No HTTP client, file acquisition or publication."""
 from contextlib import closing
 import re
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 import bibliography as bib
 
@@ -95,7 +95,36 @@ def provider_rows(provider,raw):
                         'Crossref '+doi,year,item.get('language'),doi=doi),UNKNOWN
 
 
-def ingest(profile,provider,operator,raw):
+def external(action, approved, status):
+    """Only an operator may pin a provider host. A snapshot cannot opt itself in."""
+    kind=action['kind']
+    url=bib.text(action['url'])
+    host=urlsplit(url).hostname
+    if (not host or host not in approved or
+            not re.fullmatch(r'(?:[a-z0-9][a-z0-9-]{0,62}\.)+[a-z]{2,63}',host)
+            or not url.startswith('https://'+host+'/')
+            or not re.fullmatch(r'/[A-Za-z0-9._~/-]+',urlsplit(url).path)
+            or url!='https://'+host+urlsplit(url).path
+            or any(x in ('.','..','') for x in urlsplit(url).path[1:].split('/'))):
+        raise ValueError('Expected an approved provider HTTPS URL with a plain path')
+    result=dict(kind=kind,url=url,host=host)
+    fields={'kind','url'}
+    if kind=='download':
+        fields.update(('media','rights'))
+        media=action['media']
+        rights=bib.text(action['rights'])
+        if (status not in (OPEN,ACCESS['authorized']) or not rights or
+                media not in ('epub','pdf','txt') or not url.lower().endswith('.'+media)):
+            raise ValueError('Expected explicitly authorized matching book format and rights')
+        result.update(media=media,rights=rights)
+    elif kind not in ('lend','reference'):
+        raise ValueError('Unsupported access action')
+    if set(action)!=fields:
+        raise ValueError('Unexpected access fields')
+    return result
+
+
+def ingest(profile,provider,operator,raw,approved=()):
     if len(raw)>bib.MAX_BYTES:
         raise ValueError('Snapshot exceeds 4 MiB')
     operator=identifier(operator)
@@ -105,7 +134,13 @@ def ingest(profile,provider,operator,raw):
             for n,(item,status) in enumerate(provider_rows(provider,raw),1):
                 if n>bib.MAX_RECORDS:
                     raise ValueError('Too many records')
+                action=item.pop('access',None)
                 row=bib.edition(item)
+                if action is not None:
+                    row['access']=external(action,approved,status)
+                elif provider!='node':
+                    # Provider adapters construct citations from identifiers, never supplied links.
+                    row['access']=dict(kind='reference',url=row['source'],host=urlsplit(row['source']).hostname)
                 row.update(operator=operator,provider=provider,availability=status,
                            metadata_license='Operator authorized · no redistribution assumed')
                 count+=bib.save(db,row)
