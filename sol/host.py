@@ -29,9 +29,17 @@ def work(op,args,actor='owner'):
 def action(name, args):
     if (reader.base/'catalog.json').is_file():
         reader.catalog=reader.load_catalog()
-    books = reader.catalog
+    # Never merge discovery rows into reader.catalog (the file-serving allowlist).
+    books = dict(reader.catalog)
+    indexed=set()
+    if name in ('thoth.search','thoth.edition','thoth.cite'):
+        records=reader.bibliography.search(study_root)
+        for b in records:
+            books.setdefault(b['id'],b)
     if name == 'thoth.search':
         q = args.get('query','').strip()[:128]
+        if q and records:
+            indexed=set(reader.bibliography.search(study_root,q))
         hits = reader.search(q) if args.get('full') and q else {}
         offset = max(0,int(args.get('offset',0)))
         results = []
@@ -39,9 +47,10 @@ def action(name, args):
             tags = [x for pair in b['tags'] for x in pair]
             if args.get('category') and args['category'] not in tags: continue
             if args.get('language') and args['language'] not in b['language'].split('; '): continue
-            fields = [i,b['title'],b['author'],b['translator'],b['edition'],*tags]
-            if q.casefold() not in ' '.join(fields).casefold() and i not in hits: continue
+            fields = [i,b['title'],b['author'],b.get('translator',''),b['edition'],b.get('isbn',''),b.get('doi',''),*tags]
+            if q.casefold() not in ' '.join(fields).casefold() and i not in hits and i not in indexed: continue
             item = {k:b[k] for k in ('id','title','language','format','author')}
+            if b.get('metadataOnly'): item['metadataOnly']=True
             if i in hits: item.update(section=hits[i][0]+1, passage=hits[i][1])
             results.append(item)
         return dict(total=len(results), results=results[offset:offset+25])
@@ -49,7 +58,7 @@ def action(name, args):
     b = books[i]
     if name == 'thoth.edition':
         info = {k:v for k,v in b.items() if k not in ('parts','headings')}
-        return dict(info,sections=len(b['parts']),file='/file/'+i,
+        return dict(info,sections=len(b['parts']),file=None if b.get('metadataOnly') else '/file/'+i,
                     related_ids=[x for x,v in books.items() if v.get('related')==i or b.get('related')==x])
     if name == 'thoth.cite':
         citation = {'id':i,'type':'book','URL':b['source'],'title':b['title'],
@@ -58,7 +67,7 @@ def action(name, args):
         if b.get('date','')[:4].isdigit():
             citation['issued']={'date-parts':[[int(b['date'][:4])]]}
         for key in ('author','translator'):
-            citation[key]=[{'literal':v} for v in b[key].split('; ') if v]
+            citation[key]=[{'literal':v} for v in b.get(key,'').split('; ') if v]
         return citation
     if name != 'thoth.read': raise KeyError(name)
     n = int(args['section'])
@@ -71,6 +80,7 @@ def action(name, args):
         db.close()
 
 class SolReader(reader.Reader):
+    discovery_profile=study_root
     def log_message(self,*args):
         pass
 

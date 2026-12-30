@@ -13,12 +13,12 @@ MANAGEMENT_POST = ('/import','/get-book')
 PAGE = """<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thoth · Get books</title>
+<title>Bibliotheca Solis · Get books</title>
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="stylesheet" href="/_sol/theme.css">
 <link rel="stylesheet" href="/setup.css">
 </head><body><main>
-<header><img src="/icon.svg" alt="" width="36" height="36"><h1>Thoth</h1></header>
+<header><img src="/icon.svg" alt="" width="36" height="36"><h1>Bibliotheca Solis</h1></header>
 <p>Your private offline reading room. Get a book at a time or import the full collection.</p>
 <p id="library-ready" hidden><a href="/">Open reading room →</a></p>
 <p id="full-ready" hidden>The complete local library is ready. <a href="/">Open it</a>.</p>
@@ -83,7 +83,7 @@ def manage_post(self):
         return self.send_error(403)
     path = self.path
     if path not in MANAGEMENT_POST:
-        return self.send_error(409, 'Open Thoth to install the library first')
+        return self.send_error(409, 'Open Bibliotheca Solis to install the library first')
     if not lock.acquire(False):
         if path == '/get-book':
             return reply_json(self,409,{'error':'A library operation is already running'})

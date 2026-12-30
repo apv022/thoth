@@ -1,0 +1,62 @@
+'use strict';
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const [url,mode]=process.argv.slice(2);
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.THOTH_TEST_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox']});
+  try{
+    for(const mobile of [false,true]){
+      const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1360,height:940},hasTouch:mobile,isMobile:mobile});
+      page.setDefaultTimeout(5500);
+      const errors=[];
+      page.on('pageerror',e=>errors.push(e.message));
+      page.on('request',r=>{if(!r.url().startsWith(url+'/'))errors.push(r.url())});
+      const shot=async name=>{
+        if(process.env.THOTH_TEST_SCREENSHOTS)await page.screenshot({path:path.join(process.env.THOTH_TEST_SCREENSHOTS,
+          'Solis-'+mode+'-'+(mobile?'mobile':'desktop')+'-'+name+'.png'),fullPage:name==='catalog'});
+      };
+      const press=locator=>mobile?locator.tap():locator.click();
+      const button=name=>page.getByRole('button',{name,exact:true});
+      const q=page.locator('#query');
+      await page.goto(url);
+      await button('Pride and Prejudice').waitFor();
+      if(mode==='sol')await page.locator('.illustrated[data-edition="epub"]').waitFor();
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await shot('catalog');
+      await press(button('Records'));
+      await page.locator('#language').selectOption('pa');
+      for(const term of ['Japji','ਜਪੁਜੀ','Nanak Jap']){
+        await q.fill(term);
+        await page.waitForFunction(()=>document.querySelector('#count').textContent.startsWith('1 of'));
+        await button('ਜਪੁਜੀ ਸਾਹਿਬ').waitFor();
+      }
+      await press(button('ਜਪੁਜੀ ਸਾਹਿਬ'));
+      await page.locator('#edition-dialog[open]').waitFor();
+      assert.ok(page.url().includes('edition=bib-'));
+      await page.reload();
+      await page.locator('#edition-dialog[open]').waitFor();
+      assert.ok((await page.locator('#edition-facts').textContent()).includes('CC0-1.0'));
+      assert.equal(await page.locator('#edition-read').isVisible(),false);
+      await shot('detail');
+      await press(button('Close edition details'));
+      await press(button('Read now'));
+      const title=mode==='sol'?'Fixture EPUB':'Notes on Daylight';
+      await press(button('Details for '+title));
+      await press(button('Open reader →'));
+      const frame=page.frameLocator('#frame iframe');
+      await frame.locator('body').waitFor();
+      await press(page.locator('#next'));
+      const passage=mode==='sol'?'Second chapter':'At the window';
+      await frame.getByText(passage).waitFor();
+      await shot('reader');
+      await press(page.locator('#back'));
+      await press(button('Recent'));
+      await press(page.locator('#list').getByRole('button',{name:title,exact:true}));
+      await frame.getByText(passage).waitFor();
+      assert.deepEqual(errors,[]);
+      console.log(mode,mobile?'touch':'desktop','search, filters, edition link, reader, recent shelf and resume passed');
+      await page.close();
+    }
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

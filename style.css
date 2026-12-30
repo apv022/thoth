@@ -148,3 +148,61 @@ article .jacket{cursor:pointer}
 #cover-actions{display:flex;gap:.5rem;flex-wrap:wrap}
 #cover-actions button,#cover-status{font-size:.85rem}
 #cover-status:empty{display:none}
+
+/* Bibliotheca Solis catalog. Reader surfaces retain their original colors. */
+:root{--sun:#f0c77d;--ink:#151513}
+header .brand{font:600 1.18rem Georgia,serif;color:var(--sun);letter-spacing:-.025em}
+header .brand img{width:28px;height:28px}
+#masthead,.detail-top,article footer{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#masthead{font-size:.7rem;text-transform:uppercase;font-weight:650;letter-spacing:.15em;color:var(--sun);border-bottom:1px solid #393731;padding:.5rem 0 .9rem;margin-bottom:1.6rem}
+#masthead span+span{color:#aea99e}
+#shelf-title,#edition-title{font:normal clamp(2.2rem,4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.04em}
+#filters{background:#1a1a18;border:1px solid #393834;padding:1rem}
+#filters>button,#edition-read{background:var(--sun);border-color:var(--sun);color:var(--ink);font-weight:650;padding:.55rem 1.4rem}
+#filters input[type=search]{background:#121211;border-color:#494844;padding-inline:1rem}
+#facets{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+#facets select{width:100%;max-width:100%;font-size:.86rem;padding:.5rem}
+#scope{gap:.3rem;margin:1.2rem 0 .8rem;border-bottom:1px solid var(--thoth-line)}
+#scope button{border:none;border-bottom:2px solid transparent;background:none;border-radius:0;font-weight:550;color:#bcbcb8;padding:.55rem .85rem;font-size:.9rem}
+#scope button[aria-pressed=true]{color:var(--sun);border-color:currentColor}
+#scope button:hover,article footer button:hover{color:white}
+#list article{grid-template-rows:1fr auto;gap:.85rem;align-content:stretch;padding:1.1rem 1.1rem .35rem;transition:border-color .15s}
+#list article:hover{border-color:#766444}
+article footer{grid-column:1/-1;border-top:1px solid #33332f;font-size:.8rem;color:#c5c5bb}
+article footer span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#acc7af;margin:0 .55rem .1rem 0}
+article:has(footer .record) footer span::before{background:#bca077}
+article footer button{font-size:.84rem;color:var(--sun);margin:0;min-height:44px}
+article>div:nth-child(2)>button{font:600 1.22rem/1.24 Georgia,serif;letter-spacing:-.015em}
+article>div:last-child:not(:nth-child(2)){padding-bottom:.8rem}
+#edition-dialog{color:var(--thoth-text);background:#1a1a18;width:min(640px,94vw);max-height:90dvh;padding:1.4rem;border:1px solid #514a3e;border-radius:18px;overflow-wrap:anywhere}
+#edition-dialog::backdrop{background:#000b}
+.detail-top{color:var(--sun);font-size:.86rem;font-weight:600}
+#edition-close{font-size:1.5rem;line-height:1;padding:0;width:44px;border-radius:50%}
+.detail-body{display:grid;grid-template-columns:29% 1fr;align-items:center;gap:1.4rem;padding:1.5rem 0}
+#edition-title{font-size:clamp(1.55rem,4vw,2.65rem);margin:0}
+#edition-author{color:#cbc6bb;margin:.65rem 0}
+#edition-facts{display:grid;grid-template-columns:30% minmax(0,1fr);font-size:.91rem}
+#edition-facts>*{margin:0;padding:.7rem 0;border-top:1px solid #383733}
+#edition-facts dt{color:#bbb6ab;padding-right:.55rem}
+#edition-facts a{color:var(--sun)}
+@media(max-width:720px){
+  #masthead{font-size:.62rem;letter-spacing:.09em;margin-bottom:1.1rem}
+  #filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;padding:.65rem}
+  #filters input[type=search]{min-width:0;width:100%;padding-inline:.7rem}
+  #filters>button{grid-area:1/2;padding:.45rem .85rem}
+  #filters label{grid-row:2;min-height:36px}
+  #facets{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+  #facets button{position:absolute;right:0;bottom:calc(100% + .5rem);padding:0 .6rem;min-height:36px;font-size:.85rem;background:none;border:0}
+  #facets{position:relative}
+  #scope{justify-content:space-between;gap:0;margin-top:.65rem}
+  #scope button{font-size:.82rem;padding:.5rem .26rem}
+  #edition-dialog{padding:1rem}
+  .detail-body{gap:1rem;padding:1rem 0}
+  #edition-facts{font-size:.84rem}
+}
+@media(max-width:959px){
+  body:has(#reading[hidden]) #menu-toggle{position:absolute;top:max(.65rem,env(safe-area-inset-top));bottom:auto;left:max(1rem,env(safe-area-inset-left));width:44px;height:44px;border-radius:10px;box-shadow:none}
+  body:has(#reading[hidden]) #swipe-edge{width:14px}
+  #masthead{padding-left:56px;min-height:52px}
+  #masthead span+span{display:none}
+}

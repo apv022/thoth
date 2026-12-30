@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
-<title>Thoth · Reading room</title>
+<title>Bibliotheca Solis · Library of the Sun</title>
 <link rel="stylesheet" href="/style.css">
 <a class="skip-link" href="#main">Skip to reading room</a>
 <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="library-sidebar" aria-label="Open library sidebar">☰</button>
 <div id="swipe-edge" aria-hidden="true"></div>
 <div id="drawer-backdrop" hidden aria-hidden="true"></div>
 <header id="library-sidebar" aria-label="Library sidebar">
-<div class="sidebar-top"><strong class="brand"><img src="/icon.svg" alt="" width="36" height="36">Thoth</strong><button id="menu-close" type="button" aria-label="Close library sidebar">×</button></div>
+<div class="sidebar-top"><strong class="brand"><img src="/icon.svg" alt="" width="36" height="36">Bibliotheca Solis</strong><button id="menu-close" type="button" aria-label="Close library sidebar">×</button></div>
 <div id="sidebar-panel"><a id="study-link" href="/study.html?thoth">Study · Wireframes <span aria-hidden="true">→</span></a><nav id="shelf-nav" aria-label="Library categories"></nav>
 <h2 class="rail-label">Recent reading</h2><nav id="recent-nav" aria-label="Recently opened books"></nav>
 <div id="sidebar-tools"><a href="/queue.tsv" download>Acquisition queue ↓</a></div>
@@ -19,19 +19,32 @@
 </header>
 <main id="main">
 <section id="browse">
-<h1 id="shelf-title">Reading room</h1>
-<p class="muted" id="shelf-description">Your private offline library.</p>
+<div id="masthead"><span>Bibliotheca Solis</span><span>Library of the Sun</span></div>
+<h1 id="shelf-title">Explore the catalog</h1>
+<p class="muted" id="shelf-description">Search your books and imported records.</p>
 <form id="filters">
-<input type="search" id="query" aria-label="Search" placeholder="Title, author, translator or topic…" maxlength="128">
-<label><input type="checkbox" id="full"> Search inside books</label>
+<input type="search" id="query" aria-label="Search" placeholder="Title, author, ISBN or DOI…" maxlength="128">
+<label><input type="checkbox" id="full"> Inside books</label>
 <button>Search</button>
 <div id="facets">
 <select id="category" aria-label="Category"></select><select id="tradition" aria-label="Tradition"></select><select id="language" aria-label="Language"></select><select id="format" aria-label="Format"></select>
 <button type="reset">Clear</button>
 </div></form>
+<nav id="scope" aria-label="Availability">
+<button data-scope="all" aria-pressed="true">All</button>
+<button data-scope="read" aria-pressed="false">Read now</button>
+<button data-scope="metadata" aria-pressed="false">Records</button>
+<button data-scope="recent" aria-pressed="false">Recent</button>
+</nav>
 <p id="count" role="status">Opening catalog…</p>
 <div id="list"></div><button id="more" hidden>Show more</button>
 </section>
+<dialog id="edition-dialog" aria-labelledby="edition-title">
+<div class="detail-top"><span id="edition-status"></span><button id="edition-close" aria-label="Close edition details">×</button></div>
+<div class="detail-body"><div id="edition-art"></div>
+<div><h2 id="edition-title"></h2><p id="edition-author"></p><button id="edition-read">Open reader →</button></div></div>
+<dl id="edition-facts"></dl>
+</dialog>
 <section id="reading" hidden>
 <nav id="reader-top"><button id="back">← Library</button><button id="fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

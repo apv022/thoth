@@ -2,11 +2,66 @@
 const $ = id => document.getElementById(id);
 const node = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});
 const button = (text, action) => Object.assign(node('button',text), {onclick:action});
-const fold = s => s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+const fold = s => s.normalize('NFD').replace(/(\p{Script=Latin})\p{Mark}+/gu,'$1').normalize('NFC').toLowerCase();
 const languages = new Intl.DisplayNames(['en'],{type:'language'});
 const languageName = code => (code||'und').split('; ').map(c=>{try{return languages.of(c)||c}catch{return c}}).join(' / ');
 const credits = b => [b.author||'No named author',b.translator && 'Translated by '+b.translator].filter(Boolean).join(' · ');
 let books=[], results=[], hits={}, book, frame, part, request=0, shown;
+let hosted=false, availability='all', detailReturn;
+function chooseScope(scope){
+  availability=scope;
+  for(const btn of $('scope').querySelectorAll('button'))
+    btn.setAttribute('aria-pressed',String(btn.dataset.scope===scope));
+}
+$('scope').onclick=e=>{
+  const btn=e.target.closest('button');
+  if(!btn)return;
+  chooseScope(btn.dataset.scope);filter();
+};
+function describe(b){
+  const d=$('edition-dialog');
+  detailReturn=document.activeElement;
+  $('edition-title').textContent=b.title;
+  $('edition-author').textContent=credits(b);
+  $('edition-art').replaceChildren(jacket(b));
+  $('edition-status').textContent=b.metadataOnly?'Catalog record · No file supplied':b.sample?'Open reading sample':'In your library';
+  const fields=$('edition-facts');
+  fields.replaceChildren();
+  for(const [label,value] of [
+    ['Edition',b.edition],['Published',b.date==='undated'?'Date unknown':b.date],
+    ['Language',languageName(b.language)],['Format',b.format==='work'?'Work record':b.format.toUpperCase()],
+    ['ISBN',b.isbn],['DOI',b.doi],['Also indexed as',b.aliases?.join(' · ')],
+    ['Matched record',b.record?.source],['Metadata',b.metadata_license||b.record?.metadata_license],['File & artwork',b.rights],
+    ['Source',b.source||'Local edition'],['Provenance',b.signer?'Signature verified on import · Claims supplied by the signer':b.metadataOnly?'Imported record · Publisher unverified':'Local catalog'],
+    ['Signer',b.signer],['Event',b.eventId],['SHA-256',b.sha256]
+  ]){
+    if(!value)continue;
+    const entry=node('dd',value);
+    if(label==='Source'&&/^https:\/\//.test(value)){
+      const a=node('a',value);a.href=value;a.target='_blank';a.rel='noopener noreferrer';
+      entry.replaceChildren(a);
+    }
+    fields.append(node('dt',label),entry);
+  }
+  $('edition-read').hidden=!!b.metadataOnly;
+  $('edition-read').onclick=()=>{d.close();openBook(b,hits[b.id]?.[0])};
+  d.showModal();
+  d.scrollTop=0;
+}
+$('edition-close').onclick=()=>$('edition-dialog').close();
+$('edition-dialog').onclose=()=>{
+  if(!$('browse').hidden)detailReturn?.focus({preventScroll:true});
+  const url=new URL(location.href);
+  url.searchParams.delete('edition');
+  history.replaceState(history.state,'',url);
+};
+function detailsPage(b){
+  const url=new URL(location.href);
+  url.searchParams.delete('book');url.searchParams.delete('page');
+  url.searchParams.set('edition',b.id);
+  history.replaceState(history.state,'',url);
+  describe(b);
+}
 const CATEGORY_ORDER=['Esotericism','Mysticism','Religion','Philosophy','Newton & science','Paganism & folklore','Economics & politics'];
 const menu=$('menu-toggle'), rail=$('library-sidebar'), mobile=matchMedia('(max-width:959px)');
 const drawerClose=$('menu-close'), backdrop=$('drawer-backdrop'), main=$('main');
@@ -19,7 +74,7 @@ function closeMenu(restore=false){
   if(restore&&wasOpen&&mobile.matches)requestAnimationFrame(()=>menu.focus({preventScroll:true}))
 }
 function openMenu(){
-  if(immersion||!mobile.matches||rail.classList.contains('expanded'))return;
+  if($('edition-dialog').open||immersion||!mobile.matches||rail.classList.contains('expanded'))return;
   rail.classList.add('expanded');menu.setAttribute('aria-expanded','true');backdrop.hidden=false;
   document.body.classList.add('drawer-open');main.inert=true;menu.inert=true;rail.inert=false;
   rail.setAttribute('role','dialog');rail.setAttribute('aria-modal','true');rail.tabIndex=-1;
@@ -146,6 +201,7 @@ function turn(delta){
   go(n)
 }
 function keys(e){
+  if($('edition-dialog').open)return;
   if(immersion&&e.key==='Escape'){e.preventDefault();leaveFullscreen();return}
   if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"]')||selectedText(e.target?.ownerDocument||document)||selectedText(document)|| (frame&&selectedText(frame.contentDocument)))return;
   if(!['ArrowLeft','ArrowRight'].includes(e.key)||$('reading').hidden||rail.classList.contains('expanded'))return;
@@ -180,21 +236,21 @@ swipeEvents(document);
 document.documentElement.dataset.theme='dark';
 function recentIds(){try{const a=JSON.parse(localStorage.getItem('thoth-recent')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,8):[]}catch{return []}}
 function recentNav(){const c=$('recent-nav');c.replaceChildren();for(const i of recentIds()){
-  const b=books.find(x=>x.id===i);if(!b)continue;
+  const b=books.find(x=>x.id===i);if(!b||b.metadataOnly)continue;
   const btn=button(b.title,()=>{closeMenu();openBook(b)});btn.className='recent-item';c.append(btn)
 }if(!c.children.length)c.append(node('p','No books opened yet.'))}
 function rememberRecent(b){localStorage.setItem('thoth-recent',JSON.stringify([b.id,...recentIds().filter(i=>i!==b.id)].slice(0,8)));recentNav()}
-function categoryNames(){const found=new Set(books.flatMap(b=>b.tags.map(t=>t[0])));return [...CATEGORY_ORDER,...[...found].filter(x=>!CATEGORY_ORDER.includes(x)).sort()]}
+function categoryNames(){const found=new Set(books.flatMap(b=>b.tags.map(t=>t[0])));if(hosted)return [...found].sort();return [...CATEGORY_ORDER,...[...found].filter(x=>!CATEGORY_ORDER.includes(x)).sort()]}
 function renderShelves(){const c=$('shelf-nav'), current=$('category').value, cats=categoryNames();
-  if(!c.children.length)for(const [key,label] of [['','All books'],...cats.map(x=>[x,x])]){
+  if(!c.children.length)for(const [key,label] of [['','All editions'],...cats.map(x=>[x,x])]){
     const n=key?books.filter(b=>b.tags.some(t=>t[0]===key)).length:books.length;
-    const btn=button('',()=>{if(!$('reading').hidden)$('back').click();$('category').value=key;traditions();filter();closeMenu(true);window.scrollTo(0,0)});
+    const btn=button('',()=>{if(!$('reading').hidden)$('back').click();$('category').value=key;chooseScope('all');traditions();filter();closeMenu(true);window.scrollTo(0,0)});
     btn.className='shelf-item';btn.dataset.shelf=key;btn.append(node('span',label),node('small',String(n)));
     c.append(btn)
   }
   for(const btn of c.querySelectorAll('button')){if(btn.dataset.shelf===current)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')}
-  $('shelf-title').textContent=current||'Reading room';
-  $('shelf-description').textContent=current?'Browse and search this collection.':'Your private offline library.';
+  $('shelf-title').textContent=current||'Explore the catalog';
+  $('shelf-description').textContent=current?'Browse and search this collection.':hosted?'Search this open collection. No account needed.':'Search your books and locally cached metadata.';
 }
 function options(id, values) {
   $(id).replaceChildren(new Option('All '+({category:'categories',tradition:'traditions',language:'languages',format:'formats'})[id],''),
@@ -214,6 +270,7 @@ function jacket(b){
   for(const c of b.id)tone=(tone*31+c.codePointAt(0))%5;
   cover.dataset.tone=tone;
   cover.append(node('strong',b.title),node('span',b.author||b.edition||b.format.toUpperCase()));
+  if(b.metadataOnly||b.sample)return cover;
   const img=new Image();
   img.alt='';img.loading='lazy';img.decoding='async';
   img.onload=()=>cover.classList.add('illustrated');
@@ -247,11 +304,18 @@ function addCards(){
   for(const b of results.slice(shown,shown+60)){
     const card=node('article',''), hit=hits[b.id];
     const cover=jacket(b), details=node('div','');
-    const open=()=>openBook(b,hit?.[0]);
+    const open=()=>b.metadataOnly?detailsPage(b):openBook(b,hit?.[0]);
     card.onclick=e=>{if(e.target.closest('.jacket'))open()};
     card.append(cover,details);
-    details.append(node('small',languageName(b.language).toUpperCase()+'   /   '+b.format.toUpperCase()+'   /   '+b.date.slice(0,4)),
+    details.append(node('small',languageName(b.language).toUpperCase()+'   /   '+b.format.toUpperCase()+'   /   '+(b.date==='undated'?'N.D.':b.date.slice(0,4))),
       button(b.title,open),node('div',credits(b)),node('p',b.tags.map(t=>t[1]).join(' · ')));
+    const foot=node('footer','');
+    const label=b.metadataOnly?'Metadata only':b.sample?'Open sample':'Read now';
+    const info=button('Details',()=>detailsPage(b));
+    info.setAttribute('aria-label','Details for '+b.title);
+    const badge=node('span',label);if(b.metadataOnly)badge.className='record';
+    foot.append(badge,info);
+    card.append(foot);
     if(hit)card.append(node('div',hit[1]));
     $('list').append(card);
   }
@@ -264,21 +328,40 @@ async function filter(){
   if($('full').checked && q){
     $('count').textContent='Searching passages…';
     const query=new URLSearchParams({q,category:$('category').value,tradition:$('tradition').value,language:$('language').value,format:$('format').value});
-    const response=await fetch('/search?'+query);
-    const data=await response.json();
-    if(token!==request)return;
-    hits=data;
+    try{
+      const response=await fetch('/search?'+query);
+      const data=await response.json();
+      if(token!==request)return;
+      hits=data;
+    }catch{
+      if(token!==request)return;
+      $('shelf-description').textContent='Passage index unavailable. Showing metadata matches.';
+    }
   }
+  let indexed=null;
+  if(q&&books.some(b=>b.metadataOnly||b.record)){
+    try{
+      const response=await fetch('/discovery?'+new URLSearchParams({q}));
+      indexed=new Set((await response.json()).records);
+    }catch{indexed=null}
+    if(token!==request)return;
+  }
+  const recent=recentIds();
   const matches=(id,v)=>!$(id).value||$(id).value===v;
-  results=books.filter(b=>matches('format',b.format)&&matches('language',b.language)&&
+  results=books.filter(b=>
+    (availability==='all'||(availability==='read'&&!b.metadataOnly)||
+      (availability==='metadata'&&b.metadataOnly)||(availability==='recent'&&!b.metadataOnly&&recent.includes(b.id)))&&
+    matches('format',b.format)&&matches('language',b.language)&&
     b.tags.some(([c,t])=>matches('category',c)&&matches('tradition',t))&&
-    (hits[b.id]||fold([b.title,credits(b),b.edition,b.tags.flat(),b.id].join(' ')).includes(fold(q))));
+    (hits[b.id]||indexed?.has(b.id)||indexed?.has(b.record?.id)||fold([b.title,credits(b),b.edition,b.tags.flat(),b.id,b.isbn,b.doi,...(b.aliases||[])].join(' ')).includes(fold(q))));
+  if(availability==='recent')results.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id));
   $('count').textContent=results.length+' of '+books.length+' editions'+(books.length?'':' · Get books to start reading');
   $('list').replaceChildren();
   shown=0;addCards();
+  if(!results.length)$('list').append(node('p',availability==='recent'?'Open a book to start your reading shelf.':'No matching editions. Try fewer filters or a different spelling.'));
 }
 $('filters').onsubmit=e=>{e.preventDefault();filter()};
-$('filters').onreset=()=>setTimeout(()=>{traditions();filter()},0);
+$('filters').onreset=()=>setTimeout(()=>{chooseScope('all');traditions();filter()},0);
 $('category').onchange=()=>{traditions();filter()};
 for(const id of ['language','format','tradition','full'])$(id).onchange=filter;
 $('query').oninput=()=>{if(!$('full').checked)filter()};
@@ -288,6 +371,9 @@ const pageTheme=()=> 'dark';
 
 let pdfGeneration=0;
 function openBook(b,n){
+  if(b.metadataOnly)return detailsPage(b);
+  $('cover-actions').hidden=!!b.sample;
+  $('download').hidden=!!b.sample;
   if(!$('browse').hidden)scroll=window.scrollY;
   book=b;rememberRecent(b);closeMenu();
   $('reading').hidden=false;$('browse').hidden=true;
@@ -469,7 +555,7 @@ $('prev').onclick=()=>go(part-1);
 $('next').onclick=()=>go(part+1);
 $('back').onclick=()=>{
   ++pdfGeneration;frame=null;
-  $('pdf-viewport').replaceChildren();$('frame').replaceChildren();$('reading').hidden=true;$('browse').hidden=false;window.scrollTo(0,scroll);
+  $('pdf-viewport').replaceChildren();$('frame').replaceChildren();$('reading').hidden=true;$('browse').hidden=false;window.scrollTo(0,scroll);if(availability==='recent')filter();
 };
 $('cite').onclick=()=>{
   const b=book;
@@ -482,13 +568,32 @@ $('cite').onclick=()=>{
   a.href=URL.createObjectURL(new Blob([JSON.stringify([citation],null,2)],{type:'application/json'}));
   a.download=b.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
-fetch('/catalog').then(r=>r.json()).then(data=>{
-  books=data;
+Promise.all([fetch('/catalog').then(r=>r.json()),fetch('/discovery').then(r=>r.json()).catch(()=>({records:[],failed:true}))]).then(([data,extra])=>{
+  hosted=extra.hosted;
+  if(hosted){$('study-link').hidden=true;$('sidebar-tools').hidden=true}
+  // A verified local identifier wins for reading. Never use a remote file URL.
+  const ids=new Set(data.map(b=>b.id));
+  const identifiers=b=>[b.isbn?.replace(/[ -]/g,''),b.doi?.toLowerCase().replace(/^https:\/\/doi.org\//,'')].filter(Boolean);
+  const local=new Map();
+  for(const b of data)for(const id of identifiers(b))local.set(id,b);
+  books=[...data];
+  for(const b of extra.records){
+    if(ids.has(b.id))continue;
+    const match=identifiers(b).map(id=>local.get(id)).find(v=>v&&v.language===b.language&&v.format===b.format&&fold(v.title)===fold(b.title));
+    if(match){
+      match.aliases=[...(match.aliases||[]),...b.aliases];
+      match.record=b;
+    }else books.push(b);
+  }
   options('category',categoryNames());recentNav();
   traditions();
   for(const key of ['format','language'])options(key,books.map(b=>b[key]));
   filter();
-  const requested=new URLSearchParams(location.search).get('book');
+  if(extra.failed)$('shelf-description').textContent='Shared metadata unavailable. Your books are still here.';
+  const params=new URLSearchParams(location.search);
+  const detail=books.find(b=>b.id===params.get('edition')||b.record?.id===params.get('edition'));
+  if(detail){describe(detail);return}
+  const requested=params.get('book');
   const chosen=requested&&books.find(b=>b.id===requested);
   if(chosen){
     const page=Number(new URLSearchParams(location.search).get('page'));

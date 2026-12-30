@@ -220,6 +220,19 @@ def check():
                 try:
                     subprocess.run(['node', str(root/'test_reader_themes.cjs'),
                                     f'http://127.0.0.1:{bridge.server_port}'],check=True)
+                    import bibliography
+                    from contextlib import closing
+                    with closing(bibliography.connect(folder/'private')) as db:
+                        assert bibliography.load(db,(root/'samples/open-catalog.json').read_bytes())==2
+                    assert request('/discovery',False)[0]==403
+                    hit=json.loads(request('/_sol/actions/thoth.search',body=b'{"query":"Japji"}')[2])
+                    assert hit['total']==1 and hit['results'][0]['metadataOnly']
+                    key=hit['results'][0]['id']
+                    payload=json.dumps(dict(id=key)).encode()
+                    assert json.loads(request('/_sol/actions/thoth.edition',body=payload)[2])['file'] is None
+                    assert request('/file/'+key)[0]==404
+                    subprocess.run(['node',str(root/'test_solis.cjs'),
+                                    f'http://127.0.0.1:{bridge.server_port}','sol'],check=True)
                 finally:
                     bridge.shutdown()
         finally:

@@ -1,0 +1,35 @@
+{
+  "schema": "bibliotheca-solis/1",
+  "records": [
+    {
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "language": "en",
+      "date": "1813",
+      "format": "work",
+      "edition": "Work record · first publication",
+      "aliases": [
+        "Pride & Prejudice",
+        "First Impressions"
+      ],
+      "metadata_license": "CC0-1.0",
+      "source": "https://www.wikidata.org/wiki/Q170583"
+    },
+    {
+      "title": "ਜਪੁਜੀ ਸਾਹਿਬ",
+      "author": "Guru Nanak",
+      "language": "pa",
+      "date": "undated",
+      "format": "work",
+      "edition": "Work record",
+      "aliases": [
+        "Japji Sahib",
+        "Jap Ji Sahib",
+        "ਜਪੁ ਜੀ ਸਾਹਿਬ",
+        "ਗੁਰੂ ਨਾਨਕ"
+      ],
+      "metadata_license": "CC0-1.0",
+      "source": "https://www.wikidata.org/wiki/Q972330"
+    }
+  ]
+}

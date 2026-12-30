@@ -1,4 +1,6 @@
-# Thoth
+# Bibliotheca Solis · Library of the Sun
+
+[Try the catalog review build](BIBLIOTHECA.md) with a disposable profile, an anonymous web reader and optional signed Nostr discovery. The existing Thoth installation and data identifiers are preserved.
 
 <img src="sol/icon.svg" width="64" height="64" alt="Thoth ibis logo">
 

@@ -4,6 +4,7 @@ from urllib.parse import urlsplit,parse_qs,unquote
 import sqlite3, mimetypes, json, re, shutil, zipfile, subprocess, threading
 from contextlib import closing
 from covers import cover
+import bibliography
 from fetch import books,base,Path
 
 def load_catalog():
@@ -50,11 +51,29 @@ class Reader(BaseHTTPRequestHandler):
             self.send_header('Content-Security-Policy',"sandbox allow-same-origin; default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'")
         self.end_headers()
 
+    hosted = False
+    discovery_profile = None
+
+    def discovery(self, query):
+        try:
+            rows = bibliography.search(self.discovery_profile or base, query[:128])
+        except (OSError,sqlite3.Error):
+            return self.send_error(503)
+        raw=json.dumps(dict(hosted=self.hosted,records=rows),ensure_ascii=False).encode()
+        self.send_response(200)
+        self.send_header('Cache-Control','private, no-store')
+        self.send_header('Content-Type','application/json')
+        self.send_header('Content-Length',str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
     def do_GET(self):
         global catalog
         if self.path=='/catalog': catalog=load_catalog()
         u=urlsplit(self.path)
         path=unquote(u.path)
+        if path == '/discovery':
+            return self.discovery(parse_qs(u.query).get('q',[''])[0])
         if path == '/icon.svg':
             file = Path('icon.svg') if Path('icon.svg').is_file() else Path('sol/icon.svg')
             if not file.is_file(): return self.send_error(404)
