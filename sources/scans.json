@@ -377,7 +377,7 @@
     "author": "Walter Scott",
     "translator": "Walter Scott",
     "date": "1926",
-    "edition": "Oxford at the Clarendon press",
+    "edition": "Oxford, Clarendon Press, 1926. Vol. III, notes on the Latin Asclepius and the excerpts of Stobaeus. Edited by Walter Scott. A. S. Ferguson explains his bracketed additions in the preface. See PDF pp. 7–9.",
     "language": "en",
     "source": "https://archive.org/details/hermetica0003walt",
     "url": "https://archive.org/download/hermetica0003walt/hermetica0003walt.pdf",
@@ -403,21 +403,6 @@
     "related": "69243"
   },
   {
-    "id": "sepheryezirahboo0000revd",
-    "title": "Sepher Yezirah: A Book on Creation",
-    "author": "Anonymous",
-    "translator": "Isidor Kalisch",
-    "date": "1877",
-    "edition": "L. H. Frank and Co.",
-    "language": "en",
-    "source": "https://archive.org/details/sepheryezirahboo0000revd",
-    "url": "https://archive.org/download/sepheryezirahboo0000revd/sepheryezirahboo0000revd.pdf",
-    "rights": "US public domain, published before 1930. Internet Archive imprint: 1877",
-    "lane": "esotericism",
-    "tradition": "Kabbalah",
-    "sha256": "1a3a291d7ea9ce469725779a76d4cf18194662131aab71fcaab416695c1e1b80"
-  },
-  {
     "id": "b24884443",
     "title": "Kabbalah unveiled, containing the following books of the Zohar : 1. The book of concealed mystery. 2. The greater holy assembly. 3. The lesser holy assembly",
     "author": "Various",
@@ -434,11 +419,11 @@
   },
   {
     "id": "sepheryetzirahb00rittgoog",
-    "title": "Sepher Yetzirah: The Bok of Formation, and the Thirty Two Paths of Wisdom ...",
+    "title": "Sepher Yetzirah: The Book of Formation and the Thirty Two Paths of Wisdom",
     "author": "Anonymous",
     "translator": "W. Wynn Westcott",
     "date": "1893",
-    "edition": "Theosophical Pub. Society",
+    "edition": "Second edition, The Theosophical Publishing Society, 1893. Translated from Hebrew by Wm. Wynn Westcott. See title leaf on PDF p. 6. Image scan with poor text extraction.",
     "language": "en",
     "source": "https://archive.org/details/sepheryetzirahb00rittgoog",
     "url": "https://archive.org/download/sepheryetzirahb00rittgoog/sepheryetzirahb00rittgoog.pdf",
@@ -928,7 +913,7 @@
     "title": "ਸ੍ਰੀ ਸੂਰਜ ਪ੍ਰਕਾਸ਼ · Suraj Prakash (manuscript witness, pothi)",
     "author": "Kavi Santokh Singh",
     "translator": "",
-    "date": "",
+    "date": "Undated",
     "language": "pa",
     "edition": "Panjab Digital Library manuscript facsimile; work completed 1843, copy undated. Contains handwritten portions; coverage and OCR not verified. Not a complete edition.",
     "source": "https://archive.org/details/gurpartapSurajRaas1_9",
@@ -944,7 +929,7 @@
     "title": "ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ · Suraj Prakash (Raas 1–9 manuscript witness)",
     "author": "Kavi Santokh Singh",
     "translator": "",
-    "date": "",
+    "date": "Undated",
     "language": "pa",
     "edition": "Panjab Digital Library manuscript facsimile; work completed 1843, copy undated; Raas 1–9 per source filename, coverage not independently collated. OCR unreliable.",
     "source": "https://archive.org/details/gurpartapSurajRaas1_9",
@@ -1568,5 +1553,613 @@
     ],
     "lane": "esotericism",
     "tradition": "Christian Cabala"
+  },
+  {
+    "id": "math33283",
+    "url": "https://gutenberg.pglaf.org/3/3/2/8/33283/33283-pdf.pdf",
+    "tags": [
+      [
+        "Mathematics",
+        "Calculus and analysis"
+      ]
+    ],
+    "sha256": "0a6957ae86625bbabcb71e070ef32e5dc7197cebb8bf90f0275caab45e71baf6",
+    "title": "Calculus Made Easy",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/33283",
+    "author": "Silvanus P. Thompson",
+    "translator": "",
+    "edition": "Project Gutenberg #33283 (typeset PDF) — Macmillan, 1914. Second edition, enlarged.",
+    "date": "2010-07-28",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #33283.",
+    "lane": "mathematics",
+    "tradition": "Calculus and analysis"
+  },
+  {
+    "id": "math57359",
+    "url": "https://gutenberg.pglaf.org/5/7/3/5/57359/57359-pdf.pdf",
+    "tags": [
+      [
+        "Mathematics",
+        "Probability and statistics"
+      ]
+    ],
+    "sha256": "80816cea81eb4e32538d21d1247f0538511bb8c34496894ab06c0651aae3874d",
+    "title": "The Logic of Chance, 3rd edition",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/57359",
+    "author": "John Venn",
+    "translator": "",
+    "edition": "Project Gutenberg #57359 (typeset PDF) — Third edition, rewritten and enlarged, 1888.",
+    "date": "2018-06-19",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #57359.",
+    "lane": "mathematics",
+    "tradition": "Probability and statistics"
+  },
+  {
+    "id": "math15114",
+    "url": "https://gutenberg.pglaf.org/1/5/1/1/15114/15114-pdf.pdf",
+    "tags": [
+      [
+        "Mathematics",
+        "Logic and proof"
+      ]
+    ],
+    "sha256": "f12d91764cf340081e6f0de74e2b8c36d3f1b2146ed96476e6d30a48b78689ce",
+    "title": "An Investigation of the Laws of Thought",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/15114",
+    "author": "George Boole",
+    "translator": "",
+    "edition": "Project Gutenberg #15114 (typeset PDF) — Preface dated November 1853. No print year on this digital title leaf.",
+    "date": "2005-02-16",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #15114.",
+    "lane": "mathematics",
+    "tradition": "Logic and proof"
+  },
+  {
+    "id": "math21016",
+    "url": "https://gutenberg.pglaf.org/2/1/0/1/21016/21016-pdf.pdf",
+    "tags": [
+      [
+        "Mathematics",
+        "Foundations of number"
+      ]
+    ],
+    "sha256": "d8e8bc66697760a2de36a704d82f70e1ebf526b1b344051929a17d5247cbf6ec",
+    "title": "Essays on the Theory of Numbers",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/21016",
+    "author": "Richard Dedekind",
+    "translator": "Wooster Woodruff Beman",
+    "edition": "Project Gutenberg #21016 (typeset PDF) — Open Court, 1901. Authorized translation by W. W. Beman.",
+    "date": "2007-04-08",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #21016.",
+    "lane": "mathematics",
+    "tradition": "Foundations of number"
+  },
+  {
+    "id": "math13693",
+    "url": "https://gutenberg.pglaf.org/1/3/6/9/13693/13693-pdf.pdf",
+    "tags": [
+      [
+        "Mathematics",
+        "Arithmetic and number theory"
+      ]
+    ],
+    "sha256": "8ec1b5b126cf8e32efda1ed73c2bbfa5bc70c8dbd03b0b8f439477d49c828e8d",
+    "title": "The Theory of Numbers",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/13693",
+    "author": "Robert D. Carmichael",
+    "translator": "",
+    "edition": "Project Gutenberg #13693 (typeset PDF) — Wiley, 1914. Mathematical Monographs 13, eds. M. Merriman and R. S. Woodward.",
+    "date": "2004-10-10",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #13693.",
+    "lane": "mathematics",
+    "tradition": "Arithmetic and number theory"
+  },
+  {
+    "id": "math17384",
+    "url": "https://gutenberg.pglaf.org/1/7/3/8/17384/17384-pdf.pdf",
+    "tags": [
+      [
+        "Mathematics",
+        "Foundations of geometry"
+      ]
+    ],
+    "sha256": "c6f04965b5a8ca67a05c2e969357083b9ec0e7a0a2dd30dbf1ebb025cdcf1161",
+    "title": "The Foundations of Geometry",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/17384",
+    "author": "David Hilbert",
+    "translator": "Edgar Jerome Townsend",
+    "edition": "Project Gutenberg #17384 (typeset PDF) — Open Court, 1950 imprint. E. J. Townsend translation with 1902 copyright notice, PDF pp. 2–3.",
+    "date": "2005-12-23",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #17384.",
+    "lane": "mathematics",
+    "tradition": "Foundations of geometry"
+  },
+  {
+    "id": "math13702",
+    "url": "https://gutenberg.pglaf.org/1/3/7/0/13702/13702-pdf.pdf",
+    "tags": [
+      [
+        "Mathematics",
+        "Non-Euclidean geometry"
+      ]
+    ],
+    "sha256": "cce1c825a1628034cc3bac97c9f1dbf0a867729108b535944f2a0c2250d4da7b",
+    "title": "Non-Euclidean Geometry",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/13702",
+    "author": "Henry Parker Manning",
+    "translator": "",
+    "edition": "Project Gutenberg #13702 (typeset PDF) — Henry Parker Manning, 1901.",
+    "date": "2004-10-10",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #13702.",
+    "lane": "mathematics",
+    "tradition": "Non-Euclidean geometry"
+  },
+  {
+    "id": "math38769",
+    "url": "https://gutenberg.pglaf.org/3/8/7/6/38769/38769-pdf.pdf",
+    "tags": [
+      [
+        "Mathematics",
+        "Calculus and analysis"
+      ]
+    ],
+    "sha256": "25fc9115424b97ec0b2e8649d89adc8ef0a6c4b8ed4bd75814903fe9e6c32d70",
+    "title": "A Course of Pure Mathematics",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/38769",
+    "author": "G. H. Hardy",
+    "translator": "",
+    "edition": "Project Gutenberg #38769 (typeset PDF) — Cambridge University Press, 1921, third edition.",
+    "date": "2012-02-05",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #38769.",
+    "lane": "mathematics",
+    "tradition": "Calculus and analysis"
+  },
+  {
+    "id": "math41568",
+    "url": "https://gutenberg.pglaf.org/4/1/5/6/41568/41568-pdf.pdf",
+    "tags": [
+      [
+        "Mathematics",
+        "Foundations of mathematics"
+      ]
+    ],
+    "sha256": "d61cf671c97777ebc38d045dfb96f7b50028ff676f8edbc8af251f6ddc30d919",
+    "title": "An Introduction to Mathematics",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/41568",
+    "author": "Alfred North Whitehead",
+    "translator": "",
+    "edition": "Project Gutenberg #41568 (typeset PDF) — Home University Library, Williams & Norgate. No year on the digitized title page.",
+    "date": "2012-12-06",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #41568.",
+    "lane": "mathematics",
+    "tradition": "Foundations of mathematics"
+  },
+  {
+    "id": "math38986",
+    "url": "https://gutenberg.pglaf.org/3/8/9/8/38986/38986-pdf.pdf",
+    "tags": [
+      [
+        "Mathematics",
+        "Arithmetic and number theory"
+      ]
+    ],
+    "sha256": "d12ea41507d552acc4c6cebbf9aa71339f8bf5011c4e009f7cf29932c6d901cf",
+    "title": "Zahlentheorie",
+    "language": "de",
+    "source": "https://www.gutenberg.org/ebooks/38986",
+    "author": "Kurt Hensel",
+    "translator": "",
+    "edition": "Project Gutenberg #38986 (typeset PDF) — German. Berlin and Leipzig, G. J. Göschen, 1913.",
+    "date": "2012-02-26",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #38986.",
+    "lane": "mathematics",
+    "tradition": "Arithmetic and number theory"
+  },
+  {
+    "id": "math50992",
+    "url": "https://gutenberg.pglaf.org/5/0/9/9/50992/50992-pdf.pdf",
+    "tags": [
+      [
+        "Natural science",
+        "Statistical mechanics"
+      ]
+    ],
+    "sha256": "352fc37c96b095d7703a24efe5874e559bcf112b6ae9ca3af2931125b40632e8",
+    "title": "Elementary Principles in Statistical Mechanics",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/50992",
+    "author": "J. Willard Gibbs",
+    "translator": "",
+    "edition": "Project Gutenberg #50992 (typeset PDF) — New York, Scribner’s and London, Edward Arnold, 1902. PDF p. 3 reads “in Statistical Mechanics”.",
+    "date": "2016-01-22",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #50992.",
+    "lane": "science",
+    "tradition": "Statistical mechanics"
+  },
+  {
+    "id": "math50880",
+    "url": "https://gutenberg.pglaf.org/5/0/8/8/50880/50880-pdf.pdf",
+    "tags": [
+      [
+        "Natural science",
+        "Thermodynamics"
+      ]
+    ],
+    "sha256": "bebc3632866ac131693184a4a404691472e6023d5849d7f41cbe909ba0456b9b",
+    "title": "Treatise on Thermodynamics",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/50880",
+    "author": "Max Planck",
+    "translator": "Alexander Ogg",
+    "edition": "Project Gutenberg #50880 (typeset PDF) — Longmans, Green, 1903. English by Alexander Ogg. Title and translator’s notice on PDF pp. 3–4.",
+    "date": "2016-01-09",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #50880.",
+    "lane": "science",
+    "tradition": "Thermodynamics"
+  },
+  {
+    "id": "math29782",
+    "url": "https://gutenberg.pglaf.org/2/9/7/8/29782/29782-pdf.pdf",
+    "tags": [
+      [
+        "Natural science",
+        "Relativity and gravitation"
+      ]
+    ],
+    "sha256": "cbcd5354a86aff8174c39b1bbf39a39d7e8a5fec3213d1ad117057e1dd755c25",
+    "title": "Space, Time and Gravitation",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/29782",
+    "author": "Arthur S. Eddington",
+    "translator": "",
+    "edition": "Project Gutenberg #29782 (typeset PDF) — Cambridge University Press, 1920. Title on PDF p. 7, eclipse frontispiece credited to C. Davidson.",
+    "date": "2009-08-24",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #29782.",
+    "lane": "science",
+    "tradition": "Relativity and gravitation"
+  },
+  {
+    "id": "madhyamakavrttih00nagauoft",
+    "title": "मूलमध्यमककारिका · Mūlamadhyamakakārikā with the Prasannapadā of Candrakīrti",
+    "author": "Nāgārjuna (verses) and Candrakīrti (commentary)",
+    "translator": "",
+    "language": "sa",
+    "date": "1913",
+    "edition": "St Petersburg, Imperial Academy of Sciences, Bibliotheca Buddhica IV, ed. Louis de La Vallée Poussin, 1903–1913. Sanskrit in Devanagari, with French apparatus and Tibetan variants. OCR unreliable. Use the page images.",
+    "source": "https://archive.org/details/madhyamakavrttih00nagauoft",
+    "rights": "Public domain in the USA. Published by 1913. Editor died in 1938, so the Canadian term expired before the 2022 extension. Robarts Library, University of Toronto. The archive records NOT_IN_COPYRIGHT.",
+    "url": "https://archive.org/download/madhyamakavrttih00nagauoft/madhyamakavrttih00nagauoft.pdf",
+    "sha256": "55bbaee6f6385d6e899536a628285f4553dd585fea61500165d1b32a997964b4",
+    "evidence": "Toronto title leaf PDF p. 7, title and editor visible, date supplied in pencil. Toronto catalogue dates the volume to 1913. Compare the printed 1903 and 1913 title leaves at https://www.orientalstudies.ru/eng/images/pdf/bibliotheca_buddhica_4_1903-1913_vallee-poussin.pdf#page=1 . XXIV.18 and Candrakīrti on the chariot at pp. 503–504 (PDF 517–518), index on p. 647 (PDF 661). 682 PDF pages. Archive length and SHA-1 verified. Rights metadata at https://archive.org/metadata/madhyamakavrttih00nagauoft",
+    "lane": "religion",
+    "tradition": "Madhyamaka",
+    "tags": [
+      [
+        "Religion",
+        "Madhyamaka"
+      ],
+      [
+        "Religion",
+        "Buddhism"
+      ],
+      [
+        "Philosophy",
+        "Indian philosophy"
+      ]
+    ]
+  },
+  {
+    "id": "upanishads01mluoft",
+    "title": "The Upanishads, Part I",
+    "author": "Various",
+    "translator": "F. Max Müller",
+    "language": "en",
+    "date": "1879",
+    "edition": "Oxford, Clarendon Press, 1879. Sacred Books of the East, vol. I. English translation and notes. Historical transliteration, uneven OCR.",
+    "source": "https://archive.org/details/upanishads01mluoft",
+    "rights": "Public domain in the USA. Published 1879. Translator and series editor died in 1900, so the Canadian term expired before the 2022 extension. Robarts Library, University of Toronto. The archive records NOT_IN_COPYRIGHT.",
+    "url": "https://archive.org/download/upanishads01mluoft/upanishads01mluoft.pdf",
+    "sha256": "d974a0d787de9c7193fd7ec81282c2e7442ae7c2703e7131687c3b255c72b9b9",
+    "evidence": "Series and title leaves PDF pp. 9 and 11. Chāndogya VI.12–13, pp. 104–105 (PDF 218–219), VIII.1, pp. 125–127 (PDF 239–241). 448 PDF pages. Archive length and SHA-1 verified. Rights metadata at https://archive.org/metadata/upanishads01mluoft",
+    "lane": "religion",
+    "tradition": "Upanishads",
+    "tags": [
+      [
+        "Religion",
+        "Upanishads"
+      ],
+      [
+        "Religion",
+        "Hinduism"
+      ],
+      [
+        "Philosophy",
+        "Indian philosophy"
+      ]
+    ]
+  },
+  {
+    "id": "p2upanishads00mluoft",
+    "title": "The Upanishads, Part II",
+    "author": "Various",
+    "translator": "F. Max Müller",
+    "language": "en",
+    "date": "1884",
+    "edition": "Oxford, Clarendon Press, 1884. Sacred Books of the East, vol. XV. English translation and notes. Historical transliteration, uneven OCR.",
+    "source": "https://archive.org/details/p2upanishads00mluoft",
+    "rights": "Public domain in the USA. Published 1884. Translator and series editor died in 1900, so the Canadian term expired before the 2022 extension. Robarts Library, University of Toronto. The archive records NOT_IN_COPYRIGHT.",
+    "url": "https://archive.org/download/p2upanishads00mluoft/p2upanishads00mluoft.pdf",
+    "sha256": "b96554e30544f78284c602578a13380a28f04e69fbb608094504f71fcd379363",
+    "evidence": "Title leaf PDF p. 9. Kaṭha I.3.3–4, p. 12 (PDF 70), Bṛhadāraṇyaka I.1, p. 73 (PDF 131). Includes the Praśna Upanishad even though the archive summary drops that title. 452 PDF pages. Archive length and SHA-1 verified. Rights metadata at https://archive.org/metadata/p2upanishads00mluoft",
+    "lane": "religion",
+    "tradition": "Upanishads",
+    "tags": [
+      [
+        "Religion",
+        "Upanishads"
+      ],
+      [
+        "Religion",
+        "Hinduism"
+      ],
+      [
+        "Philosophy",
+        "Indian philosophy"
+      ]
+    ]
+  },
+  {
+    "id": "math32856",
+    "url": "https://gutenberg.pglaf.org/3/2/8/5/32856/32856-pdf.pdf",
+    "tags": [
+      [
+        "Language & ideas",
+        "Historical linguistics"
+      ],
+      [
+        "Language & ideas",
+        "Linguistics"
+      ]
+    ],
+    "sha256": "91263e6cb6959a3572383e9e6c4e503de337c11d96311d735bb993560a5d338c",
+    "title": "Lectures on the Science of Language",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/32856",
+    "author": "F. Max Müller",
+    "translator": "",
+    "edition": "Project Gutenberg #32856 (typeset PDF) — New York, Charles Scribner, 1862, from the revised second London edition. Lectures of 1861.",
+    "date": "2010-06-17",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #32856.",
+    "lane": "language",
+    "tradition": "Historical linguistics"
+  },
+  {
+    "id": "math24979",
+    "url": "https://gutenberg.pglaf.org/2/4/9/7/24979/24979-pdf.pdf",
+    "tags": [
+      [
+        "Religion",
+        "Early Christianity"
+      ]
+    ],
+    "sha256": "7ceb952ac652a3c34d6a19b4e1118518b7a5c3be6b5db08726fc9657c524a89b",
+    "title": "A Source Book for Ancient Church History",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/24979",
+    "author": "Joseph Cullen Ayer, Jr.",
+    "translator": "",
+    "edition": "Project Gutenberg #24979 (typeset PDF) — New York, Charles Scribner’s Sons, 1913. Joseph Cullen Ayer, Jr., selected historical documents.",
+    "date": "2008-04-02",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #24979.",
+    "lane": "religion",
+    "tradition": "Early Christianity"
+  },
+  {
+    "id": "seferyetsirahse00goldgoog",
+    "title": "ספר יצירה · Sepher Jeṣirah · Das Buch der Schöpfung",
+    "author": "Anonymous",
+    "translator": "Lazarus Goldschmidt",
+    "language": "he; de",
+    "date": "1894",
+    "edition": "Frankfurt am Main, J. Kauffmann, 1894. Pointed Hebrew with German translation, textual variants, introduction and notes by Lazarus Goldschmidt. An edited text combining readings, not a manuscript. Image-only body.",
+    "source": "https://archive.org/details/seferyetsirahse00goldgoog",
+    "rights": "Public domain in the USA. Published 1894. Goldschmidt died in 1950, so the Canadian term expired before the 2022 extension. Archive marks NOT_IN_COPYRIGHT. Preserve the Google scan notice for personal, noncommercial use.",
+    "url": "https://archive.org/download/seferyetsirahse00goldgoog/seferyetsirahse00goldgoog.pdf",
+    "sha256": "bba104ebd7f665948a7cec073f4fff5fec2f7ee22be745d4fe92ac005c8b6208",
+    "evidence": "Title and editor’s description PDF 7. Chapter II, §§IV–V, printed p. 55 (PDF 67), the gates. Chapter V, §IX, printed p. 67 (PDF 79), Gemini and the right foot. 108 PDF pages. Size and archive SHA-1 match. No access restriction flag or separate open licence claimed. Rights metadata at https://archive.org/metadata/seferyetsirahse00goldgoog",
+    "lane": "religion",
+    "tradition": "Jewish Kabbalah",
+    "tags": [
+      [
+        "Religion",
+        "Jewish Kabbalah"
+      ],
+      [
+        "Esotericism",
+        "Jewish Kabbalah"
+      ]
+    ]
+  },
+  {
+    "id": "pt01zoharalhatorah01ismi",
+    "title": "זהר על התורה · Zohar on the Torah · Genesis, first part",
+    "author": "Anonymous, traditionally attributed to Rabbi Shimon bar Yoḥai",
+    "translator": "",
+    "language": "arc; he",
+    "date": "1862",
+    "edition": "Izmir, press of Tsiyon Binyamin Roditi, 1862 per the Toronto record. First part on Genesis. Aramaic and Hebrew in Hebrew script, with marginalia and textual notes. University of Toronto volume 01, part 01. Use the page images.",
+    "source": "https://archive.org/details/pt01zoharalhatorah01ismi",
+    "rights": "Public domain in the USA. Nineteenth-century printing of a medieval work. Robarts Library, University of Toronto. Its historical imprint, text and apparatus predate current terms. Do not infer rights in later translations.",
+    "url": "https://archive.org/download/pt01zoharalhatorah01ismi/pt01zoharalhatorah01ismi.pdf",
+    "sha256": "b86b0849e02260c15acbeff0fa01eef9065fe88e4744ec9ac8fa423c62ac0956",
+    "evidence": "PDF 7 identifies Izmir, title, traditional attribution and first part of Genesis. PDF 19–20 opening rose exposition, folio 1a. PDF 21–23 discussion of Isaiah 40:26. PDF 566 ends the supplement to the first part. The archive language field alone misses the Aramaic. No claim of complete series coverage. 572 PDF pages. Size and archive SHA-1 match. No access restriction flag or separate open licence claimed. Rights metadata at https://archive.org/metadata/pt01zoharalhatorah01ismi",
+    "lane": "religion",
+    "tradition": "Jewish Kabbalah",
+    "tags": [
+      [
+        "Religion",
+        "Jewish Kabbalah"
+      ],
+      [
+        "Esotericism",
+        "Jewish Kabbalah"
+      ]
+    ]
+  },
+  {
+    "id": "korannachhandsch00leip",
+    "title": "القرآن الكريم · Qurʾān · Arabic text in the calligraphy of Ḥāfiẓ ʿOsmān",
+    "author": "Qurʾān",
+    "translator": "",
+    "language": "ar",
+    "date": "1890",
+    "edition": "Leipzig, 1890 according to the University of Toronto catalogue. Reproduces calligraphy attributed to Ḥāfiẓ ʿOsmān, dated 1094 AH. The printed place and date are supplied from the record. No modern translation. Read the page images, as the OCR is unreliable.",
+    "source": "https://archive.org/details/korannachhandsch00leip",
+    "rights": "Public domain in the USA. Historical Arabic text, seventeenth-century calligraphy and nineteenth-century reproduction per the Robarts Library, University of Toronto, catalogue. No claim to rights in any modern edition.",
+    "url": "https://archive.org/download/korannachhandsch00leip/korannachhandsch00leip.pdf",
+    "sha256": "964869a4d5fd4718cc33856a52159f189c2dc2947826abeb138e08cb9e80de73",
+    "evidence": "The German manuscript description is pencilled on PDF 5. Fātiḥa at PDF 8. Q 24:35 on PDF 492–493, Q 41:53 on PDF 681, Q 55:5–9 on PDF 756 and Q 114 on PDF 875. Calligrapher and date on PDF 877, with recitation markings explained in Persian on PDF 879. A historical facsimile, distinct from the 1924 Cairo printing. 884 PDF pages. Size and archive SHA-1 match. No access restriction flag or separate open licence claimed. Rights metadata at https://archive.org/metadata/korannachhandsch00leip",
+    "lane": "religion",
+    "tradition": "Islam",
+    "tags": [
+      [
+        "Religion",
+        "Islam"
+      ]
+    ]
+  },
+  {
+    "id": "bookofcontemplat00unde",
+    "title": "The Cloud of Unknowing",
+    "author": "Anonymous",
+    "translator": "",
+    "language": "en",
+    "date": "1922",
+    "edition": "London, John M. Watkins, second edition, 1922. Edited from British Museum MS Harley 674 with an introduction by Evelyn Underhill. Retain distinctions between the medieval author and modern editorial introduction.",
+    "source": "https://archive.org/details/bookofcontemplat00unde",
+    "rights": "Public domain in the USA. Published 1922. Underhill died in 1941, so the Canadian term expired before the 2022 extension. Pontifical Institute of Mediaeval Studies, University of Toronto.",
+    "url": "https://archive.org/download/bookofcontemplat00unde/bookofcontemplat00unde.pdf",
+    "sha256": "301ce102b52272c82df9e21262c2cab9cb3ee1bc1b1cadd9980a6f8d84a62eea",
+    "evidence": "Title and edition PDF 7. Chapter V on two clouds at PDF 89. Chapter LXX on knowing, PDF 299–301. The scan repeats some early leaves. Cite printed and PDF pages separately. 328 PDF pages. Size and archive SHA-1 match. No access restriction flag or separate open licence claimed. Rights metadata at https://archive.org/metadata/bookofcontemplat00unde",
+    "lane": "religion",
+    "tradition": "Christian contemplation",
+    "tags": [
+      [
+        "Religion",
+        "Christian contemplation"
+      ],
+      [
+        "Mysticism",
+        "Christian contemplation"
+      ]
+    ]
+  },
+  {
+    "id": "mysticismitsnat00sharuoft",
+    "title": "Mysticism: Its True Nature and Value, with The Mystical Theology and Letters I, II and V",
+    "author": "Alfred Bowyer Sharpe and Pseudo-Dionysius the Areopagite",
+    "translator": "Alfred Bowyer Sharpe",
+    "language": "en",
+    "date": "1910",
+    "edition": "London, Sands & Company, and St Louis, B. Herder, 1910. Sharpe’s study followed by his English translations of the Mystical Theology and letters to Caius and Dorotheus. The commentary and translated works are distinct.",
+    "source": "https://archive.org/details/mysticismitsnat00sharuoft",
+    "rights": "Public domain in the USA. Published 1910. Sharpe died in 1932, so the Canadian term expired before the 2022 extension. Kelly Library, University of Toronto. The archive states NOT_IN_COPYRIGHT.",
+    "url": "https://archive.org/download/mysticismitsnat00sharuoft/mysticismitsnat00sharuoft.pdf",
+    "sha256": "972a7968924e43b45de6b2b6f36b9b0547d5731decb0704cfc48b102e7ed33e0",
+    "evidence": "Permission to print dated 1910 on PDF 6, undated title with year supplied in pencil on PDF 7. Chapter XII and translated Mystical Theology begin on p. 207, PDF 221. Letter V on pp. 228–229, PDF 242–243. 260 PDF pages. Size and archive SHA-1 match. No access restriction flag or separate open licence claimed. Rights metadata at https://archive.org/metadata/mysticismitsnat00sharuoft",
+    "lane": "religion",
+    "tradition": "Christian mysticism",
+    "tags": [
+      [
+        "Religion",
+        "Christian mysticism"
+      ],
+      [
+        "Mysticism",
+        "Christian mysticism"
+      ]
+    ]
+  },
+  {
+    "id": "math57119",
+    "url": "https://gutenberg.pglaf.org/5/7/1/1/57119/57119-pdf.pdf",
+    "tags": [
+      [
+        "Esotericism",
+        "Gnostic texts and their reception"
+      ],
+      [
+        "Religion",
+        "Early Christianity"
+      ]
+    ],
+    "sha256": "1c29a5e9b9812137aec6bda8114700aa0c186d59a1d5db8c320e31dac80aecba",
+    "title": "An Account of the Life and Writings of S. Irenæus, Bishop of Lyons and Martyr",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/57119",
+    "author": "James Beaven",
+    "translator": "",
+    "edition": "Project Gutenberg #57119 (typeset PDF) — London, J. G. F. & J. Rivington, 1841. James Beaven’s nineteenth-century account of Irenaeus and his opponents.",
+    "date": "2018-05-08",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #57119.",
+    "lane": "esotericism",
+    "tradition": "Gnostic texts and their reception"
+  },
+  {
+    "id": "b30340159",
+    "title": "The Fame and Confession of the Fraternity of R: C: Commonly, of the Rosie Cross",
+    "author": "Anonymous. Preface by Eugenius Philalethes (Thomas Vaughan)",
+    "translator": "Unidentified",
+    "language": "en",
+    "date": "1652",
+    "edition": "London, J. M. for Giles Calvert, 1652. Wellcome Collection, EPB/A/69096.3, ESTC R200745. The imprint is smudged. Wellcome dates the printing to 1652, the Internet Archive record to 1658. Image facsimile with imperfect OCR.",
+    "source": "https://archive.org/details/b30340159",
+    "rights": "Public domain in the USA. Seventeenth-century edition. Public Domain Mark 1.0. https://creativecommons.org/publicdomain/mark/1.0/ Status identified by the Wellcome Collection, London, and in the Internet Archive item rights field. https://wellcomecollection.org/works/eydwf6pc",
+    "url": "https://archive.org/download/b30340159/b30340159.pdf",
+    "evidence": "Wellcome Collection EPB/A/69096.3. Its catalogue records a smudged last digit and 1652. https://wellcomecollection.org/works/eydwf6pc. Internet Archive b30340159 metadata lists date 1658 and Public Domain Mark 1.0. Tested derivative matches size and both archive checksums. 148 PDF pages, title p. 11, front address p. 14 identifies an unknown translator of the Fama. Gutter cuts affect some text. Confirm readings against images. Translation of the Confession also unconfirmed. Rights metadata at https://creativecommons.org/publicdomain/mark/1.0/",
+    "sha256": "0065152db5805d08ada8e05d436e6e541692e1401516803345e7bbbd6874c58f",
+    "lane": "esotericism",
+    "tradition": "Rosicrucianism",
+    "tags": [
+      [
+        "Esotericism",
+        "Rosicrucianism"
+      ]
+    ]
+  },
+  {
+    "id": "nanak-prakash-ms",
+    "title": "ਸ੍ਰੀ ਨਾਨਕ ਪ੍ਰਕਾਸ਼ · Sri Nanak Prakash (manuscript witness)",
+    "author": "Kavi Santokh Singh",
+    "translator": "",
+    "language": "bra",
+    "date": "Undated",
+    "edition": "Braj verse in Gurmukhi script. Panjab Digital Library manuscript facsimile, undated copy of a work completed in 1823. The Guru Nanak portion read with Suraj Prakash. No modern commentary. Completeness and scribal date unverified. Read the images, as the OCR is unreliable.",
+    "source": "https://archive.org/details/nanakparkash_misc",
+    "rights": "Public domain in the USA. Nineteenth-century text by Santokh Singh, who died in 1843. The source marks the manuscript facsimiles Public Domain Mark 1.0.",
+    "url": "https://archive.org/download/nanakparkash_misc/nanakprakash_fullmanuscript_text.pdf",
+    "sha256": "070f0b2001051caaf07f204ae530bade7df3b07d5bc443c777080622e2d8991f",
+    "evidence": "The archive record, ark:/13960/s2f8bjzqrx8, marks the collection PDM 1.0. The digitizer is named in each sampled image. The red-bordered opening has an invocation and the title Sri Nanak Prakas at PDF 12. Folio 2 is visible on PDF 13 and folio 503 on PDF 1015. The record warns of possible gaps. No complete-edition claim, despite the filename. The Punjabi University Encyclopaedia of Sikhism entries on Santokh Singh and Sri Gur Pratap Suraj Granth distinguish the 1823 poem from the later narrative. Archive language pan refers to the collection. Braj is the literary language. 1,024 PDF images. The 25,272,642 bytes and SHA-1 match the archive record. Rights metadata at https://creativecommons.org/publicdomain/mark/1.0/",
+    "lane": "religion",
+    "tradition": "Sikh historical literature",
+    "tags": [
+      [
+        "Religion",
+        "Sikh historical literature"
+      ],
+      [
+        "Religion",
+        "Sikhism"
+      ]
+    ]
   }
 ]

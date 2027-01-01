@@ -11,11 +11,17 @@ import tempfile
 import threading
 import time
 from urllib.error import HTTPError
+from urllib.parse import urlsplit
 
 from install_sol import default_sol, managed_shell, stage
 from library_sync import active_library, initialize, import_private, read_catalog, reviewed_catalog, sync_one, fetch_book
 
 SOURCE = Path(__file__).resolve().parent
+
+
+def rate_limited(exc):
+    return isinstance(exc,HTTPError) and (exc.code==429 or
+        (exc.code==503 and exc.headers and exc.headers.get('Retry-After')))
 
 
 def choose_library(sol_dir):
@@ -69,7 +75,7 @@ def sync(root,index=SOURCE/'catalog.json',fetcher=None,pause=time.sleep,shelf=No
             counts['failed']+=1
             errors.append((row['id'],type(exc).__name__))
             print(f'{n}/{len(rows)} pending: {row["id"]} ({type(exc).__name__})',flush=True)
-            if isinstance(exc,HTTPError) and exc.code==429:
+            if rate_limited(exc):
                 print('Source rate limit reached. Existing books are saved; run update later.',flush=True)
                 break
             pause(1)
@@ -109,8 +115,7 @@ def parallel_sync(root,rows,fetcher,workers):
         counts['failed']+=1
         errors.append(row['id'])
         print(f'{n}/{len(rows)} pending: {row["id"]} ({type(exc).__name__})',flush=True)
-        if isinstance(exc,HTTPError) and (exc.code==429 or
-                exc.code==503 and exc.headers and exc.headers.get('Retry-After')):
+        if rate_limited(exc):
             stopped.set()
             retry=exc.headers.get('Retry-After','') if exc.headers else ''
             print('Source asked us to slow down. Existing books are saved; resume later.'+
@@ -120,6 +125,8 @@ def parallel_sync(root,rows,fetcher,workers):
         # Project Gutenberg and Archive each get at least one second between
         # starts, even across workers; redirects stay in the reviewed families.
         family='gutenberg' if row['format']=='epub' or 'gutenberg' in row.get('url','') else 'archive'
+        if row.get('license'):
+            family=urlsplit(row['url']).hostname
         while not stopped.is_set():
             with gate:
                 delay=next_start.get(family,0)-time.monotonic()
@@ -133,7 +140,7 @@ def parallel_sync(root,rows,fetcher,workers):
         try:
             fetcher(row,path)
         except HTTPError as exc:
-            if exc.code==429 or (exc.code==503 and exc.headers and exc.headers.get('Retry-After')):
+            if rate_limited(exc):
                 stopped.set()
             raise
         return path

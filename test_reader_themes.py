@@ -164,6 +164,13 @@ def check():
             assert request('/study/study.sqlite')[0]==404
             assert request('/_sol/actions/thoth.study_review',body=b'{}',agent=True)[0]==404
             assert request('/wireframes.json',False)[0]==403
+            assert request('/guides.json',False)[0]==403
+            assert request('/studies/index.md')[0]==404
+            assert request('/studies/../wireframes.json')[0]==404
+            public=json.loads(request('/guides.json')[2])
+            assert 'index.md' in public['pages'] and 'newton.md' in public['pages']
+            assert not public['available']  # Synthetic local editions have no public record.
+            assert list(public)==['pages','available']
             assert request('/%2e%2e/wireframes.json')[0]==404
             assert request('/.research.json')[0]==404
             assert request('/cover/epub',False)[0]==403

@@ -1,5 +1,6 @@
 """Stage only the app shell. Sol copies this directory at installation."""
 import json
+from guides import guides
 import os
 from pathlib import Path
 import shutil
@@ -29,7 +30,13 @@ def stage(folder, portable=False, library=None):
     for name in ('catalog.json', 'search.db', 'books'):
         if not portable and not (library / name).exists():
             raise SystemExit('Extract the offline library first.')
-    for name in ('research.py','study.py','library_sync.py','build.py','board.js','study.html','study.css','study.js','app.js','style.css','index.html','reader.py','covers.py','fetch.py','queue.tsv','catalog.json','LICENSE','epub-theme.css'):
+    (folder/'studies').mkdir()
+    for name, markdown in guides().items():
+        (folder/'studies'/name).write_text(markdown, encoding='utf-8')
+    (folder/'sources').mkdir()
+    for name in ('licensed.json','works.json','held.json'):
+        shutil.copyfile(root/'sources'/name, folder/'sources'/name)
+    for name in ('guides.py','guides.html','guides.css','guides.js','research.py','study.py','library_sync.py','build.py','board.js','study.html','study.css','study.js','app.js','style.css','index.html','reader.py','covers.py','fetch.py','queue.tsv','catalog.json','LICENSE','epub-theme.css'):
         shutil.copyfile(root/name, folder/name)
     for name in ('app.json','icon.svg','ICON-LICENSE.txt'):
         shutil.copyfile(root/'sol'/name, folder/name)

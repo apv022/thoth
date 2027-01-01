@@ -1,0 +1,53 @@
+# What can we count in a sacred text?
+
+Try three problems. How many pairs can twenty-two letters form? Which foot belongs to the sign of Gemini? How many words separate the first three occurrences of Elohim in Genesis? For the foot, even a choice between left and right depends on which edition you open. For the two counts, the essential first step is to say what counts as one.
+
+## Two books and two kinds of evidence
+
+Sefer Yetzirah, the Book of Formation, describes creation through number, letters and acts of combination. Its history matters. Peter Hayman, [Sefer Yesira, 2004, publisher’s description](https://www.mohrsiebeck.com/en/book/sefer-yesira-9783161587955/), prints the Short, Long and Saadyan recensions in parallel. These are distinct transmitted forms of the text. A line numbered 5 in one can occupy a different position in another. Tzahi Weiss, [Sefer Yeṣirah and Its Contexts, 2018, synopsis](https://www.pennpress.org/9780812249903/sefer-yeirah-and-its-contexts/), distinguishes tenth-century attestation from his argument for a seventh-century origin. An early date reconstructed by a historian, the traditional attribution to Abraham and the dates of surviving copies answer different questions.
+
+The Zohar offers extended readings of the Torah. Its stories place teachings in the mouths of ancient sages. The [Izmir title leaf](https://archive.org/download/pt01zoharalhatorah01ismi/pt01zoharalhatorah01ismi.pdf#page=7) names Rabbi Shimon bar Yoḥai. Arthur Green traces the appearance of Zohar passages in Castilian and Catalonian works toward the end of the thirteenth century and discusses Moses de León’s role in circulating them. Authorship remains contested. See Green, [Introduction, §IV, in Daniel C. Matt’s Pritzker edition, vol. I, Stanford, 2004](https://supress.sites-pro.stanford.edu/sites/supress/files/media/file/4810_Front_Matter.pdf#page=50). The Izmir printing, catalogued as 1862, is a much later witness. Here we use its first part on Genesis, in Aramaic and Hebrew.
+
+## A printer’s puzzle
+
+Read [Sefer Yetzirah I.1–3, Lazarus Goldschmidt, Frankfurt, 1894, p. 49](https://archive.org/download/seferyetsirahse00goldgoog/seferyetsirahse00goldgoog.pdf#page=61). Thirty-two paths open the book. Ten sefirot and twenty-two foundational letters fill out the count. The ten are set beside fingers, five facing five. In [I.4–5, p. 50](https://archive.org/download/seferyetsirahse00goldgoog/seferyetsirahse00goldgoog.pdf#page=62), the text insists on exactly ten and then pairs beginning with end, good with evil, and the six directions in three opposed pairs. The last three pairs could mark axes in a room. Taking three steps east teaches little about how to move from evil toward good. A common pattern of pairing organizes strikingly different relations.
+
+Now inspect the German column of I.2. It gives three mothers, seven doubles and “drei einfache”, three simple letters. They add to thirteen. The facing Hebrew says שתים עשרה, twelve. At [II.1, p. 54](https://archive.org/download/seferyetsirahse00goldgoog/seferyetsirahse00goldgoog.pdf#page=66) the German also gives twelve, producing the expected twenty-two. Compare [W. Wynn Westcott’s second edition, 1893, I.2](https://archive.org/download/sepheryetzirahb00rittgoog/sepheryetzirahb00rittgoog.pdf#page=20). The strong reading is twelve. The mismatch at I.2 looks like a slip in the German printing or translation. We cannot tell from the leaf who introduced it. Inventing a hidden thirteen-letter alphabet would take much more evidence.
+
+There is a genuine interpretive difference nearby. In I.2 Goldschmidt renders sefirot belimah with language of numbers and absence. Westcott keeps “Sephiroth” and qualifies them as “ineffable”. One directs attention to counting, the other to limits on speech. The ten fingers and the paired depths give us a starting point before we bring any later diagram of emanations to the passage.
+
+## The 231 gates
+
+Read [Goldschmidt II.4–5, p. 55](https://archive.org/download/seferyetsirahse00goldgoog/seferyetsirahse00goldgoog.pdf#page=67) alongside [Westcott II.4–5, p. 18](https://archive.org/download/sepheryetzirahb00rittgoog/sepheryetzirahb00rittgoog.pdf#page=23). The letters go around a circle. The instructions pair each letter with the rest and describe movement in both directions. The playful Hebrew contrast between ענג, delight, and נגע, affliction, rewards looking at the letters. Read the first sequence from right to left. Move its first letter to the end. This is a cyclic rearrangement of three letters. Simply reversing the whole sequence would give a different result.
+
+Here is one reconstruction of the stated number of gates.
+
+- Draw four letters at distinct points on a circle. Connect each point to every other point once. You should have six connections. Counting only the two diagonals loses four edges.
+- With twenty-two points, each has twenty-one possible partners. Counting from both ends gives 22 × 21 = 462 directed choices. A connection counted once, regardless of direction, gives 462 ÷ 2 = 231. Alternatively add the twenty-one new partners of the first letter, twenty of the next, and so on down to one.
+- Ask which condition did the work. Uneven spacing leaves the count unchanged. So does drawing the letters in two rows. Allow a letter to pair with itself and there are twenty-two additional undirected possibilities. Count each direction separately and the original total doubles.
+
+The arithmetic explains the count under explicit assumptions. It cannot by itself explain why the text joins the permutations of letters to creation or assigns moral significance to their order. For a situation in which changing the placement of points really matters, compare [geometrical construction and proportion](geometry.md).
+
+## Which foot?
+
+The question sounds trivial until a modern chart presents its answer as timeless. [Goldschmidt III.5–7, p. 57](https://archive.org/download/seferyetsirahse00goldgoog/seferyetsirahse00goldgoog.pdf#page=69) moves among world, year and embodied life. Heat and cold have a temperate middle. Fire and water yield places for air to mediate. Head and belly enter another arrangement. Compare [Westcott III.3–5, p. 19](https://archive.org/download/sepheryetzirahb00rittgoog/sepheryetzirahb00rittgoog.pdf#page=24), who explicitly calls the mediating bodily region the chest. The recurring third term complicates any simple reading of the text as a system of opposing forces.
+
+The twelve letters invite a more detailed comparison. Find zayin in [Goldschmidt V.9, p. 67](https://archive.org/download/seferyetsirahse00goldgoog/seferyetsirahse00goldgoog.pdf#page=79). Its grouping brings together walking, Gemini, Sivan and the right foot. The Hebrew and German agree on the side. Turn to [Westcott, Supplement to Chapter V, item 3, p. 24](https://archive.org/download/sepheryetzirahb00rittgoog/sepheryetzirahb00rittgoog.pdf#page=29). Movement, Gemini and Sivan recur. This time it is the left foot. Read Westcott’s heading and warning. He identifies his list as a modern illustration.
+
+The two witnesses agree on the form of a one-to-one assignment and disagree about a value. We have evidence of different assignments in print. We would need to follow the variant readings and establish a chain of sources before claiming either was original. Neither list provides observations linking a person’s birth month to the use of a particular foot. Compare [the sacrificial horse](indic.md) and [the zodiac as a way of arranging a Sikh historical poem](sikh.md). An author can use an ordered series to organize a meditation or a narrative without making a prediction.
+
+## A flower between names
+
+The Zohar begins by reading [Song of Songs 2.2, Revised JPS, 2023](https://www.sefaria.org/Song_of_Songs.2.2?lang=bi) alongside Genesis. A beloved stands out among other women as a flower among thorns. In [Zohar I, 1a, Izmir opening](https://archive.org/download/pt01zoharalhatorah01ismi/pt01zoharalhatorah01ismi.pdf#page=19), Rabbi Ḥizkiyah identifies the flower with the Community of Israel. Red and white bring judgment and mercy into view. The English [Soncino translation, Introduction 1.1–2](https://www.sefaria.org/Zohar%2C_Introduction.1.1-2?lang=bi&ven=english%7CThe_Zohar%3B_London%2C_Soncino_Press%2C_1933) chooses a lily, as does Revised JPS in the Song. The [Sefaria community rendering, 1.1](https://www.sefaria.org/Zohar%2C_Introduction.1.1?ven=english%7CSefaria_Community_Translation) chooses a rose. The theological argument turns on enclosure, colour and number. Deciding the botanical species would not settle it.
+
+To reproduce the count, open [Genesis 1.1–3, Miqra according to the Masorah, Sefaria](https://www.sefaria.org/Genesis.1.1-3?lang=bi) or the [Hebrew with JPS 1917, Mechon Mamre](https://mechon-mamre.org/p/pt/pt0101.htm). Mark the first three appearances of אלהים, Elohim. Exclude the marked word itself. Count the two words joined by the short horizontal mark in על־פני separately each time.
+
+- Before the second occurrence, count four words left in verse 1 and nine in verse 2. The result is thirteen.
+- Before the third, count four words left in verse 2 and the first word of verse 3. The result is five.
+- Repeat with each joined pair counted as a single unit. The counts become twelve and four. Counting English words introduces the decisions of a translator as well.
+
+The [continuation on the next page](https://archive.org/download/pt01zoharalhatorah01ismi/pt01zoharalhatorah01ismi.pdf#page=20) places the thirteen qualities of mercy around the community. The five encircling leaves lead to a cup of blessing held on five fingers. A count in a text has become a way to see protection and to attend to the gesture of a hand. The interpretation is religiously substantial even though counting the words alone cannot tell us what mercy means.
+
+For a practical comparison, read [Pirkei Avot 1.6, Joshua Kulp’s Mishnah Yomit translation](https://www.sefaria.org/Pirkei_Avot.1.6?lang=bi). Joshua ben Peraḥiah links finding a teacher and acquiring a companion with judging favourably. Invite a reader to make the strongest case for an interpretation you initially dismissed. Ask what would count against it. A generous reading of the German slip can leave its author unknown while still correcting the count.
+
+Sources and page images checked 1 January 2027. Section numbers for Sefer Yetzirah follow each named edition. Goldschmidt’s Hebrew text is an editorial reconstruction. For a disputed reading, consult the manuscript evidence in Hayman before treating it as representative of a whole tradition.

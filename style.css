@@ -9,6 +9,9 @@ header .brand{font-size:1.2rem;font-weight:750;letter-spacing:-.04em;display:fle
 header .brand img{display:block;flex:none;width:36px;height:36px;border-radius:8px}
 .sidebar-top{display:flex;align-items:center;justify-content:space-between;gap:.7rem}
 #sidebar-panel{display:flex;flex-direction:column;gap:.6rem;min-height:0;overflow:auto}
+#other-editions{margin:0 0 .75rem}
+#other-editions div{display:grid;gap:.35rem;margin-top:.4rem}
+#other-editions button{font-size:.9rem;overflow-wrap:anywhere;text-align:left;white-space:normal}
 #shelf-nav,#recent-nav{display:grid;gap:3px;margin:0;align-items:stretch}
 #shelf-nav button,#recent-nav button{display:flex;justify-content:space-between;gap:.5rem;align-items:center;width:100%;text-align:left;background:transparent;color:#e5e5e5;border:0;border-radius:10px;padding:.65rem .7rem;min-height:44px;font-size:.91rem;line-height:1.25}
 #shelf-nav button:hover,#recent-nav button:hover,#sidebar-tools a:hover{background:#202020;color:#fff}
@@ -125,8 +128,8 @@ html.immersive{overflow:hidden;overscroll-behavior:none}
 .immersive #frame:empty,.immersive #pdf-dark:has(#pdf-text[open]) #pdf-viewport{display:none}
 .immersive #pdf-text{overflow:auto;touch-action:pan-y pinch-zoom}
 .immersive #reading iframe{display:block;margin:0;border:none;width:100%;height:100%}
-#study-link{display:flex;justify-content:space-between;text-decoration:none;font-weight:600;padding:.65rem .7rem;border:1px solid var(--thoth-line);border-radius:10px;font-size:.91rem}
-#study-link:hover{background:var(--thoth-hover)}
+#guides-link,#study-link{display:flex;justify-content:space-between;text-decoration:none;font-weight:600;padding:.65rem .7rem;border:1px solid var(--thoth-line);border-radius:10px;font-size:.91rem}
+#guides-link:hover,#study-link:hover{background:var(--thoth-hover)}
 
 /* Edition artwork and typeset jackets share a fixed footprint. */
 article>div:last-child:not(:nth-child(2)){grid-column:1/-1}

@@ -1,8 +1,29 @@
 from pathlib import Path
 import hashlib, json, itertools, subprocess, time, threading, concurrent.futures, zipfile, re
 from xml.etree import ElementTree as ET
+from urllib.error import HTTPError
 base=Path('library/local')
 books=base/'books'
+
+def shell_records(name):
+    # Read policy from the installed reader, never from an imported library.
+    path=Path(__file__).resolve().parent/'sources'/(name+'.json')
+    return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else []
+
+HELD={b['id']:b for b in shell_records('held')}
+HELD_DIGESTS={b['sha256'] for b in HELD.values()}
+
+def on_hold(row):
+    return row.get('hold') or row.get('id') in HELD or row.get('sha256') in HELD_DIGESTS
+
+def pdf_editions():
+    scans = []
+    for name in ('scans', 'licensed'):
+        path = Path('sources') / (name + '.json')
+        if path.is_file():
+            scans.extend(json.loads(path.read_text(encoding='utf-8')))
+    return scans
+
 def selections():
     lanes=[]
     banned=set(re.findall(r'gutenberg.org/ebooks/(\d+)',Path('sources/gaps.tsv').read_text()))
@@ -31,41 +52,60 @@ def package(z,i):
     return root,Path(name).parent
 
 stop=threading.Event()
+gate=threading.Lock()
+next_start=0.0
+
+
+def wait_turn(interval):
+    """Space request starts even when queued workers become free together."""
+    global next_start
+    with gate:
+        if stop.wait(max(0,next_start-time.monotonic())):
+            return False
+        next_start=time.monotonic()+interval
+        return True
+
+
 def acquire(i,scan=None):
-    if stop.is_set(): return
+    if stop.is_set() or on_hold(scan or {'id':i}): return
     tmp=books/f'{i}.part'
     try:
-        res=subprocess.run(['curl','-sSL','--max-time','300' if scan else '70','--max-filesize','500000000' if scan else '80000000','-w','%{http_code}',scan['url'] if scan else url(i),'-o',tmp],stdout=subprocess.PIPE)
-        if res.stdout==b'429': stop.set()
-        if res.returncode or res.stdout!=b'200': raise ValueError(res.stdout)
+        # Use the same size, origin and redirect checks as an installed reader.
+        from library_sync import fetch_book, check_epub
+        tmp.unlink(missing_ok=True)
+        if not wait_turn(5 if scan else 1): return
+        fetch_book(dict(scan,format='pdf') if scan else dict(id=i,format='epub'),tmp)
         if scan:
             if hashlib.sha256(tmp.read_bytes()).hexdigest()!=scan['sha256']:
                 raise ValueError('Scan changed, review edition again')
             subprocess.run(['pdfinfo',tmp],stdout=subprocess.DEVNULL,check=True)
             tmp.replace(books/f'{i}.pdf')
         else:
+            check_epub(tmp)
             with zipfile.ZipFile(tmp) as z:
                 package(z,i)
-                if z.testzip(): raise ValueError('Bad CRC')
             tmp.replace(books/f'{i}.epub')
         print(i,'ok',flush=True)
     except Exception as e:
+        if isinstance(e,HTTPError) and (e.code==429 or
+                (e.code==503 and e.headers and e.headers.get('Retry-After'))):
+            stop.set()
         tmp.unlink(missing_ok=True)
         print(i,repr(e),flush=True)
 
 if __name__=='__main__':
     books.mkdir(parents=True,exist_ok=True)
     pd=set((base/'pd').read_text().split())
-    scans=json.loads(Path('sources/scans.json').read_text())
+    scans=pdf_editions()
     available={s['id'] for s in scans}
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         for i in selections():
             if stop.is_set(): break
             if i in pd and 'math'+i not in available and not (books/f'{i}.epub').exists():
                 pool.submit(acquire,i)
-                time.sleep(1)
+                stop.wait(1)
     for scan in scans:
         if stop.is_set(): break
+        if scan['id'].startswith('math') and scan['id'][4:].isdigit() and scan['id'][4:] not in pd: continue
         if not (books/(scan['id']+'.pdf')).exists():
             acquire(scan['id'],scan)
-            time.sleep(5)

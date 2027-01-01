@@ -1,11 +1,15 @@
 """Offline consistency checks for a built library, including all book bytes."""
 import csv,hashlib,json,sqlite3,zipfile,subprocess
 from collections import Counter
-from fetch import base,books,package,Path,selections
+from fetch import base,books,package,Path,selections,HELD
 
 def verify():
     manifest=json.loads(Path('catalog.json').read_text())
     local=json.loads((base/'catalog.json').read_text())
+    active={b['id'] for b in local}
+    for b in manifest:
+        if b.get('hold'): assert HELD.get(b['id'])==b,b['id']
+    manifest=[b for b in manifest if not b.get('hold') or b['id'] in active]
     pd=set((base/'pd').read_text().split())
     db=sqlite3.connect(base/'search.db')
     assert db.execute('PRAGMA quick_check').fetchone()==('ok',)

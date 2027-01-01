@@ -1,0 +1,62 @@
+# The brotherhood that asks to be corrected
+
+A traveller breaks his journey at Damascus. He hears about the wise men of another place, changes his plans, hires transport and goes to meet them. In one English book he seems to travel from Damascus to Damascus. On an earlier leaf the person who sent the book to press tells us exactly how that happened. Why leave the error in place?
+
+This small puzzle is an entry into a more consequential one. The *Fama Fraternitatis* proposes a fellowship that can learn from its mistakes, yet much of what would let outsiders check its story remains secret. Follow a place name, a seed, a promise and a pair of scales through three early Rosicrucian works. Each makes different demands on a reader’s trust.
+
+## Which year belongs to which story?
+
+The *Fama* first appeared in print at Kassel in 1614. The Latin *Confessio Fraternitatis* followed in 1615. Our [Dresden copy of Wilhelm Wessel’s Kassel printing, 1615](https://sachsen.digital/werk/170707/1) binds a German *Fama*, Latin *Confessio* and German *Confession* together. The related *Chymische Hochzeit* or *Chemical Wedding* places 1459 in its title. Look down to the Strasbourg imprint and the date is 1616. Moving its hero back in time gives him a past. The imprint dates this particular public telling. Compare [Lyke de Vries, *Reformation, Revolution, Renovation*, Brill, 2022, introduction, p. 1 and n. 2](https://www.degruyterbrill.com/document/isbn/9789004249394/html) and [the *Wedding*, title page and colophon, pp. 1 and 147](https://sammlungen.ub.uni-frankfurt.de/vd17/download/pdf/13783080#page=1).
+
+There is evidence of earlier circulation. Adam Haslmayr said he had read the *Fama* in 1610. De Vries identifies Johann Valentin Andreae and Tobias Hess as plausible collaborators on the two manifestos. That remains an attribution. A reader’s report about a manuscript and a catalogue’s choice of author answer different questions from whether a travelling founder lived the life described. See [de Vries, ch. 3, p. 178, especially nn. 58–62](https://brill.com/display/book/9789004249394/9789004249394_webready_content_text.pdf#page=190) and [Frankfurt’s record for Andreae’s *Wedding*, VD17 30:754854N](https://sammlungen.ub.uni-frankfurt.de/vd17/content/titleinfo/13783080).
+
+## The place that disappeared
+
+Read the journey twice.
+
+- In the [German *Fama*, 1615, pp. 4–5](https://digital.slub-dresden.de/data/kitodo/AndrFama_475557328/AndrFama_475557328_tif/jpegs/AndrFama_475557328.pdf#page=10), illness keeps C.R. at *Damascum* on his way to Jerusalem. Talk of the wise at *Damcar in Arabia* displaces Jerusalem as his goal. The people who receive him already know his name. He improves his Arabic and renders a mysterious book M into Latin. Language study sits alongside a claim of extraordinary recognition.
+- In the [English *Fame*, London, J. M. for Giles Calvert, pp. 4–5](https://archive.org/download/b30340159/b30340159.pdf#page=84), *Damasco* does duty for both names. The payment for a journey survives. In [“The Publisher to the Reader,” sig. A3v](https://archive.org/download/b30340159/b30340159.pdf#page=14), the writer attributes the *Fama* translation to an “unknown hand,” identifies the mistake and declines to correct another person’s labour. The same writer claims the preface. The prominent name Eugenius Philalethes on the [title page](https://archive.org/download/b30340159/b30340159.pdf#page=11) can too easily persuade a cataloguer that the translator has signed.
+
+The publisher gives readers a correction while allowing the faulty reading to circulate. A reader who copies just the story loses the means of detecting the loss. We can now recover the distinction between two names. To locate Damcar on a modern map or establish a historical line of instruction from its inhabitants would take independent evidence. One preserved word cannot supply either.
+
+The route continues through Egypt to Fez. Here the important traffic is in objections. The story praises annual exchanges among Arabs and Africans, including occasions when experience has weakened a previous conclusion. It uses such exchange to reproach German scholars who withhold knowledge. At the same time C.R. judges local magic and religious teaching by the standard of his own Christian faith. The Latin *Confessio* goes on to attack both Muhammad and the pope. Admiration for a way of learning coexists with sharp religious exclusion. These passages tell us how the authors imagine reform in Europe. A history of learning in Fez would need witnesses from Fez. See [*Fama*, pp. 6–7](https://digital.slub-dresden.de/data/kitodo/AndrFama_475557328/AndrFama_475557328_tif/jpegs/AndrFama_475557328.pdf#page=12) and [*Confessio*, ch. I, p. 44](https://digital.slub-dresden.de/data/kitodo/AndrFama_475557328/AndrFama_475557328_tif/jpegs/AndrFama_475557328.pdf#page=48).
+
+## How can a world fit inside a person?
+
+At the turn from [pp. 7 to 8 of the *Fama*](https://digital.slub-dresden.de/data/kitodo/AndrFama_475557328/AndrFama_475557328_tif/jpegs/AndrFama_475557328.pdf#page=13), a kernel holds a whole tree or fruit. In the same way a small human being holds the great world. Then the image changes. Religion, civic order, health, bodily members, language, words and works should sound together in tune with God, heaven and earth. The [English p. 7](https://archive.org/download/b30340159/b30340159.pdf#page=87) makes the bodily reading especially easy by rendering *in einem kleinen Menschen* as “in the little body of Man.”
+
+Try lingering over the change from seed to music. A seed lets us think of potential. What might develop if conditions allow? A melody lets us judge agreement among parts that have unlike jobs. Someone’s trade, speech and worship might contradict one another. The passage gives that discord a theological cause, attributing error and discord to the devil. In this reading the human microcosm is a demanding standard for conduct. It can indict the very person who claims to mirror the whole.
+
+For a geometric claim of self-similarity we would need a transformation, a scale factor and a feature preserved under it. Neither growing into a tree nor bringing one’s conduct into harmony specifies these. Try the [calculation with a repeatedly divided curve](scale.md). Which parts of the *Fama* would that calculation leave out? Conversely, could the conviction that the good always agrees with itself tempt an investigator to dismiss unwelcome observations as moral defects?
+
+## Giving something away while keeping a secret
+
+Read the paragraph directly before the six rules in [the German *Fama*, pp. 18–19](https://digital.slub-dresden.de/data/kitodo/AndrFama_475557328/AndrFama_475557328_tif/jpegs/AndrFama_475557328.pdf#page=22) and [the English, pp. 14–15](https://archive.org/download/b30340159/b30340159.pdf#page=94). Eight trained brothers disperse so that learned people can scrutinize their axioms in secret and so the brothers can inform each other of observations and errors. The agreements give this intention a practical shape.
+
+- Treat the sick without charge and dress according to local custom. A stranger can benefit without knowing the group’s name.
+- Meet annually or explain an absence, and choose a worthy successor. Observations have somewhere to go, even across generations.
+- Keep the identifying sign R.C. and keep the fraternity secret for a hundred years. Someone has to decide who counts as an insider.
+
+The offer at the end complicates matters. The brethren ask Europe’s learned readers to examine their disciplines and reply in print, jointly or singly. They promise that replies will reach them while withholding their names and meetings. A reader can scrutinize the proposal publicly. The witnesses who might confirm the group’s work remain beyond reach. See [English *Fama*, p. 31](https://archive.org/download/b30340159/b30340159.pdf#page=111).
+
+What, in this arrangement, counts as a valuable result? The pamphlet mocks treating the transmutation of metals as philosophy’s highest achievement. It can afford to demote making gold to a sideline precisely because it claims much greater powers for the true philosopher. It would be a mistake to take the attack on gold seekers as a rejection of alchemy. Compare [German *Fama*, pp. 37–38](https://digital.slub-dresden.de/data/kitodo/AndrFama_475557328/AndrFama_475557328_tif/jpegs/AndrFama_475557328.pdf#page=41) with the distinct purposes of the [commentators on the Emerald Tablet](hermetic.md).
+
+The expected reform also has a divine timetable. The [Latin *Confessio*, ch. I, p. 43](https://digital.slub-dresden.de/data/kitodo/AndrFama_475557328/AndrFama_475557328_tif/jpegs/AndrFama_475557328.pdf#page=47) imagines a world near the end of its course hurrying towards its beginning as God turns nature’s order about. The [German p. 68](https://digital.slub-dresden.de/data/kitodo/AndrFama_475557328/AndrFama_475557328_tif/jpegs/AndrFama_475557328.pdf#page=72) repeats the approaching beginning. On [English p. 34](https://archive.org/download/b30340159/b30340159.pdf#page=114) an approaching Sabbath gives this moment a further biblical colour. That word is absent in the corresponding opening clauses of the two Kassel texts here. The variation matters even if we cannot determine which intermediary supplied it.
+
+## A book that fails to tip the scales
+
+The *Wedding* opens with a solitary man at prayer before Easter. A summons warns him to examine himself. Anyone too light should stay away. The warning leaves the reader guessing what weight could have to do with being fit to attend. By the third day a golden balance hangs in the hall, with seven weights that confound judgments based on size. An emperor has concealed a thick book beneath his clothes. He barely matches the third weight, rises in the pan, drops the book in fright and hears the soldiers laugh. See [*Chymische Hochzeit*, Strasbourg, 1616, day I, pp. 3–6](https://sammlungen.ub.uni-frankfurt.de/vd17/download/pdf/13783080#page=3) and [day III, pp. 37–38, second emperor](https://sammlungen.ub.uni-frankfurt.de/vd17/download/pdf/13783080#page=37). Compare [*Les Noces Chimiques*, French text, Gutenberg 7854, “Premier jour” and “Troisième jour,” search for *sous son vêtement*](https://www.gutenberg.org/cache/epub/7854/pg7854-images.html). The French explicitly supplies the next weight that lifts him.
+
+Now search that French text for *gros livre*. It occurs twice. The other large book stands at the entrance to the library. Who is allowed to see each book? What does each owner hope the book can do? The repeated words give us a pair worth comparing without making the books identical.
+
+Why a book? Possessing impressive learning could stand in for the change that study was meant to produce. There is a sharper joke too. The emperor reads the invitation literally enough to try ballast. He thinks he knows what the examiners are measuring. The story can expose that confidence without telling us exactly which virtue each weight represents. The question gets uncomfortable in a library. Which book on my shelf could I least afford to be asked to explain?
+
+## One week of exchange
+
+Choose a claim you care about and write down a specific passage that might change your reading. Compare two editions before reading their introductions. Then consult their front matter and mark any correction that would have been lost in an isolated quotation. What would another reader need to check your account while you kept your personal reflections private?
+
+At the end of the week, give one useful correction or explanation freely to someone who wants it. In your own notes, record what you had to revise in order to help. This borrows the fellowship’s ideals of service and exchange. The experiment can succeed even while the founder’s travels remain undecided.
+
+## Finding the pages
+
+Dates and readings checked 1 January 2027. Links open at PDF image numbers where supported. The page numbers in the prose are printed numbers. The Kassel pagination has irregularities. For the English copy, [Wellcome Collection, EPB/A/69096.3, ESTC R200745](https://wellcomecollection.org/works/eydwf6pc) records a smudged final imprint digit and dates it to 1652. The [Internet Archive description for the same copy](https://archive.org/details/b30340159) gives 1658. The page links use the latter scan. Some text vanishes into the gutter. Read the images beside the German, with particular care near the inner edge.

@@ -39,7 +39,7 @@ def action(name, args):
             tags = [x for pair in b['tags'] for x in pair]
             if args.get('category') and args['category'] not in tags: continue
             if args.get('language') and args['language'] not in b['language'].split('; '): continue
-            fields = [i,b['title'],b['author'],b['translator'],b['edition'],*tags]
+            fields = [i,b['title'],b['author'],b['translator'],b['edition'],b.get('work',''),*tags]
             if q.casefold() not in ' '.join(fields).casefold() and i not in hits: continue
             item = {k:b[k] for k in ('id','title','language','format','author')}
             if i in hits: item.update(section=hits[i][0]+1, passage=hits[i][1])
@@ -50,7 +50,9 @@ def action(name, args):
     if name == 'thoth.edition':
         info = {k:v for k,v in b.items() if k not in ('parts','headings')}
         return dict(info,sections=len(b['parts']),file='/file/'+i,
-                    related_ids=[x for x,v in books.items() if v.get('related')==i or b.get('related')==x])
+                    related_ids=[x for x,v in books.items() if x!=i and
+                                 (v.get('related')==i or b.get('related')==x or
+                                  (b.get('work') and b['work']==v.get('work')))])
     if name == 'thoth.cite':
         citation = {'id':i,'type':'book','URL':b['source'],'title':b['title'],
                     'language':b['language'],'edition':b['edition'],

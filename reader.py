@@ -4,10 +4,19 @@ from urllib.parse import urlsplit,parse_qs,unquote
 import sqlite3, mimetypes, json, re, shutil, zipfile, subprocess, threading
 from contextlib import closing
 from covers import cover
-from fetch import books,base,Path
+from guides import guides
+from fetch import books,base,Path,HELD,shell_records
+
+work_names={i:name for name,ids in (shell_records('works') or {}).items() for i in ids}
 
 def load_catalog():
-    return {b['id']:b for b in json.loads((base/'catalog.json').read_text())}
+    rows={b['id']:b for b in json.loads((base/'catalog.json').read_text())}
+    # Overlay the public crosswalk and corrections without rewriting the
+    # host-owned index, book, page list or position keys.
+    for i,b in rows.items():
+        if i in work_names: b['work']=work_names[i]
+        if i in HELD and b.get('sha256')==HELD[i]['sha256']: b.update(HELD[i])
+    return rows
 
 catalog=load_catalog() if (base/'catalog.json').exists() else {}
 
@@ -70,7 +79,19 @@ class Reader(BaseHTTPRequestHandler):
             self.send_header('Content-Length',str(len(raw)))
             self.end_headers()
             return self.wfile.write(raw)
-        elif path in ['/board.js','/study.html','/study.css','/study.js','/','/queue.tsv','/catalog.json','/app.js','/style.css','/epub-theme.css','/navigation.js']:
+        elif path == '/guides.json':
+            # Keep private imports, generated maps and local annotations outside this index.
+            from guides import available_books
+            available = available_books(load_catalog(), books) if (base/'catalog.json').exists() else []
+            raw = json.dumps(dict(pages=guides(), available=available), ensure_ascii=False).encode()
+            self.send_response(200)
+            self.send_header('Content-Type','application/json')
+            self.send_header('Content-Length',str(len(raw)))
+            self.send_header('Cache-Control','private, no-store')
+            self.send_header('X-Content-Type-Options','nosniff')
+            self.end_headers()
+            return self.wfile.write(raw)
+        elif path in ['/guides.html','/guides.css','/guides.js','/board.js','/study.html','/study.css','/study.js','/','/queue.tsv','/catalog.json','/app.js','/style.css','/epub-theme.css','/navigation.js']:
             file=Path(path[1:] or 'index.html')
             if not file.is_file(): return self.send_error(404)
         elif path.startswith('/file/') and path[6:] in catalog:

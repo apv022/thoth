@@ -2,12 +2,13 @@
 import csv, json, sqlite3, hashlib, subprocess, re
 from collections import Counter
 from urllib.parse import unquote
-from fetch import Path, ET, zipfile, base, books, package, selections, url
+from fetch import Path, ET, zipfile, base, books, package, selections, url, pdf_editions, HELD
 
 categories=dict(chinese='Philosophy', philosophy='Philosophy', economics='Economics & politics',
  labor='Economics & politics',esotericism='Esotericism',theosophy='Esotericism',
  folklore='Paganism & folklore',finnic='Paganism & folklore',religion='Religion',
- newton='Newton & science',sufi='Mysticism',mysticism='Mysticism',psychology='Psychology')
+ newton='Newton & science',sufi='Mysticism',mysticism='Mysticism',psychology='Psychology',
+ mathematics='Mathematics',science='Natural science',language='Language & ideas')
 
 def epub(f):
     i=f.stem
@@ -39,6 +40,24 @@ def pdf(f):
     return [(str(n+1),' '.join(s.split())) for n,s in enumerate(raw.decode().split('\f')[:-1])]
 
 def build():
+    # Source rebuilds replace the manifest. A personal library must never be
+    # mistaken for staging data, even when the same books are on both lists.
+    from library_sync import library_lock, read_catalog
+    with library_lock(base):
+        if any(b['id'].startswith('local-') for b in read_catalog(base)) or any(books.glob('local-*')):
+            raise ValueError('Use a separate source build directory without private imports')
+        notes=json.loads(Path('sources/editions.json').read_text())
+        for i,note in notes.items():
+            if not note.get('credits'): continue
+            f=books/(i+'.epub')
+            if f.is_file():
+                with f.open('rb') as source:
+                    if hashlib.file_digest(source,'sha256').hexdigest()!=note['sha256']:
+                        raise ValueError(i+' changed. Recheck title-page credits before rebuilding.')
+        _build(notes)
+
+
+def _build(notes):
     db=sqlite3.connect(base/'search.db')
     db.executescript("""PRAGMA journal_mode=WAL;
     CREATE VIRTUAL TABLE IF NOT EXISTS page USING fts5(book UNINDEXED,part UNINDEXED,body);
@@ -47,7 +66,13 @@ def build():
     titles=dict(line.split('\t',1) for line in Path('sources/titles.tsv').read_text().splitlines())
     pd=set((base/'pd').read_text().split())
     with open('sources/gaps.tsv') as fh: gaps.extend(csv.reader(fh,delimiter='\t'))
-    scans=json.loads(Path('sources/scans.json').read_text()) if Path('sources/scans.json').exists() else []
+    # An existing personal copy remains readable. Held records never enter
+    # the download list, even when rebuilding a subset for the first time.
+    scans=pdf_editions()+[b for i,b in HELD.items() if (books/(i+'.pdf')).is_file()]
+    counts=dict(db.execute('SELECT book,count(*) FROM page GROUP BY book'))
+    if any(key.startswith('local-') for key in counts):
+        db.close()
+        raise ValueError('Use a separate source build directory without private imports')
     candidates=selections()
     for s in scans: candidates[s['id']]=[(s['lane'],s['tradition'])]
     scanmap={s['id']:s for s in scans}
@@ -57,33 +82,46 @@ def build():
         fmt='pdf' if scan else 'epub'
         f=books/(i+'.'+fmt)
         reason=None
-        if not scan and i not in pd: reason='No explicit US public domain confirmation in feed'
+        if (not scan or i.startswith('math') and i[4:].isdigit()) and i.removeprefix('math') not in pd:
+            reason='No explicit US public domain confirmation in feed'
         elif not f.exists(): reason='Pending download or retry'
         else:
             digest=hashlib.sha256(f.read_bytes()).hexdigest()
             if digest in seen: continue
             try:
+                if scan and digest!=scan['sha256']: raise ValueError('PDF checksum mismatch')
                 cached=db.execute('SELECT data FROM cache WHERE id=? AND digest=?',(i,digest)).fetchone()
-                if cached and (scan or '"headings"' in cached[0]):
+                if (cached and (scan or '"headings"' in cached[0])
+                        and counts.get(i)==len(json.loads(cached[0])['parts'])):
                     meta=json.loads(cached[0])
                 else:
                     if scan:
-                        if digest!=scan['sha256']: raise ValueError('PDF checksum mismatch')
                         meta,pages=scan.copy(),pdf(f)
                     else: meta,pages=epub(f)
                     if not pages: raise ValueError('Empty edition')
                     meta['parts']=[p for p,_ in pages]
                     with db:
-                        if db.execute('SELECT 1 FROM cache WHERE id=?',(i,)).fetchone():
-                            db.execute('DELETE FROM page WHERE book=?',(i,))
+                        # A managed sync writes pages without a build cache.
+                        db.execute('DELETE FROM page WHERE book=?',(i,))
                         db.executemany('INSERT INTO page VALUES(?,?,?)',((i,n,t) for n,(_,t) in enumerate(pages)))
                         db.execute('REPLACE INTO cache VALUES(?,?,?)',(i,digest,json.dumps(meta)))
                 if scan:
-                    meta.update(scan)
+                    meta=dict(scan,parts=meta['parts'])
                     if i.startswith('math') and i[4:] in candidates: tags=candidates[i[4:]]
                     if i in ('psychological_types','psychologyofdeme00junguoft'):
                         tags=[*tags,('psychology','Analytical psychology')]
-                meta.update(id=i,format=fmt,sha256=digest,tags=[[categories[l],t] for l,t in tags])
+                note=notes.get(i,{})
+                # Keep editorial cross-listings and imprints when rebuilding from scratch.
+                if note.get('edition'):
+                    meta['edition']=note['edition']
+                if note.get('credits'):
+                    if digest!=note['sha256'] or any(meta.get(k) for k in note['credits']):
+                        raise ValueError('Changed title-page credit. Recheck package and imprint.')
+                    meta.update(note['credits'])
+                    meta['title_page_credits']=list(note['credits'])
+                labels=[[categories[l],t] for l,t in tags]
+                preferred=note.get('tags',meta.get('tags',[]))
+                meta.update(id=i,format=fmt,sha256=digest,tags=preferred+[t for t in labels if t not in preferred])
                 catalog.append(meta)
                 seen.add(digest)
             except Exception as e:
@@ -94,14 +132,16 @@ def build():
                 scan['source'] if scan else 'https://www.gutenberg.org/ebooks/'+i,reason])
     active={b['id'] for b in catalog}
     with db:
-        for (key,) in db.execute('SELECT id FROM cache').fetchall():
-            if key not in active:
-                db.execute('DELETE FROM cache WHERE id=?',(key,))
-                db.execute('DELETE FROM page WHERE book=?',(key,))
+        cached_ids={row[0] for row in db.execute('SELECT id FROM cache')}
+        for key in (cached_ids | counts.keys()) - active:
+            db.execute('DELETE FROM cache WHERE id=?',(key,))
+            db.execute('DELETE FROM page WHERE book=?',(key,))
     db.close()
     # Show a reading edition before a related scan in the default view.
     catalog.sort(key=lambda m:m['format']!='epub')
-    for file,data in [('library/local/catalog.json',catalog),('catalog.json',[{k:v for k,v in m.items() if k not in ('parts','headings')} for m in catalog])]:
+    public=[{k:v for k,v in m.items() if k not in ('parts','headings')} for m in catalog]
+    public.extend(b for i,b in HELD.items() if i not in active)
+    for file,data in [('library/local/catalog.json',catalog),('catalog.json',public)]:
         tmp=Path(file+'.tmp')
         tmp.write_text('[\n'+',\n'.join(json.dumps(entry,ensure_ascii=False,separators=(',',':')) for entry in data)+'\n]\n')
         tmp.replace(file)

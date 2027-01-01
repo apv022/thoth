@@ -20,12 +20,37 @@ from xml.etree import ElementTree as ET
 import zipfile
 
 from build import epub, pdf
+from fetch import on_hold, shell_records
 
 MAX_EPUB = 80_000_000
 MAX_PDF = 500_000_000
 MAX_UNPACKED = 250_000_000
 PG_HOSTS = {'www.gutenberg.org', 'gutenberg.org', 'gutenberg.pglaf.org'}
 RIGHTS = 'Public domain in the USA.'
+LICENSES = {
+    # Includes status marks as well as licenses. Each applies to one
+    # independently reviewed edition in the shell's source ledger.
+    'https://commons.wikimedia.org/wiki/Template:PD-US': RIGHTS,
+    'https://creativecommons.org/publicdomain/mark/1.0/': 'Public Domain Mark 1.0',
+    'https://creativecommons.org/licenses/by/4.0/': 'CC BY 4.0',
+    'https://creativecommons.org/licenses/by-sa/4.0/': 'CC BY-SA 4.0',
+    'https://creativecommons.org/licenses/by-sa/3.0/': 'CC BY-SA 3.0',
+    'https://gcc.gnu.org/onlinedocs/gcc/GNU-Free-Documentation-License.html': 'GNU FDL 1.2 or later',
+}
+
+
+LICENSED = {b['id']:b for b in shell_records('licensed')}
+
+
+def licensed_pdf(row):
+    """An exact reviewed file and license, never a blanket publisher grant."""
+    record = LICENSED.get(row.get('id'))
+    if not record or row.get('format') != 'pdf':
+        return False
+    license_name = LICENSES.get(record.get('license'))
+    return bool(license_name and record['rights'].startswith(license_name)
+                and record['url'].startswith('https://')
+                and all(row.get(key) == value for key, value in record.items()))
 
 
 def digest(path):
@@ -39,13 +64,21 @@ def valid_id(i):
 
 def reviewed_catalog(index=Path('catalog.json')):
     rows = json.loads(index.read_text()) if index.is_file() else []
+
+    def eligible(b):
+        if on_hold(b):
+            return False
+        if b['id'] in LICENSED or 'license' in b:
+            return licensed_pdf(b)
+        if b.get('format')=='epub':
+            return b.get('rights')==RIGHTS and re.fullmatch(r'[0-9]{1,8}', b['id'])
+        return (b.get('format')=='pdf' and isinstance(b.get('rights'),str)
+                and b['rights'].lower().startswith(('public domain in the usa.', 'us public domain'))
+                and permitted_url(b.get('url',''),True))
+
     return {b['id']:b for b in rows if isinstance(b,dict) and valid_id(b.get('id'))
             and isinstance(b.get('sha256'),str) and re.fullmatch(r'[a-f0-9]{64}',b['sha256'])
-            and ((b.get('format')=='epub' and b.get('rights')==RIGHTS
-                  and re.fullmatch(r'[0-9]{1,8}', b['id']))
-                 or (b.get('format')=='pdf' and isinstance(b.get('rights'),str)
-                     and b['rights'].lower().startswith(('public domain in the usa.', 'us public domain'))
-                     and permitted_url(b.get('url',''),True)))}
+            and eligible(b)}
 
 
 def offerings(index=Path('catalog.json')):
@@ -89,25 +122,43 @@ def permitted_url(url, archive=False):
 
 
 class ReviewedRedirect(urllib.request.HTTPRedirectHandler):
-    def __init__(self,archive):
+    def __init__(self,archive,pinned=None):
         self.archive=archive
+        self.pinned=pinned
+
+    def allowed(self,source,target):
+        if not self.pinned:
+            return permitted_url(target,self.archive)
+        # One approved project uses GitHub's signed release storage. Accept
+        # only the first hop for the pinned version, project and digest.
+        if source!='https://github.com/compcogneuro/book/releases/download/v5.0.1/ccnbook_ed5.pdf' or source!=self.pinned:
+            return False
+        p=urllib.parse.urlsplit(target)
+        return (p.scheme=='https' and p.netloc=='release-assets.githubusercontent.com'
+                and re.fullmatch(r'/github-production-release-asset/133419862/[0-9a-f-]+',p.path) is not None)
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        if not permitted_url(newurl,self.archive):
+        if not self.allowed(req.full_url,newurl):
             raise ValueError('Unapproved download redirect')
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def fetch_book(row,path):
+    if on_hold(row):
+        raise ValueError('Edition on hold for rights review')
     pdf_format = row['format']=='pdf'
     max_size = MAX_PDF if pdf_format else MAX_EPUB
     url = row['url'] if pdf_format else f'https://gutenberg.pglaf.org/cache/epub/{row["id"]}/pg{row["id"]}.epub'
-    if not permitted_url(url,pdf_format):
+    licensed = licensed_pdf(row)
+    if (row['id'] in LICENSED or 'license' in row) and not licensed:
+        raise ValueError('Unreviewed licensed edition')
+    if not licensed and not permitted_url(url,pdf_format):
         raise ValueError('Unapproved download origin')
-    opener = urllib.request.build_opener(ReviewedRedirect(pdf_format))
+    redirects = ReviewedRedirect(pdf_format,url if licensed else None)
+    opener = urllib.request.build_opener(redirects)
     req = urllib.request.Request(url,headers={'User-Agent':'Thoth offline reader'})
     with opener.open(req,timeout=45) as response,path.open('xb') as dst:
-        if not permitted_url(response.geturl(),pdf_format):
+        if response.geturl()!=url and not redirects.allowed(url,response.geturl()):
             raise ValueError('Unapproved download origin')
         if int(response.headers.get('Content-Length') or 0)>max_size:
             raise ValueError('Edition exceeds size limit')
@@ -139,6 +190,8 @@ def norm(s):
 
 def index_managed(row,file):
     actual=digest(file)
+    if (row['id'] in LICENSED or 'license' in row) and not licensed_pdf(row):
+        raise ValueError('Unreviewed licensed edition')
     if row['format']=='pdf':
         if file.stat().st_size>MAX_PDF or actual!=row['sha256']:
             raise ValueError('PDF checksum does not match the reviewed scan')
@@ -150,6 +203,12 @@ def index_managed(row,file):
         meta,pages=epub(file)
         if meta['rights']!=RIGHTS:
             raise ValueError('Edition rights not verified')
+        # Some title pages supply a credit missing from the package. These
+        # exceptions pin the *bytes*, as well as checking the recorded omission.
+        for field in row.get('title_page_credits',[]):
+            if field not in ('author','translator') or meta[field] or actual!=row['sha256']:
+                raise ValueError('Changed edition with supplemental title-page credits')
+            meta[field]=row[field]
         for field in ('title','author','translator','language'):
             if norm(meta.get(field))!=norm(row.get(field)):
                 raise ValueError('Edition metadata changed; review its source first')
@@ -222,6 +281,8 @@ def sync_one(root,row,fetcher=fetch_book):
 
 
 def _sync_one(root,row,fetcher):
+    if on_hold(row):
+        raise ValueError('Edition on hold for rights review')
     initialize(root)
     old=next((b for b in read_catalog(root) if b['id']==row['id']),None)
     target=root/'books'/(row['id']+'.'+row['format'])
@@ -231,7 +292,15 @@ def _sync_one(root,row,fetcher):
             (actual==row['sha256'] or old.get('source_sha256')==row['sha256'])):
             with sqlite3.connect(root/'search.db',timeout=30) as db:
                 count=db.execute('SELECT count(*) FROM page WHERE book=?',(row['id'],)).fetchone()[0]
-            if count==len(old.get('parts',[])) and count>0 and old.get('tags')==row.get('tags'):
+            # An imprint or title correction can leave both the digest and
+            # the shelf unchanged. Re-index that local copy without fetching.
+            fields=('tags','rights','title','author','translator','language')
+            # Minimal EPUB manifests let build.epub supply the default imprint.
+            if 'edition' in row:
+                fields+=('edition',)
+            if row['format']=='pdf':
+                fields+=('date','source','license','evidence')
+            if count==len(old.get('parts',[])) and count>0 and all(old.get(k)==row.get(k) for k in fields):
                 return 'cached'
             meta,pages=index_managed(row,target)
             write_index(root,meta,pages,target)

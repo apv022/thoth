@@ -485,6 +485,7 @@ function render(){
     page.append(label('Comparative study'),el('h1',category||(route==='saved'?'Saved questions':'Explore a question')));
     if(!search){
       const shortcuts=el('div','','row');
+      if(inReader)shortcuts.append(link('Study guides','/guides.html'));
       shortcuts.append(link('Research maps','#map'));
       if(workspace)shortcuts.append(link('Personal canvas','#canvas'),link('New question or pass','#work'));
       page.append(shortcuts);

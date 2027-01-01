@@ -1,0 +1,41 @@
+# Reading beyond the science shelves
+
+These editions are links for further study. The publisher or repository provides the reading copy. The notices describe the editions available on 1 January 2027. In particular, use the current book's own notice when consulting OpenStax. Permission for older files can differ.
+
+## From observation to mechanics
+
+- [Conceptual Physics](https://www.lightandmatter.com/cp/) — Benjamin Crowell, 2019 edition, English, Light and Matter. The author's page links to a one-semester survey and flags separate photograph credits. Start here for a qualitative account of motion.
+- [Foundations of Physics](https://opentextbc.ca/foundationsofphysics/) — Terrance Berg, 2023, English, BCcampus. Read online for graduated numerical exercises. The text is CC BY 4.0 with exceptions, including photographs under CC BY-NC-ND 2.0.
+- [Classical Mechanics](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/mit801sc_f16_coursetextbook_pdf/) — Peter Dourmashkin, course 8.01SC, fall 2016, English, MIT OpenCourseWare. Course PDF, CC BY-NC-SA 4.0 for MIT material, with separate third-party notices. Work through §7.4, pp. 7-7 to 7-8, labelling both bodies in each interaction.
+- [University Physics, Volume 1](https://openstax.org/books/university-physics-volume-1/pages/preface) — William Moebs, Samuel J. Ling and Jeff Sanny, 2016, English, OpenStax at Rice University. Free web edition, CC BY-NC-SA 4.0. Use §12.3 to distinguish force, stress, strain and elastic modulus.
+- [The Art of Insight in Science and Engineering: Mastering Complexity](https://ocw.mit.edu/courses/res-6-011-the-art-of-insight-in-science-and-engineering-mastering-complexity-fall-2014/resources/open-textbooks/) — Sanjoy Mahajan, 2014, English, MIT Press. Author's PDF via MIT OpenCourseWare, CC BY-NC-SA 4.0. Start with proportional reasoning in §4.2, then estimate before doing a full calculation.
+
+## Fields, radiation and the structure of matter
+
+- [University Physics, Volume 2](https://openstax.org/books/university-physics-volume-2/pages/preface) — Samuel J. Ling, William Moebs and Jeff Sanny, 2016, English, OpenStax at Rice University. Free web edition, CC BY-NC-SA 4.0. Compare the accounts of heat engines in §4.2 and entropy in §4.6 before turning to electric and magnetic fields.
+- [BSc Optics](https://books.open.tudelft.nl/home/catalog/book/174) — Sander Konijnenberg, Aurèle J. L. Adam and H. Paul Urbach, second edition, 2024, English, TU Delft OPEN Publishing. Read the publisher PDF for refraction in §1.9.2 and Fermat's principle in §2.2. The CC BY 4.0 notice on PDF p. 4 excludes material in figures 1.13, 2.24, 3.6, 6.20 and 6.21.
+- [University Physics, Volume 3](https://openstax.org/books/university-physics-volume-3/pages/preface) — Samuel J. Ling, Jeff Sanny and William Moebs, 2016, English, OpenStax at Rice University. Free web edition, CC BY-NC-SA 4.0. Follow interference, diffraction and the experimental grounds for changing the classical account of matter.
+- [The Feynman Lectures on Physics](https://www.feynmanlectures.caltech.edu/) — Richard P. Feynman, Robert B. Leighton and Matthew Sands, three-volume HTML edition, English, Caltech with Basic Books. Free online reading and listening only. The site's permission excludes downloads. Trace the shifts from mechanics through fields to quantum mechanics across the three volumes.
+- [Statistical Mechanics: Entropy, Order Parameters, and Complexity](https://sethna.lassp.cornell.edu/StatMech/) — James P. Sethna, second edition, 2021, English, Oxford University Press. Published PDF and exercises on the author's Cornell site. Read chapter 9 on order parameters and broken symmetry after the elementary counting examples.
+
+## Chemistry and living structure
+
+- [Enhanced Introductory College Chemistry](https://ecampusontario.pressbooks.pub/enhancedchemistry/) — Gregory Anderson, Caryn Fahey, Jackie MacDonald, Adrienne Richards, Samantha Sullivan Sauer, J. R. van Haarlem and David Wegman, edited by Samantha Sullivan Sauer and Jen Booth, 2023, English, eCampusOntario Pressbooks. Read online under CC BY 4.0 with stated exceptions. Use the introductory exercises for quantities, units and proportional reasoning.
+- [Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/preface) — Paul Flowers, Klaus Theopold, Richard Langley and William R. Robinson, second edition, 2019, English, OpenStax at Rice University. Free web edition, CC BY-NC-SA 4.0. Compare modern accounts of combustion and energy with the vocabulary in Lavoisier.
+- [Compendium of Chemical Terminology](https://goldbook.iupac.org/) — International Union of Pure and Applied Chemistry, technical editor Stuart J. Chalk, fifth edition, 2025, English, IUPAC. The online Gold Book links individual terms to recommendations. Check the source and date of a definition before applying it to a historical text.
+- [Electrolysers, Fuel Cells and Batteries: Analytical Modelling](https://books.open.tudelft.nl/home/catalog/book/176) — J. W. Haverkort, version 1.2, 2025, English, TU Delft OPEN Publishing. Publisher PDF, CC BY 4.0 excluding separately permitted material. Follow how transport assumptions enter current and voltage models. This is a graduate text.
+- [Biology 2e](https://openstax.org/books/biology-2e/pages/preface) — Mary Ann Clark, Matthew Douglas and Jung Choi, second edition, 2018, English, OpenStax at Rice University. Free web edition, CC BY-NC-SA 4.0. Read the modern treatment of cellular organization and inheritance alongside Hooke's and Mendel's primary accounts.
+
+## Stars, galaxies and cosmology
+
+- [Periods of 25 Variable Stars in the Small Magellanic Cloud](https://articles.adsabs.harvard.edu/pdf/1912HarCi.173....1L) — Henrietta S. Leavitt, statement issued under Edward C. Pickering's signature, Circular 173, 3 March 1912, English, Harvard College Observatory. NASA ADS scan. Compare figures 1 and 2 to see what changing from period to log period does to the plotted relation.
+- [Astronomy 2e](https://openstax.org/books/astronomy-2e/pages/preface) — Andrew Fraknoi, David Morrison and Sidney Wolff, second edition, 2022, English, OpenStax at Rice University. Free web edition, CC BY-NC-SA 4.0. Follow distance measurements from parallax to variable stars before interpreting large-scale structure.
+- [Astronomy of Stars and Galaxies](https://louis.pressbooks.pub/astronomyofstarsandgalaxies/) — Kaisa Young, undated Astronomy 102 workbook, English, LOUIS Pressbooks. CC BY 4.0 with stated exceptions. Use the activities in chapter 2 on measuring stars as a companion to Astronomy 2e. The blanks are prompts for class work.
+- [Fundamentals of Galaxy Dynamics, Formation and Evolution](https://uclpress.co.uk/book/fundamentals-of-galaxy-dynamics-formation-and-evolution/) — Ignacio Ferreras, 2019, English, UCL Press. Free publisher PDF, CC BY-NC-ND 4.0. Connect stellar dynamics with models of growing density fluctuations.
+- [Planck 2018 results. VI. Cosmological parameters](https://arxiv.org/abs/1807.06209) — Planck Collaboration, Astronomy & Astrophysics 641, A6 (2020), English, EDP Sciences. Use author manuscript v4 of 9 August 2021, which incorporates a reionization correction on p. 59. Separate microwave background measurements from parameter estimates conditional on a cosmological model.
+
+## Machines, information and control
+
+- [An Introduction to Cybernetics](https://ashby.info/Ashby-Introduction-to-Cybernetics.pdf) — W. Ross Ashby, 1956, English, Chapman & Hall. The estate-authorized internet edition of 1999 has a limited nonprofit educational and research notice. Read chapter 11 on the range of disturbances a regulator can handle.
+- [Introduction to Linear Dynamical Systems](https://web.stanford.edu/class/archive/ee/ee263/ee263.1082/lectures.html) — Stephen Boyd, EE263, autumn 2007, English, Stanford University. Archived lecture slides. Lecture 11 develops the discrete stability test used in the feedback exercise.
+- [Feedback Systems: An Introduction for Scientists and Engineers](https://fbsbook.org/) — Karl J. Åström and Richard M. Murray, second edition, 2021, English, Princeton University Press. The authors host an authorized web text dated 24 July 2020. Compare proportional and integral action in §2.3 and investigate what the model omits.

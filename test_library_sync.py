@@ -99,6 +99,11 @@ def check():
         assert next(b for b in read_catalog(root) if b['id']=='123')['tags']==row['tags']
         assert digest(root/'books/123.epub')==digest(first)
         assert sync(root,index,fetch_first,pause=lambda _:None,shelf='Psychology')=={'cached':1}
+        row['edition']='Original title page, corrected imprint'
+        index.write_text(json.dumps([row]))
+        assert sync(root,index,fetch_first,pause=lambda _:None)=={'indexed':1}
+        assert next(b for b in read_catalog(root) if b['id']=='123')['edition']==row['edition']
+        assert sync(root,index,fetch_first,pause=lambda _:None)=={'cached':1}
         assert calls==['123']
         # Imported owner-provided material remains local, and exact duplicates
         # are not added twice even when presented with a different filename.

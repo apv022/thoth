@@ -1,0 +1,418 @@
+[
+  {
+    "id": "kuttler-2017a",
+    "title": "A First Course in Linear Algebra",
+    "author": "Lyryx Learning; Ken Kuttler",
+    "translator": "",
+    "language": "en",
+    "date": "2017",
+    "edition": "Lyryx Learning, base textbook 2017 revision A, based on K. Kuttler, with contributions by Ilijas Farah. eCampusOntario open textbook archive.",
+    "source": "https://openlibrary-repo.ecampusontario.ca/xmlui/handle/123456789/414",
+    "rights": "CC BY 4.0. Lyryx Learning and contributors. Original text by Ken Kuttler under CC BY 3.0. Retain original credits, revision history and notices.",
+    "url": "https://openlibrary-repo.ecampusontario.ca/xmlui/bitstream/handle/123456789/414/Kuttler-LinearAlgebra-AFirstCourse-2017A.pdf?isAllowed=y&sequence=11",
+    "sha256": "7a20379c3fc38858212696b51d1c0462fce078c1b44d236123a2adadf33d4a6e",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "eCampusOntario record 414. PDF pp. 1, 5 and 7 identify the revision, CC BY 4.0 including illustrations, and the source work under CC BY 3.0. See §§5.5 and 7 for transformations and applications.",
+    "format": "pdf",
+    "lane": "mathematics",
+    "tradition": "Linear algebra",
+    "tags": [
+      [
+        "Mathematics",
+        "Linear algebra"
+      ]
+    ]
+  },
+  {
+    "id": "gt-ila",
+    "title": "Interactive Linear Algebra",
+    "author": "Dan Margalit; Joseph Rabinoff",
+    "translator": "",
+    "language": "en",
+    "date": "2019-06-03",
+    "edition": "Georgia Institute of Technology, master version, 3 June 2019. Additional exercises by Larry Rolen. Static PDF, interactive demos on the companion site.",
+    "source": "https://textbooks.math.gatech.edu/ila/",
+    "rights": "GNU FDL 1.2 or later. © 2017 Georgia Institute of Technology. No invariant sections or cover texts. Keep license, notices and credits intact.",
+    "url": "https://textbooks.math.gatech.edu/ila/ila.pdf",
+    "sha256": "680af496db34b9685011de86f66def4cf475812aed22df15e74677b5abf5eea1",
+    "license": "https://gcc.gnu.org/onlinedocs/gcc/GNU-Free-Documentation-License.html",
+    "evidence": "Georgia Tech PDF pp. 3–5, 7 identify the master version, authors and license. Appendix D, pp. 417–425 (PDF pp. 435–443) contains GNU FDL 1.3 §§0–11 and addendum. Use ch. 2 for the geometry of linear systems.",
+    "format": "pdf",
+    "lane": "mathematics",
+    "tradition": "Linear algebra",
+    "tags": [
+      [
+        "Mathematics",
+        "Linear algebra"
+      ]
+    ]
+  },
+  {
+    "id": "judson-aata-2025",
+    "title": "Abstract Algebra: Theory and Applications",
+    "author": "Thomas W. Judson; Robert A. Beezer",
+    "translator": "",
+    "language": "en",
+    "date": "2025-08-01",
+    "edition": "Annual edition, 1 August 2025. Thomas W. Judson, with Sage exercises by Robert A. Beezer. English text.",
+    "source": "https://judsonbooks.org/abstract-algebra-theory-and-applications/",
+    "rights": "GNU FDL 1.2 or later. © 1997–2025 Thomas W. Judson and Robert A. Beezer. No invariant sections or cover texts. Keep license, notices and credits intact.",
+    "url": "https://judsonbooks.org/aata-files/aata-20250801.pdf",
+    "sha256": "4f74587b61861b4790d613f2adb64699f90fd1d07760204f1d8fc9fcaf63d14f",
+    "license": "https://gcc.gnu.org/onlinedocs/gcc/GNU-Free-Documentation-License.html",
+    "evidence": "PDF pp. 2–3 identify the edition, contributors and license. Appendix A, pp. 461–467 (PDF pp. 474–480), contains GNU FDL 1.3 §§0–11 and addendum. Chapter 14 connects group actions with symmetry.",
+    "format": "pdf",
+    "lane": "mathematics",
+    "tradition": "Abstract algebra",
+    "tags": [
+      [
+        "Mathematics",
+        "Abstract algebra"
+      ]
+    ]
+  },
+  {
+    "id": "boelkins-active2",
+    "title": "Active Calculus: Single Variable",
+    "author": "Matthew Boelkins; David Austin; Christina Safranski; Steven Schlicker",
+    "translator": "",
+    "language": "en",
+    "date": "2025-08-01",
+    "edition": "Second edition, 1 August 2025. Grand Valley State University ScholarWorks, Books 34. Production editor Mitchel T. Keller.",
+    "source": "https://scholarworks.gvsu.edu/books/34/",
+    "rights": "CC BY-SA 4.0. © 2012–2025 Matthew Boelkins. Retain credits and license. Share adaptations under the same license.",
+    "url": "https://scholarworks.gvsu.edu/cgi/viewcontent.cgi?article=1034&context=books",
+    "sha256": "686b0f905e84c611da69b37d28ee2d7ba222ff6fc965cac2b7624d8e1f73a110",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "evidence": "Grand Valley State University record and PDF pp. 5–6 agree on edition, author, contributing authors and license. Section 4.4 develops the fundamental theorem using motion.",
+    "format": "pdf",
+    "lane": "mathematics",
+    "tradition": "Calculus and analysis",
+    "tags": [
+      [
+        "Mathematics",
+        "Calculus and analysis"
+      ]
+    ]
+  },
+  {
+    "id": "forallx-calgary-f21",
+    "title": "forall x: Calgary — An Introduction to Formal Logic",
+    "author": "P. D. Magnus; Tim Button; J. Robert Loftis; Robert Trueman; Aaron Thomas-Bolduc; Richard Zach",
+    "translator": "",
+    "language": "en",
+    "date": "2023-07-22",
+    "edition": "Open Logic Project, archived Fall 2021+ edition, revision fcdb224 (22 July 2023). Remixed and revised by Aaron Thomas-Bolduc and Richard Zach.",
+    "source": "https://forallx.openlogicproject.org/",
+    "rights": "CC BY 4.0 for this work. Keep all credits for the source texts, cover and material used with permission. Check third-party permissions before separate reuse.",
+    "url": "https://forallx.openlogicproject.org/forallxyyc-f21.pdf",
+    "sha256": "da452f93c1d9e5af4686f9f441e84783d5f7c3b2d0d527dfe342c0772029c972",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "Open Logic Project lists the archived Fall 2021 PDF. Pages 1–3 distinguish Magnus and Button, additions by Loftis and Trueman, revisers, original credits, revision and license. See chs. 10 and 23 on connectives and quantifiers.",
+    "format": "pdf",
+    "lane": "mathematics",
+    "tradition": "Logic and proof",
+    "tags": [
+      [
+        "Mathematics",
+        "Logic and proof"
+      ]
+    ]
+  },
+  {
+    "id": "levin-dmoi3-tablet",
+    "title": "Discrete Mathematics: An Open Introduction",
+    "author": "Oscar Levin",
+    "translator": "",
+    "language": "en",
+    "date": "2021",
+    "edition": "Third edition, fifth printing (2021), ISBN 978-1792901690. Author’s tablet PDF.",
+    "source": "https://discrete.openmathbooks.org/dmoi3.html",
+    "rights": "CC BY-SA 4.0. © 2013–2021 Oscar Levin. Keep attribution and license. Share adaptations under the same license.",
+    "url": "https://discrete.openmathbooks.org/pdfs/dmoi3-tablet.pdf",
+    "sha256": "9baf67f2ec90cf5020430bc502aa5aacad1cf482df47b1bb7495c02d3c9bf99e",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "evidence": "Author’s archived third-edition page and PDF pp. 3–4 give edition and CC BY-SA 4.0. Chapter 1 develops counting and ch. 2 sequences. The fourth edition adds a noncommercial condition and is outside this review.",
+    "format": "pdf",
+    "lane": "mathematics",
+    "tradition": "Discrete mathematics",
+    "tags": [
+      [
+        "Mathematics",
+        "Discrete mathematics"
+      ]
+    ]
+  },
+  {
+    "id": "openintro-statistics4",
+    "title": "OpenIntro Statistics",
+    "author": "David Diez; Mine Çetinkaya-Rundel; Christopher D Barr",
+    "translator": "",
+    "language": "en",
+    "date": "2019-08-12",
+    "edition": "Fourth edition, OpenIntro, updated 12 August 2019. Tablet PDF.",
+    "source": "https://www.openintro.org/book/os/",
+    "rights": "CC BY-SA 3.0 Unported. © 2019. Keep original credits, including third-party figure credits. Trademarks excluded. Adaptations require the same license and a distinct title.",
+    "url": "https://www.openintro.org/go/?id=os4_tablet",
+    "sha256": "2dabf41f78a929bd09679722253716af8e1b6a536523f82448a9ec50be871260",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "evidence": "PDF pp. 1–2 identify edition, date and Creative Commons grant. Exact CC BY-SA 3.0 and conditions confirmed at https://openintro.org/license/ and https://github.com/OpenIntroStat/openintro-statistics/blob/master/LICENSE.md. See §§3.1–3.2 on probability.",
+    "format": "pdf",
+    "lane": "mathematics",
+    "tradition": "Probability and statistics",
+    "tags": [
+      [
+        "Mathematics",
+        "Probability and statistics"
+      ]
+    ]
+  },
+  {
+    "id": "ellingson-1",
+    "title": "Electromagnetics, Volume 1",
+    "author": "Steven W. Ellingson",
+    "translator": "",
+    "language": "en",
+    "date": "2018",
+    "edition": "VT Publishing, Blacksburg, Virginia, 2018, screen-reader-friendly PDF, eISBN 9780997920192",
+    "source": "https://doi.org/10.21061/electromagnetics-vol-1",
+    "rights": "CC BY-SA 4.0, © 2018 Steven W. Ellingson. https://creativecommons.org/licenses/by-sa/4.0/ Unmodified publisher PDF. Retain credits and figure-specific licenses. Cover image, Michelle Yost, Total Internal Reflection, cropped by Robert Browder, CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/",
+    "url": "https://vtechworks.lib.vt.edu/server/api/core/bitstreams/d275ff31-6bf9-48a8-8145-14cd9197f853/content",
+    "sha256": "c1ed20067f4c2b355bd8f30497d2245b83e52c7b226001058efe596e38076444",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "evidence": "Virginia Tech institutional repository. Page iv (PDF p. 5) specifies copyright, CC BY-SA 4.0, cover license, DOI and eISBN. 240 pages. §9.1, equations 9.1–9.4, PDF p. 209.",
+    "format": "pdf",
+    "lane": "science",
+    "tradition": "Electromagnetism",
+    "tags": [
+      [
+        "Natural science",
+        "Electromagnetism"
+      ]
+    ]
+  },
+  {
+    "id": "ellingson-2",
+    "title": "Electromagnetics, Volume 2",
+    "author": "Steven W. Ellingson",
+    "translator": "",
+    "language": "en",
+    "date": "2020",
+    "edition": "Virginia Tech Publishing, Blacksburg, Virginia, 2020, screen-reader-friendly PDF, eISBN 9781949373929",
+    "source": "https://doi.org/10.21061/electromagnetics-vol-2",
+    "rights": "CC BY-SA 4.0, © 2020 Steven W. Ellingson. https://creativecommons.org/licenses/by-sa/4.0/ Unmodified publisher PDF. Retain credits and figure-specific licenses. Cover image, Michelle Yost, Total Internal Reflection, cropped by Robert Browder, CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/",
+    "url": "https://vtechworks.lib.vt.edu/server/api/core/bitstreams/d9158fe6-a030-480e-a93d-8abe6a72be1b/content",
+    "sha256": "9974e951ba9e680e7879821fd047797f6fb737edc7488b4928b715085b198687",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "evidence": "Virginia Tech institutional repository. Page iv (PDF p. 5) specifies copyright, CC BY-SA 4.0, cover license, DOI and eISBN. 228 pages. §5.8, equation 5.211, PDF p. 94.",
+    "format": "pdf",
+    "lane": "science",
+    "tradition": "Electromagnetism",
+    "tags": [
+      [
+        "Natural science",
+        "Electromagnetism"
+      ]
+    ]
+  },
+  {
+    "id": "delft-dynamics-11",
+    "title": "Introductory Dynamics: 2D Kinematics and Kinetics of Point Masses and Rigid Bodies",
+    "author": "Peter G. Steeneken",
+    "translator": "",
+    "language": "en",
+    "date": "2025",
+    "edition": "TU Delft OPEN Publishing, Delft, edition 1.1 (2025), eISBN 9789463667951",
+    "source": "https://books.open.tudelft.nl/home/catalog/book/170",
+    "rights": "CC BY 4.0, Peter G. Steeneken, TU Delft OPEN Publishing. https://creativecommons.org/licenses/by/4.0/ Unmodified publisher PDF. Keep attribution and any separate third-party notices.",
+    "url": "https://books.open.tudelft.nl/home/catalog/download/170/302/547",
+    "sha256": "d4e2a72d2c70783d17a1bd9a5428c1bed89da85d8c856df791651afa7e538d31",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "DOI https://doi.org/10.59490/tb.83. Edition and CC BY 4.0 on p. 2 (PDF p. 3). Author endorses reuse with credit in §1.5, p. 17. 278 pages. §6.3.2, p. 104 (PDF p. 105), Eq. 6.5 illustrates paired forces in the classical point-mass model.",
+    "format": "pdf",
+    "lane": "science",
+    "tradition": "Mechanics and machines",
+    "tags": [
+      [
+        "Natural science",
+        "Mechanics and machines"
+      ]
+    ]
+  },
+  {
+    "id": "jvala-sikh-advaita-vedanta",
+    "title": "A Sikh Advaita Vedānta",
+    "author": "Jvala Singh",
+    "translator": "",
+    "language": "en",
+    "date": "2025",
+    "edition": "Modern Asian Studies 59.5 (September 2025), pp. 1160–1187. Cambridge University Press, online 25 March 2026. DOI 10.1017/S0026749X25101674.",
+    "source": "https://www.cambridge.org/core/journals/modern-asian-studies/article/sikh-advaita-vedanta/D4DB3A82B6C871849A13125C2028095F",
+    "rights": "CC BY 4.0. © Jvala Singh 2026. Cambridge University Press. Original, unmodified publisher PDF.",
+    "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/D4DB3A82B6C871849A13125C2028095F/S0026749X25101674a.pdf/a-sikh-advaita-vedanta.pdf",
+    "sha256": "b5a7d28cfb26e6641863c25b746c0784bb35394b3703004e07ef9819054d45be",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "Publisher metadata and p. 1160 (PDF 1) identify Jvala Singh, the DOI, issue year and CC BY 4.0. Article appeared online in 2026 after the issue date. Suraj Prakash and the Japji, pp. 1169–1170 (PDF 10–11). Bhai Vir Singh’s critical editorial intervention, p. 1164 (PDF 5). 28 pages, 438140 bytes.",
+    "format": "pdf",
+    "lane": "religion",
+    "tradition": "Sikh studies",
+    "tags": [
+      [
+        "Religion",
+        "Sikh studies"
+      ],
+      [
+        "Religion",
+        "Sikhism"
+      ]
+    ]
+  },
+  {
+    "id": "ccn5-v5.0.1",
+    "title": "Computational Cognitive Neuroscience",
+    "author": "Randall C. O’Reilly; Yuko Munakata; Michael J. Frank; Thomas E. Hazy; contributors",
+    "translator": "",
+    "language": "en",
+    "date": "2024",
+    "edition": "Fifth edition, release v5.0.1. CompCogNeuro project, 2024. Static textbook only.",
+    "source": "https://book.compcogneuro.org/",
+    "rights": "CC BY 4.0. © 2024 authors and contributors. Keep credits and source notices. Simulations separately licensed under BSD 3-Clause and excluded.",
+    "url": "https://github.com/compcogneuro/book/releases/download/v5.0.1/ccnbook_ed5.pdf",
+    "sha256": "99c1d94f9bce7f59b0a2a201b457aa08bda84ff19fc35a235b5a20bc428bbad6",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "Authors’ website and PDF cover and printed p. 1 (PDF p. 7) identify this textbook, its contributors, edition and explicit CC-BY-4.0 book license. GitHub release v5.0.1 matches the authors’ current PDF link by SHA-256. See §§6.3 and 7.3 on visual recognition and memory.",
+    "format": "pdf",
+    "lane": "psychology",
+    "tradition": "Cognitive neuroscience",
+    "tags": [
+      [
+        "Psychology",
+        "Cognitive neuroscience"
+      ]
+    ]
+  },
+  {
+    "id": "slub-475557328",
+    "title": "Fama Fraternitatis R. C. · Confessio Fraternitatis R. C. · Confession oder Bekandnuß",
+    "author": "Anonymous (attributed in the SLUB catalogue to Johann Valentin Andreä)",
+    "translator": "German version of the Latin Confessio, translator unnamed",
+    "language": "de; la",
+    "date": "1615",
+    "edition": "Cassel, Wilhelm Wessel, 1615. SLUB Dresden, Soc.secr.255.m, VD17 14:681804Z. Digitized 2016, image facsimile.",
+    "source": "https://sachsen.digital/werk/170707/1",
+    "rights": "Public Domain Mark 1.0. https://creativecommons.org/publicdomain/mark/1.0/ Status indicated by SLUB Dresden for this digitization. Preserve the original file and source credit. URN urn:nbn:de:bsz:14-db-id4755573280.",
+    "url": "https://digital.slub-dresden.de/data/kitodo/AndrFama_475557328/AndrFama_475557328_tif/jpegs/AndrFama_475557328.pdf",
+    "evidence": "SLUB via Sachsen.digital lists Public Domain Mark 1.0. Also https://katalog.slub-dresden.de/id/0-1657910776. 120 scans. Title and imprint on PDF p. 5, German Fama begins p. 7, Latin Confessio p. 47, German Confession p. 71. Closing text p. 115. No searchable text layer.",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sha256": "1aa0c1365aa8e46e4ed55d2effdb0fb10cd8df56ea30dec600aeafd282bf4702",
+    "format": "pdf",
+    "lane": "esotericism",
+    "tradition": "Rosicrucianism",
+    "tags": [
+      [
+        "Esotericism",
+        "Rosicrucianism"
+      ]
+    ]
+  },
+  {
+    "id": "ubffm-13783080",
+    "title": "Chymische Hochzeit: Christiani Rosencreütz. Anno 1459",
+    "author": "Johann Valentin Andreä",
+    "translator": "",
+    "language": "de",
+    "date": "1616",
+    "edition": "Straßburg, Lazarus Zetzner, printed by Conrad Scher, 1616. VD17 30:754854N. Universitätsbibliothek Johann Christian Senckenberg Frankfurt am Main, 2023 digitization, image facsimile.",
+    "source": "https://sammlungen.ub.uni-frankfurt.de/vd17/content/titleinfo/13783080",
+    "rights": "Public Domain Mark 1.0. https://creativecommons.org/publicdomain/mark/1.0/ Digitized by the Universitätsbibliothek Johann Christian Senckenberg Frankfurt am Main, 2023. https://nbn-resolving.org/urn:nbn:de:hebis:30:4-286987. Preserve institutional credits and markings.",
+    "url": "https://sammlungen.ub.uni-frankfurt.de/vd17/download/pdf/13783080",
+    "evidence": "UB Frankfurt, VD17 30:754854N. Item record lists Public Domain Mark 1.0. 148 scans. Publisher and date on PDF p. 1, first day p. 3, Scher colophon p. 147. No searchable text layer. The year 1459 belongs to the title. The library designates the electronic edition 2023, the PDF was generated in 2025.",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "sha256": "c730ea682349bdae9b8ecc1372f382af77ed396ea650e7146be0f371f3ca2dd6",
+    "format": "pdf",
+    "lane": "esotericism",
+    "tradition": "Rosicrucianism",
+    "tags": [
+      [
+        "Esotericism",
+        "Rosicrucianism"
+      ]
+    ]
+  },
+  {
+    "id": "rebus-epistemology-11",
+    "title": "Introduction to Philosophy: Epistemology",
+    "author": "Guy Axtell; Brian C. Barnett; Todd R. Long; Jonathan Lopez; Daniel Massey; Monica C. Poole; William D. Rowley; K. S. Sangeetha",
+    "translator": "",
+    "language": "en",
+    "date": "2021",
+    "edition": "Rebus Community, version 1.1, 3 December 2021. Brian C. Barnett, book editor. Christina Hendricks, series editor. Print PDF.",
+    "source": "https://press.rebus.community/intro-to-phil-epistemology/",
+    "rights": "CC BY 4.0. © 2021 authors and editors. Preserve all attributions and separate terms for artwork and photographs, including CC BY-SA and public domain material. Original file unchanged.",
+    "url": "https://press.rebus.community/intro-to-phil-epistemology/open/download?type=print_pdf",
+    "sha256": "f69db4fe71bf0cf26d039eb18f5f07d5cb6e942bcaeb27ee813befe816185ae3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "PDF pp. 2–3 (contributor and license statements), pp. 171–172 (verbatim redistribution), p. 176 (version history). 195 pages. Individual figure credits include CC BY, CC BY-SA and public domain notices. See also https://press.rebus.community/intro-to-phil-epistemology/back-matter/licensing-and-attribution-information/",
+    "format": "pdf",
+    "lane": "philosophy",
+    "tradition": "Epistemology",
+    "tags": [
+      [
+        "Philosophy",
+        "Epistemology"
+      ]
+    ]
+  },
+  {
+    "id": "hejna-walkden-2022",
+    "title": "A History of English",
+    "author": "Míša Hejná; George Walkden",
+    "translator": "",
+    "language": "en",
+    "date": "2022",
+    "edition": "Textbooks in Language Sciences 9, Berlin, Language Science Press, 2022. Digital ISBN 9783961103461, DOI 10.5281/zenodo.6560337. Purdue Fort Wayne teaching copy.",
+    "source": "https://langsci-press.org/catalog/book/346",
+    "rights": "CC BY 4.0. © 2022 Míša Hejná and George Walkden. Figures carry individual terms including CC BY-SA. Keep original credits, figures and notices intact.",
+    "url": "https://users.pfw.edu/dfleming/_HEL2022/HejnaWalkden_HEL.pdf",
+    "sha256": "d2879af1d58096d28e04a6a88f8b81a370e504ead324037bc72f07321539f2dc",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "Title, DOI, ISBN and CC BY 4.0 on PDF pp. 3–4. The First Sound Shift, pp. 322–323 (PDF 342–343). 461 PDF pages. The university teaching copy has a different byte digest from the Zenodo deposit. Pin this exact university copy and cite the pages actually used. The publisher confirms the license and work, not byte equivalence.",
+    "format": "pdf",
+    "lane": "language",
+    "tradition": "Historical linguistics",
+    "tags": [
+      [
+        "Language & ideas",
+        "Historical linguistics"
+      ]
+    ]
+  },
+  {
+    "id": "tarel-tupke",
+    "title": "ਤ੍ਰੇਲ ਤੁਪਕੇ · Tarel Tupke (Dewdrops)",
+    "author": "Bhai Vir Singh",
+    "translator": "",
+    "language": "pa",
+    "date": "1921",
+    "edition": "Wazir Hind Press, Amritsar, March 1921. Historical Gurmukhi poetry scan marked 1 on the title leaf. The printed numbering jumps from 11 to 13 on PDF 6–7. PDF 16–17 repeat poems 34–39 from PDF 14–15. Last visible number 57. Completeness and impression unconfirmed.",
+    "source": "https://commons.wikimedia.org/wiki/File:Tarel_Tupke.pdf",
+    "rights": "Public domain in the USA. Printed in 1921. Wikimedia Commons marks the file PD-US. Bhai Vir Singh died in 1957. The Canadian life-plus-50 term expired before the 2022 extension.",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Tarel_Tupke.pdf",
+    "sha256": "42bbe65db810ad0c79769f29fa4a44421e9e362ba90b74503c7d74dfaf121f47",
+    "license": "https://commons.wikimedia.org/wiki/Template:PD-US",
+    "evidence": "Commons file revision 1239420229 uses {{PD-US}} and credits the Ganda Singh Library, Punjabi University, Patiala. The file was uploaded 14 May 2015. Its original printing and date appear on PDF 1. The 1921 copyright line belongs to that imprint. No modern introduction or other new editorial text visible across the 23 images. See PDF 2 for the preface and PDF 4 for poem 5. The Punjabi University Encyclopaedia of Sikhism entry on Vir Singh corroborates author and 1921 publication. No first-impression claim. The 3,977,935 bytes and SHA-1 match Wikimedia imageinfo.",
+    "format": "pdf",
+    "lane": "religion",
+    "tradition": "Bhai Vir Singh",
+    "tags": [
+      [
+        "Religion",
+        "Bhai Vir Singh"
+      ],
+      [
+        "Religion",
+        "Sikhism"
+      ]
+    ]
+  }
+]

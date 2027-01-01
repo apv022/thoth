@@ -7,7 +7,7 @@ const languages = new Intl.DisplayNames(['en'],{type:'language'});
 const languageName = code => (code||'und').split('; ').map(c=>{try{return languages.of(c)||c}catch{return c}}).join(' / ');
 const credits = b => [b.author||'No named author',b.translator && 'Translated by '+b.translator].filter(Boolean).join(' · ');
 let books=[], results=[], hits={}, book, frame, part, request=0, shown;
-const CATEGORY_ORDER=['Esotericism','Mysticism','Religion','Philosophy','Newton & science','Paganism & folklore','Economics & politics'];
+const CATEGORY_ORDER=['Esotericism','Mysticism','Religion','Philosophy','Psychology','Mathematics','Newton & science','Natural science','Language & ideas','Paganism & folklore','Economics & politics'];
 const menu=$('menu-toggle'), rail=$('library-sidebar'), mobile=matchMedia('(max-width:959px)');
 const drawerClose=$('menu-close'), backdrop=$('drawer-backdrop'), main=$('main');
 function closeMenu(restore=false){
@@ -272,7 +272,7 @@ async function filter(){
   const matches=(id,v)=>!$(id).value||$(id).value===v;
   results=books.filter(b=>matches('format',b.format)&&matches('language',b.language)&&
     b.tags.some(([c,t])=>matches('category',c)&&matches('tradition',t))&&
-    (hits[b.id]||fold([b.title,credits(b),b.edition,b.tags.flat(),b.id].join(' ')).includes(fold(q))));
+    (hits[b.id]||fold([b.title,b.work,credits(b),b.edition,b.tags.flat(),b.id].join(' ')).includes(fold(q))));
   $('count').textContent=results.length+' of '+books.length+' editions'+(books.length?'':' · Get books to start reading');
   $('list').replaceChildren();
   shown=0;addCards();
@@ -287,7 +287,7 @@ let scroll;
 const pageTheme=()=> 'dark';
 
 let pdfGeneration=0;
-function openBook(b,n){
+function openBook(b,n,preview=false){
   if(!$('browse').hidden)scroll=window.scrollY;
   book=b;rememberRecent(b);closeMenu();
   $('reading').hidden=false;$('browse').hidden=true;
@@ -295,6 +295,18 @@ function openBook(b,n){
   $('edition-cover').replaceChildren(jacket(b));
   $('cover-status').textContent='';
   $('info').textContent=['ID '+b.id,credits(b),b.edition,b.date,b.language,b.rights,'SHA-256 '+b.sha256].filter(Boolean).join(' · ');
+  const permissions=$('edition-links');
+  permissions.replaceChildren();
+  permissions.hidden=!/^https:\/\//.test(b.license||'');
+  if(!permissions.hidden)permissions.append(Object.assign(node('a','Rights and terms ↗'),{
+    href:b.license,target:'_blank',rel:'noopener noreferrer'}));
+  const editions=$('other-editions');
+  const companions=b.work?books.filter(x=>x.id!==b.id && x.work===b.work):[];
+  editions.hidden=!companions.length;
+  editions.open=false;
+  editions.querySelector('summary').textContent='Other local volumes and editions · '+companions.length;
+  editions.querySelector('div').replaceChildren(...companions.map(x=>button(
+    [x.title,languageName(x.language),x.translator,x.date,x.format.toUpperCase(),x.id].filter(Boolean).join(' · '),()=>openBook(x))));
   $('source').hidden=!/^https?:\/\//.test(b.source||'');
   if(!$('source').hidden)$('source').href=b.source;
   $('download').href='/file/'+b.id;
@@ -312,18 +324,18 @@ function openBook(b,n){
     new Option((i+1)+' / '+b.parts.length+(b.headings?.[i]?' · '+b.headings[i]:''),i)));
   const remembered=localStorage.getItem('position:'+b.id);
   const first=Math.max(0,b.parts.findIndex(p=>!p.includes('/wrap0000.')));
-  go(n??Number(remembered??first),null,n==null&&remembered==null);
+  go(n??Number(remembered??first),null,{opening:n==null&&remembered==null,preview});
   window.scrollTo(0,0);
 }
-function position(n){
+function position(n,preview=false){
   part=n;
   $('chapter').value=n;
   $('prev').disabled=!n;
   $('next').disabled=n>=book.parts.length-1;
-  localStorage.setItem('position:'+book.id,n);
+  if(!preview)localStorage.setItem('position:'+book.id,n);
 }
-function go(n,focus,opening=false){
-  position(Math.min(book.parts.length-1,Math.max(n,0)));
+function go(n,focus,{opening=false,preview=false}={}){
+  position(Math.min(book.parts.length-1,Math.max(n,0)),preview);
   ++pdfGeneration;
   const darkPdf=book.format==='pdf' && pageTheme()==='dark';
   $('pdf-dark').hidden=!darkPdf;
@@ -488,10 +500,17 @@ fetch('/catalog').then(r=>r.json()).then(data=>{
   traditions();
   for(const key of ['format','language'])options(key,books.map(b=>b[key]));
   filter();
-  const requested=new URLSearchParams(location.search).get('book');
+  const url=new URL(location.href);
+  const requested=url.searchParams.get('book');
   const chosen=requested&&books.find(b=>b.id===requested);
   if(chosen){
-    const page=Number(new URLSearchParams(location.search).get('page'));
-    openBook(chosen,Number.isInteger(page)&&page>0&&page<=chosen.parts.length?page-1:undefined);
+    const page=Number(url.searchParams.get('page'));
+    // Looking up a cited PDF page leaves the reader's place intact. Resume
+    // normal position saving on the next page turn. Consume the link once.
+    const preview=chosen.format==='pdf'&&Number.isInteger(page)&&page>0&&page<=chosen.parts.length;
+    url.searchParams.delete('book');
+    url.searchParams.delete('page');
+    try{history.replaceState(history.state,'',url)}catch{/* Embedded hosts may restrict history. */}
+    openBook(chosen,preview?page-1:undefined,preview);
   }
 });
