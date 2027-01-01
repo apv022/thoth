@@ -52,6 +52,15 @@ def fixture():
 
 
 class Study(unittest.TestCase):
+    def test_existing_citation_survives_acquisition_hold(self):
+        data = fixture()
+        data["sources"][0]["catalog"] = "on-hold"
+        with patch.dict(study.HELD, {"on-hold": {"hold": True}}):
+            sources, _ = study.validate(data, True)
+            self.assertEqual(sources["red"]["catalog"], "on-hold")
+        with self.assertRaisesRegex(ValueError, "unknown catalog edition"):
+            study.validate(data, True)
+
     def test_reject(self):
         for field, val in [
             ("id", "../other"),

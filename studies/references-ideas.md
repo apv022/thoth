@@ -1,0 +1,51 @@
+# Further reading in philosophy, religion and language
+
+Use a passage number to compare translations, then try the same question on a second text. These links lead to reading copies, previews or edition records. For records and previews, look for the complete book through a library or the publisher. Checked 1 January 2027.
+
+## What counts as a reason?
+
+Keep [the road, the honey and the tables of heat](knowledge.md) open beside these readings.
+
+- [Plato’s Meno](https://www.cambridge.org/core/books/platos-meno/37AB68E87D7F9AD89BB0882990669A91) — Dominic Scott, English, Cambridge University Press, 2006, online 2009. Cambridge Core contents and library access. Read chapter 14, pp. 176–193, beside Jowett’s 96d–100b. Why does the successful guide enter a discussion about teaching virtue?
+- [Outlines of Scepticism](https://assets.cambridge.org/97805217/78091/frontmatter/9780521778091_frontmatter.pdf) — Sextus Empiricus, English translation by Julia Annas and Jonathan Barnes, Cambridge University Press, 2000 edition with a new introduction by Barnes. Publisher front matter. Compare I.19–24 with Mary Mills Patrick’s version. What can the sceptic say about tasting honey?
+- [The Nyāya-sūtra: Selections with Early Commentaries](https://vc.bridgew.edu/fac_books/167/) — Translated from Sanskrit by Matthew Dasti and Stephen Phillips, English, Hackett, 2017. Bridgewater State University record. Start with “Knowledge Sources” on p. 11. Mark which claims belong to the short foundational text and which arguments a commentator supplies.
+- [Summa theologiae, volume 3, Knowing and Naming God](https://assets.cambridge.org/97805210/29117/frontmatter/9780521029117_frontmatter.pdf#page=12) — Thomas Aquinas, Latin with Herbert McCabe’s English translation, introduction by Thomas Gilby, Cambridge University Press, 2006 paperback of the 1964 text. Publisher front matter. In I, question 13, articles 5–6, track which way the comparison runs between creatures and God.
+- [The New Organon](https://www.cambridge.org/core/books/francis-bacon-the-new-organon/32B60B55E180FA6CD0CA896491F9ACA6) — Francis Bacon, translated into English by Michael Silverthorne, edited by Lisa Jardine and Silverthorne, Cambridge University Press, 2000, online 2012. Cambridge Core contents and library access. Compare the tables in II.11–13 with the Devey edition. Pick one observation that might eliminate a proposed cause of heat.
+
+## Family, friendship and public duties
+
+Return to [the dispute over a stolen sheep](ethics.md). Which speaker has a duty to the person who suffered the loss?
+
+- [The Analects](https://www.penguinrandomhouse.com/books/306130/the-analects-by-confucius-translated-with-an-introduction-and-commentary-by-annping-chin/) — Confucius, Chinese and English, translated with introduction and notes by Annping Chin, Penguin Classics, 2014. Publisher record. Compare 13.18 and 4.18 with Lyall and Legge. Where does the translator leave room for a child to disagree with a parent?
+- [The Chinese Classic of Family Reverence: A Philosophical Translation of the Xiaojing](https://uhpress.hawaii.edu/title/the-chinese-classic-of-family-reverence-a-philosophical-translation-of-the-xiaojing/) — Henry Rosemont Jr. and Roger T. Ames, English, University of Hawai‘i Press, 2008. Publisher record. Use the lexicon to examine the translators’ choice of “family reverence” for *xiao*. Test the account of moral development in their introduction against the sheep dispute.
+- [How to Be a Friend: An Ancient Guide to True Friendship](https://press.princeton.edu/books/hardcover/9780691177199/how-to-be-a-friend) — Marcus Tullius Cicero, *De amicitia*, Latin with facing English translation by Philip Freeman, Princeton University Press, 2018. Publisher record. Compare §§40 and 44 with Peabody. Try stating the limit Cicero places on what a friend may ask.
+- [Groundwork of the Metaphysics of Morals](https://www.cambridge.org/core/books/immanuel-kant-groundwork-of-the-metaphysics-of-morals/B91AC5779FCA0698B074C81C0D09DA48) — Immanuel Kant, German and English, edited and translated by Mary Gregor and Jens Timmermann, Cambridge University Press, 2011, online 2012. Cambridge Core contents and library access. Follow the false promise from Akademie 4:422 to 4:429–430. What does the second argument ask us to see from the lender’s position?
+
+## How ideas travel and change
+
+For an example with a surviving manuscript, follow [Newton’s reading of the Emerald Tablet](newton.md).
+
+- [Meaning and understanding in the history of ideas](https://www.cambridge.org/core/books/abs/visions-of-politics/meaning-and-understanding-in-the-history-of-ideas/96B251BDAB60C0E570F014E340F70EDD) — Quentin Skinner, *Visions of Politics*, volume I, chapter 4, pp. 57–89, English, Cambridge University Press, 2002, online 2012. Chapter preview. Read through the last sentence of the summary. Which assumptions in the opening paragraphs does Skinner intend to challenge?
+- [Greek Thought, Arabic Culture](https://www.routledge.com/Greek-Thought-Arabic-Culture-The-Graeco-Arabic-Translation-Movement/Gutas/p/book/9780415061322) — Dimitri Gutas, English, Routledge, 1998. Publisher record. In chapters 5–6 on translation in Abbasid Baghdad, choose one body of Greek learning. Trace who wanted it translated, what use they had for it and what evidence identifies the patrons.
+- [The Theology of Aristotle](https://plato.stanford.edu/archives/fall2026/entries/theology-aristotle/) — Peter Adamson, English, *Stanford Encyclopedia of Philosophy*, revised 2025, Fall 2026 edition. Free article. Section 2 examines an attribution to Aristotle. In §4.1 compare Plotinus, *Enneads* V.2.1, with the Arabic paraphrase. What changes when the One is explicitly called a cause?
+- [William Whewell](https://plato.stanford.edu/archives/fall2026/entries/whewell/) — Laura J. Snyder, English, *Stanford Encyclopedia of Philosophy*, revised 2022, Fall 2026 edition. Free article. In §2 examine Kepler’s ellipse alongside Whewell’s *On the Philosophy of Discovery* and Herschel’s *Preliminary Discourse*. What does a scientist contribute when bringing observations under one idea?
+- [Objectivity](https://press.princeton.edu/books/ebook/9781942130611/objectivity) — Lorraine Daston and Peter Galison, English, Zone Books, 2007, ebook listed by Princeton University Press in 2021. Publisher chapter preview. Compare two scientific atlas images. Which details would a skilled illustrator preserve, emphasize or remove to teach someone what to see?
+
+## Comparing religious traditions
+
+Try these methods on [the body and the world in Sikh scripture](sikh.md) and [the chariot and the self in South Asian texts](indic.md). Record one difference that changes the question you began with.
+
+- [Imagining Religion: From Babylon to Jonestown](https://press.uchicago.edu/ucp/books/book/chicago/I/bo5972697.html) — Jonathan Z. Smith, English, University of Chicago Press, 1982. Publisher contents. Read essays 2 and 3 beside J. Estlin Carpenter’s *Comparative Religion*. Who chooses the unit of comparison when two collections of writings are called canons?
+- [Elements of a Comparative Methodology in the Study of Religion](https://www.mdpi.com/2077-1444/9/2/38) — Oliver Freiberger, English, *Religions* 9, issue 2, article 38, 2018. Open article. Use §§2.4–2.5 twice. First revise your description of a particular practice. Then ask whether the category you used for both practices needs revision.
+- [Before Religion: A History of a Modern Concept](https://yalebooks.yale.edu/book/9780300216783/before-religion/) — Brent Nongbri, English, Yale University Press, 2015 paperback, first published 2013. Publisher record. Test his historical argument by trying to separate civic and religious duties in one Roman document. Which distinction does the document itself make?
+- [Religions of Rome, volume 2, A Sourcebook](https://assets.cambridge.org/97805214/56463/frontmatter/9780521456463_frontmatter.pdf) — Mary Beard, John North and Simon Price, English with translated sources, Cambridge University Press, 1998. Free front matter, including the preface. In the full volume, compare chapter 3 on the calendar with W. Warde Fowler’s *The Religious Experience of the Roman People*. Keep the date of each witness beside the event it describes.
+
+## Words, sounds and borrowings
+
+Start with [the relationship between foot and pedal](language.md). Then try a sound comparison, a borrowing and a claim about sentence structure.
+
+- [Essentials of Linguistics, 2nd edition](https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/) — Catherine Anderson, Bronwyn Bjorkman, Derek Denis, Julianne Doner, Margaret Grant, Nathan Sanders and Ai Taniguchi, English, eCampusOntario, 2022. Free online textbook, CC BY-NC-SA 4.0. Work through §§4.5–4.6 on phonemic analysis before asking how a contrast might change over time.
+- [Historical Linguistics: An Introduction](https://edinburghuniversitypress.com/historical-linguistics-358.html) — Lyle Campbell, fourth edition, English, Edinburgh University Press, paperback issued December 2020. Publisher contents. Use §3.5 on the direction of borrowing and chapter 7 on reconstruction to decide what evidence each explanation of a shared word requires.
+- [World Loanword Database](https://wold.clld.org/) — Edited by Martin Haspelmath and Uri Tadmor, multilingual data with English descriptions, Max Planck Digital Library, 2009. Free online database. Choose a meaning and inspect the source words proposed in two of its 41 vocabularies. Cite the individual vocabulary authors when using their judgments.
+- [Order of Subject, Object and Verb](https://wals.info/chapter/81) — Matthew S. Dryer, English, *The World Atlas of Language Structures Online*, chapter 81, Max Planck Institute for Evolutionary Anthropology, 2013 online edition with corrections. Free chapter and map. Compare §§1 and 3. When do alternating orders make a single label misleading?
+- [Analyzing meaning: An introduction to semantics and pragmatics](https://langsci-press.org/LangSci-Press/catalog/book/359) — Paul Kroeger, third edition, English, Language Science Press, 2022. Open textbook, CC BY-SA 4.0. Try the unit on implicature and indirect speech acts. How could an accurate statement about a missing sheep also serve as an accusation?

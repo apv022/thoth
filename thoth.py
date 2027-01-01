@@ -48,9 +48,16 @@ def install_shell(sol_dir,root,portable):
     print('Thoth is installed. Open it in Sol Apps; verified books appear as they are cached.',flush=True)
 
 
-def sync(root,index=SOURCE/'catalog.json',fetcher=None,pause=time.sleep,shelf=None,workers=1):
+def selection(index=SOURCE/'catalog.json',shelf=None,editions=None):
+    """Validate the whole request before installing or contacting any source."""
     rows=reviewed_catalog(index)
-    if shelf:
+    if editions is not None:
+        if shelf is not None or not editions:
+            raise SystemExit('Choose one shelf or one or more edition IDs.')
+        if any(i not in rows for i in editions):
+            raise SystemExit('Unknown or held edition. Check the IDs in the reading path.')
+        return {i:rows[i] for i in editions}
+    if shelf is not None:
         wanted=shelf.strip().casefold()
         if not wanted:
             raise SystemExit('Shelf must not be empty.')
@@ -59,6 +66,15 @@ def sync(root,index=SOURCE/'catalog.json',fetcher=None,pause=time.sleep,shelf=No
             raise SystemExit('No reviewed editions on that shelf.')
     if not rows:
         raise SystemExit('Reviewed source catalog is missing or empty.')
+    return rows
+
+
+def sync(root,index=SOURCE/'catalog.json',fetcher=None,pause=time.sleep,shelf=None,workers=1,editions=None):
+    rows=selection(index,shelf,editions)
+    return sync_selected(root,rows,fetcher,pause,workers)
+
+
+def sync_selected(root,rows,fetcher=None,pause=time.sleep,workers=1):
     if workers>1:
         return parallel_sync(root,rows,fetcher or fetch_book,workers)
     counts=Counter()
@@ -210,7 +226,10 @@ def main():
         p.add_argument('--app-only',action='store_true',help='Stage the reader without acquiring the whole catalog')
         p.add_argument('--study',type=Path,help='Copy a validated local Wireframes checkout only with --app-only')
         p.add_argument('--study-drafts',action='store_true',help='Include unreviewed topics for local study')
-        p.add_argument('--shelf',help='Acquire only matching catalog category/tradition (e.g. Sikh)')
+        choice=p.add_mutually_exclusive_group()
+        choice.add_argument('--shelf',help='Acquire only matching catalog category/tradition (e.g. Sikh)')
+        choice.add_argument('--edition',action='append',metavar='ID',
+                            help='Acquire an exact reviewed edition from a study path (repeatable)')
         p.add_argument('--workers',type=int,choices=range(1,5),default=4,
                        help='Simultaneous fetches (1–4; default 4; one transactional writer)')
     imp=tasks.add_parser('import',help='Import owner-provided private books; deduplicate by SHA-256')
@@ -245,6 +264,8 @@ def main():
         outcomes=import_bundle(root,args.file)
         print('Imported',sum(added for _,added in outcomes),'new books;',sum(not added for _,added in outcomes),'already present',flush=True)
         return
+    if args.app_only and args.edition:
+        parser.error('Choose --app-only or --edition')
     if args.study_drafts and not args.study:
         parser.error('--study-drafts requires --study')
     if args.study:
@@ -256,11 +277,13 @@ def main():
         result=research.transact(data,'import',dict(graph=graph,drafts=args.study_drafts),legacy=root/study.NAME)
         print('Study updated' if result['changed'] else 'Study unchanged')
     os.chdir(SOURCE)
+    if not args.app_only:
+        selected=selection(shelf=args.shelf,editions=args.edition)
     install_shell(args.sol_dir.expanduser().resolve(),root,portable)
     if not args.app_only:
         print('Acquiring reviewed sources. First full install may transfer several GB; later runs verify and reuse local copies. Check edition rights for your jurisdiction.',flush=True)
         try:
-            sync(root,shelf=args.shelf,workers=args.workers)
+            sync_selected(root,selected,workers=args.workers)
         except KeyboardInterrupt:
             print('Update cancelled. Run it again to resume the verified library.',flush=True)
             return

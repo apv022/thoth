@@ -12,6 +12,10 @@ def shell_records(name):
 
 HELD={b['id']:b for b in shell_records('held')}
 HELD_DIGESTS={b['sha256'] for b in HELD.values()}
+_editions=shell_records('editions') or {}
+REPLACES={i:note['replaces'] for i,note in _editions.items() if note.get('replaces')}
+ILLUSTRATED={i:note['images'] for i,note in _editions.items() if note.get('images')}
+EPUB3={i for i in ILLUSTRATED if _editions[i].get('epub3')}
 
 def on_hold(row):
     return row.get('hold') or row.get('id') in HELD or row.get('sha256') in HELD_DIGESTS
@@ -38,7 +42,8 @@ def selections():
     return result
 
 def url(i):
-    return f'https://gutenberg.pglaf.org/cache/epub/{i}/pg{i}.epub'
+    suffix='-images-3' if i in EPUB3 else '-images' if i in ILLUSTRATED else ''
+    return f'https://gutenberg.pglaf.org/cache/epub/{i}/pg{i}{suffix}.epub'
 
 def package(z,i):
     if z.read('mimetype')!=b'application/epub+zip':
@@ -82,8 +87,14 @@ def acquire(i,scan=None):
             tmp.replace(books/f'{i}.pdf')
         else:
             check_epub(tmp)
-            with zipfile.ZipFile(tmp) as z:
-                package(z,i)
+            if i in ILLUSTRATED:
+                # A valid cover with empty illustrations must not become a
+                # cache hit that prevents the next acquisition from retrying.
+                from build import epub
+                epub(tmp)
+            else:
+                with zipfile.ZipFile(tmp) as z:
+                    package(z,i)
             tmp.replace(books/f'{i}.epub')
         print(i,'ok',flush=True)
     except Exception as e:

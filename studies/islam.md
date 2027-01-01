@@ -29,7 +29,7 @@ Draw what you can. Put a lamp inside glass within a niche. The glass itself look
 
 Keep reading [24.36–40](https://archive.org/download/korannachhandsch00leip/korannachhandsch00leip.pdf#page=493) and [the continuation](https://archive.org/download/korannachhandsch00leip/korannachhandsch00leip.pdf#page=494). Houses in which God is remembered lead to people whom commerce cannot distract from remembrance, prayer and zakāt, obligatory giving. Two reversals follow. A thirsty person sees apparent water in a mirage and finds nothing there. In a deep sea under wave, wave and cloud, someone can scarcely see an outstretched hand. To mistake an appearance for what one needs and to lack the light to see even what is nearest are distinct failures. The sequence makes the reader feel the difference.
 
-Al-Ṭabarī [on 24.35, opening comments and the discussion of the pronoun](https://quran.ksu.edu.sa/tafseer/tabary/sura24-aya35.html) reads the opening light as guidance, in view of the clarifying revelations just mentioned in 24.34. He also records disagreement about whose light the comparison describes. One reading brings a believer’s faith into view. Others refer the pronoun back to God, with interpretations involving Muḥammad or the Qur’an. A capital letter in an English rendering can quietly settle a question the Arabic commentator kept open for discussion.
+Al-Ṭabarī [on 24.35, opening comments and the discussion of the pronoun](https://quran.ksu.edu.sa/tafseer/tabary/sura24-aya35.html) reads the opening light as guidance, in view of the clarifying revelations just mentioned in 24.34. He also records disagreement about whose light the comparison describes. One reading brings a believer’s faith into view. Others refer the pronoun back to God, with interpretations involving Muḥammad or the Qur’an. After discussing the niche, look for وأوْلى الأقوال. Al-Ṭabarī favours a reading in which the Qur’an illuminates believers’ hearts. A capital letter in an English rendering can make us choose a referent before we have heard the alternatives.
 
 ## Why does the glass matter?
 
@@ -49,7 +49,7 @@ The tree offers a different test. If every tip splits into two at each step, the
 
 ## A candle in each hand
 
-In Jalāl al-Dīn Rūmī’s [Masnavi, book III, Ganjoor §49, first eleven couplets, Persian](https://ganjoor.net/moulavi/masnavi/daftar3/sh49), visitors encounter an elephant in a dark room. A trunk suggests a water spout, an ear a fan, a leg a pillar and the back a throne. Darkness limits the visitors to touch. The poem puts a candle into each hand in imagination. The disagreements would disappear.
+In Jalāl al-Dīn Rūmī’s [Masnavi, book III, Ganjoor §49, first ten couplets, Persian](https://ganjoor.net/moulavi/masnavi/daftar3/sh49), visitors encounter an elephant in a dark room. A trunk suggests a water spout, an ear a fan, a leg a pillar and the back a throne. Darkness limits the visitors to touch. The poem puts a candle into each hand in imagination. The disagreements would disappear.
 
 Read one couplet further. The eye of sense is itself like the palm of a hand, unable to take in the whole. The candle corrects a local mistake and leaves a larger limitation intact. Compare [Dionysius on inaccessible light](christian.md). In each work ask where a change in conditions would suffice and where the author questions the reach of the faculty itself. Al-Ghazālī explicitly comments on the Qur’anic lamp. A candle in a Persian story alone would be slender evidence of borrowing that interpretation.
 

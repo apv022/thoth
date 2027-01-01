@@ -15,7 +15,7 @@ Two cautions change the history.
 
 ## A pair of forces needs two bodies
 
-Read [Isaac Newton, *The Mathematical Principles of Natural Philosophy*, trans. Andrew Motte, London, 1729, vol. I, pp. 19–21, Laws II–III, PDF pp. 64–66, Law III on PDF p. 65](https://pages.jh.edu/rrynasi1/dnl/Newton1729TheMathematicalPrinciplesOfNaturalPhilosophy-MotteTranslation-Vol_I.pdf#page=65). Newton follows the third law with the finger, the stone, a horse and a rope. He distinguishes changes of motion from changes of velocity. In modern vector notation for a Newtonian pair,
+Read [Isaac Newton, *The Mathematical Principles of Natural Philosophy*, trans. Andrew Motte, London, 1729, vol. I, pp. 19–21, Laws II–III, PDF pp. 64–66, Law III on PDF p. 65](https://pages.jh.edu/rrynasi1/dnl/Newton1729TheMathematicalPrinciplesOfNaturalPhilosophy-MotteTranslation-Vol_I.pdf#page=65). The same law begins on [printed p. 20 of Thoth’s first volume, PDF p. 64](https://archive.org/download/bub_gb_Tm0FAAAAQAAJ/bub_gb_Tm0FAAAAQAAJ.pdf#page=64). Newton follows the third law with the finger, the stone, a horse and a rope. He distinguishes changes of motion from changes of velocity. In modern vector notation for a Newtonian pair,
 
 `F(stone on finger) = −F(finger on stone).`
 
@@ -29,7 +29,7 @@ Try a counterexample to a common inference. Imagine two masses pulling equally i
 
 ## A comparison that can fail
 
-Now turn to [Motte, vol. II, Book III, Proposition III, corollary, and Proposition IV, pp. 215–217, PDF pp. 242–244](https://pages.jh.edu/rrynasi1/dnl/Newton1729TheMathematicalPrinciplesOfNaturalPhilosophy-MotteTranslation-Vol_II.pdf#page=242). Newton compares the Moon’s departure from a tangent in one minute with a terrestrial fall in one second, using an orbital distance of roughly sixty Earth radii. He discusses conflicting distance estimates and a pendulum at Paris. The unit is the Paris foot. On p. 217 he explicitly returns to the assumption of a stationary Earth and considers motion about a common centre of gravity. The previous proposition discusses the Sun’s contribution. These qualifications are part of the argument.
+Now turn to [Motte, vol. II, Book III, Proposition III, corollary, and Proposition IV, pp. 215–217, PDF pp. 242–244](https://pages.jh.edu/rrynasi1/dnl/Newton1729TheMathematicalPrinciplesOfNaturalPhilosophy-MotteTranslation-Vol_II.pdf#page=242). In [Thoth’s second volume, turn to PDF pp. 240–242](https://archive.org/download/bub_gb_6EqxPav3vIsC/bub_gb_6EqxPav3vIsC.pdf#page=240). Newton compares the Moon’s departure from a tangent in one minute with a terrestrial fall in one second, using an orbital distance of roughly sixty Earth radii. He discusses conflicting distance estimates and a pendulum at Paris. The unit is the Paris foot. On p. 217 he explicitly returns to the assumption of a stationary Earth and considers motion about a common centre of gravity. The previous proposition discusses the Sun’s contribution. These qualifications are part of the argument.
 
 Why those two times? In a short interval the departure from a tangent is approximately `a t² / 2`. If the acceleration at sixty radii is one part in 3,600 of the surface value, increasing the time by sixty restores the same displacement. That choice makes two very different motions comparable.
 
@@ -42,7 +42,7 @@ Here is a modern calculation that keeps the logic visible. The inputs are rounde
 
 Keep the discrepancy. The observed orbit is relative to the Earth, which is itself accelerated. In the isolated two-body approximation the relative acceleration has magnitude `(GM_Earth + GM_Moon)/r²`, while the acceleration of the Moon due to Earth alone is `GM_Earth/r²`. Taking [JPL Astrodynamic Parameters, DE440, Earth and Moon rows](https://ssd.jpl.nasa.gov/astro_par.html) in km³/s², the two numerators use 398600.435507 and 4902.800118. With `r = 384,400 km`, convert the answers to m/s² by multiplying by 1,000. They are about **0.002731** and **0.002698**, respectively. Earth’s acceleration is roughly 1/81 of the Moon’s. Both forces have the same magnitude.
 
-That correction is of the right order to matter. It does not account exactly for the mismatch. The orbit is perturbed, the circle idealized, and conventional gravity paired with a mean radius is only a proxy for the Earth’s gravitational parameter. Fitted modern orbital tables already embody dynamical models. This is a consistency check and a comparison with a failed alternative, not a fresh independent determination of gravity. For the larger argument from several orbits and the role of approximations, see George E. Smith, [“Newton’s Philosophiae Naturalis Principia Mathematica,” sections on Books 1 and 3](https://plato.stanford.edu/entries/newton-principia/).
+That correction is of the right order to matter. It does not account exactly for the mismatch. The orbit is perturbed, the circle idealized, and conventional gravity paired with a mean radius is only a proxy for the Earth’s gravitational parameter. Fitted modern orbital tables already embody dynamical models. We have checked consistency and ruled out one alternative. Determining gravity independently would require different evidence. For the larger argument from several orbits and the role of approximations, see George E. Smith, [“Newton’s Philosophiae Naturalis Principia Mathematica,” sections on Books 1 and 3](https://plato.stanford.edu/entries/newton-principia/).
 
 ## Try the distinction on paper
 
@@ -50,6 +50,6 @@ Draw the tangent and the short arc. With a calculator compare `r[1 − cos(2π �
 
 Next copy three verbs from the Tablet and draw arrows only for operations the passage names. On a second sheet draw the force arrows for Earth and Moon. Write the evidence for every arrow beneath it. The first drawing can help reconstruct an operator’s aims. The second should let another person recover a number with units and tell you when it is wrong. Preserve both questions.
 
-Continue with [geometry and proportion](geometry.md), [scale and self-similarity](scale.md) or [the history of correspondence](hermetic.md). Compare the two London volumes in Thoth’s [1729 first volume](https://archive.org/details/bub_gb_Tm0FAAAAQAAJ) and [second volume](https://archive.org/details/bub_gb_6EqxPav3vIsC) by printed page. The PDF counters above belong to the linked Johns Hopkins copies.
+Continue with [the Moon’s rhythm on two coasts](microcosm.md#does-the-sea-keep-one-rhythm), [Andromeda’s approach](light.md), [geometry and proportion](geometry.md), [scale and self-similarity](scale.md) or [the history of correspondence](hermetic.md). Compare the two London volumes in Thoth’s [1729 first volume](https://archive.org/details/bub_gb_Tm0FAAAAQAAJ) and [second volume](https://archive.org/details/bub_gb_6EqxPav3vIsC) by printed page. Law III and Proposition IV start on PDF pages 65 and 242 at Johns Hopkins, but 64 and 240 in these two scans.
 
 Sources consulted 1 January 2027.

@@ -1,8 +1,8 @@
 """Build a portable manifest and incremental offline full-text index."""
-import csv, json, sqlite3, hashlib, subprocess, re
+import csv, json, sqlite3, hashlib, subprocess, re, posixpath
 from collections import Counter
 from urllib.parse import unquote
-from fetch import Path, ET, zipfile, base, books, package, selections, url, pdf_editions, HELD
+from fetch import Path, ET, zipfile, base, books, package, selections, url, pdf_editions, HELD, ILLUSTRATED
 
 categories=dict(chinese='Philosophy', philosophy='Philosophy', economics='Economics & politics',
  labor='Economics & politics',esotericism='Esotericism',theosophy='Esotericism',
@@ -21,16 +21,34 @@ def epub(f):
             language=fields('language'),date=root.findtext('.//{*}date'),edition='Project Gutenberg #'+i,
             source='https://www.gutenberg.org/ebooks/'+i,rights=fields('rights'),url=url(i))
         manifest={e.get('id'):str(folder/unquote(e.get('href'))) for e in root.findall('.//{*}item')}
+        if i in ILLUSTRATED:
+            # Some generated "images" files contain only a cover and empty
+            # placeholders. Require the reviewed plates and their in-text uses.
+            used=set()
+            images={manifest[e.get('id')] for e in root.findall('.//{*}item')
+                    if e.get('media-type','').startswith('image/')}
+            if len(images)<ILLUSTRATED[i] or any(not z.getinfo(name).file_size for name in images):
+                raise ValueError('Incomplete illustrated edition')
         pages=[]
         meta["headings"]=[]
         for ref in root.findall('.//{*}itemref'):
             path=manifest[ref.get('idref')]
             body=ET.fromstring(z.read(path)).find('.//{*}body')
+            if i in ILLUSTRATED:
+                # EPUB 3 may use an SVG wrapper for the cover.
+                refs=[img.get('src','') for img in body.findall('.//{*}img')]
+                refs.extend(img.get('href') or img.get('{http://www.w3.org/1999/xlink}href','')
+                            for img in body.findall('.//{http://www.w3.org/2000/svg}image'))
+                for ref in refs:
+                    src=unquote(ref.split('#',1)[0])
+                    used.add(posixpath.normpath(posixpath.join(posixpath.dirname(path),src)))
             content=' '.join(''.join(body.itertext()).split())
             heading=next((' '.join(''.join(e.itertext()).split()) for e in body.iter()
                           if e.tag.split('}')[-1] in ('h1','h2','h3','h4')), '')
             meta['headings'].append(heading[:80])
             pages.append((path,content))
+        if i in ILLUSTRATED and (used-images or len(used)<ILLUSTRATED[i]):
+            raise ValueError('Missing illustration references')
         if len(''.join(t for _,t in pages if 'Project Gutenberg' not in t))<100 and sum(len(t) for _,t in pages)<5000:
             raise ValueError('Insufficient text')
         return meta,pages
@@ -92,6 +110,7 @@ def _build(notes):
                 if scan and digest!=scan['sha256']: raise ValueError('PDF checksum mismatch')
                 cached=db.execute('SELECT data FROM cache WHERE id=? AND digest=?',(i,digest)).fetchone()
                 if (cached and (scan or '"headings"' in cached[0])
+                        and (i not in ILLUSTRATED or json.loads(cached[0]).get('url')==url(i))
                         and counts.get(i)==len(json.loads(cached[0])['parts'])):
                     meta=json.loads(cached[0])
                 else:

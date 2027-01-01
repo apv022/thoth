@@ -15,7 +15,7 @@ import zipfile
 from library_sync import acquire, digest, import_private, initialize, read_catalog, sync_one, permitted_url
 from private_book_import import import_bundle
 from test_reader_themes import fixture_pdf
-from thoth import choose_library, install_shell, sync
+from thoth import choose_library, install_shell, selection, sync
 
 
 def make_epub(path,text,title='Reviewed fixture',edition='123'):
@@ -85,6 +85,20 @@ def check():
         assert sync(root,index,fetch_first,pause=lambda _:None)=={'cached':1}
         # Shelf-only updates must not touch other editions. A nonmatching shelf fails safely.
         assert sync(root,index,fetch_first,pause=lambda _:None,shelf='fixture')=={'cached':1}
+        assert sync(root,index,fetch_first,editions=['123','123'])=={'cached':1}
+        for scope in (dict(shelf=''),dict(editions=[]),dict(editions=['123','missing']),
+                      dict(editions=['123'],shelf='fixture')):
+            try:
+                sync(root,index,fetch_first,**scope)
+                raise AssertionError('invalid selection unexpectedly succeeded')
+            except SystemExit:
+                pass
+        assert list(selection(editions=['tarel-tupke','55264']))==['tarel-tupke','55264']
+        try:
+            selection(editions=['55264','sepheryezirahboo0000revd'])
+            raise AssertionError('held selection unexpectedly succeeded')
+        except SystemExit as exc:
+            assert 'held' in str(exc)
         try:
             sync(root,index,fetch_first,pause=lambda _:None,shelf='Sikh')
             raise AssertionError('unmatched shelf unexpectedly succeeded')

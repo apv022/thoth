@@ -7,15 +7,17 @@ These optional, versioned JSON graphs use Thoth's native Study format. They cont
 | `core-study.json` | 15 comparative study questions, 30 source records, 56 anchored claims, 59 links |
 | `psychology.json` | 43 questions, 62 source records, 141 anchored claims, 250 links |
 
-## Install or refresh on a Sol host
+[Read both drafts in Markdown](../studies/index.md#earlier-questions) without importing them. The [line concordance](../studies/concordance.md) records changes in the public texts.
+
+## Optional import into Personal study
 
 From an existing checkout:
 
 ```sh
-git pull --ff-only && python3 thoth.py update --app-only --study seeds/core-study.json --study-drafts && python3 thoth.py study import seeds/psychology.json --drafts && python3 thoth.py update --workers 4
+git pull --ff-only && python3 thoth.py update --app-only --study seeds/core-study.json --study-drafts && python3 thoth.py study import seeds/psychology.json --drafts
 ```
 
-The last step acquires rights-reviewed books incrementally and verifies the local cache. The two graph imports are additive and idempotent; edited/reviewed records that conflict are retained, not overwritten. If a conflict is reported, inspect the existing record instead of deleting it. The graphs are separate so either can be imported on its own. A new host may use `install` in place of the initial `update` operation. The explicit `--study-drafts` / `--drafts` flags acknowledge that these are research drafts. Open Study from Thoth, then choose the psychology starting question **What makes a person act, feel and choose?**
+These steps leave the books alone. For a specific title, use the [edition selection](../README.md#choose-a-study-or-one-book) on the host. The two graph imports are additive and idempotent; edited/reviewed records that conflict are retained, not overwritten. If a conflict is reported, inspect the existing record instead of deleting it. The graphs are separate so either can be imported on its own. A new host may use `install` in place of the initial `update` operation. The explicit `--study-drafts` / `--drafts` flags acknowledge that these are research drafts. Open Personal study from Thoth, then choose the psychology starting question **What makes a person act, feel and choose?**
 
 ## Psychology: recommended study route
 

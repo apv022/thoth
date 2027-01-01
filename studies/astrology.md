@@ -12,9 +12,9 @@ An earlier example from Uruk in Babylonia shows how important the word *past* ca
 
 ## Ptolemy’s two inquiries
 
-Claudius Ptolemy worked in or near Alexandria in the second century CE. His *Tetrabiblos* begins by separating two inquiries. The first concerns the changing arrangements of the Sun, Moon and stars. The second seeks the changes these arrangements bring about on Earth. He grants the first greater certainty. The things affected in the second inquiry vary, and exact combinations are hard to recover. Read [Jacqueline Feke, *Ptolemy’s Philosophy*, Princeton, 2018, ch. 1, pp. 1 and 7](https://assets.press.princeton.edu/chapters/s13256.pdf#page=1) and [Ptolemy, *Tetrabiblos*, trans. J. M. Ashmand, I.1–2, pp. 1–7](https://www.gutenberg.org/cache/epub/70850/pg70850-images.html).
+Claudius Ptolemy worked in or near Alexandria in the second century CE. His *Tetrabiblos* begins by separating two inquiries. The first concerns the changing arrangements of the Sun, Moon and stars. The second seeks the changes these arrangements bring about on Earth. He grants the first greater certainty. The things affected in the second inquiry vary, and exact combinations are hard to recover. Read [Jacqueline Feke, *Ptolemy’s Philosophy*, Princeton, 2018, ch. 1, pp. 1 and 7](https://assets.press.princeton.edu/chapters/s13256.pdf#page=1) and [Ptolemy, *Tetrabiblos*, trans. J. M. Ashmand, I.1–2, pp. 1–7](https://www.gutenberg.org/cache/epub/70850/pg70850-images.html#Page_1).
 
-Follow his argument closely enough to feel its attraction. The Sun changes the warmth of the air. The sea varies with the Moon. Ptolemy imagines powers passing through a surrounding medium into bodies. Perhaps the combined heavens could also affect a child at birth. He allows for the seed from which something grows, the place and upbringing. He likens a fallible forecaster to a navigator whose craft remains useful despite errors. See [Ashmand, I.2, especially the opening examples and pp. 6–7](https://www.gutenberg.org/cache/epub/70850/pg70850-images.html).
+Follow his argument closely enough to feel its attraction. The Sun changes the warmth of the air. The sea varies with the Moon. Ptolemy imagines powers passing through a surrounding medium into bodies. Perhaps the combined heavens could also affect a child at birth. He allows for the seed from which something grows, the place and upbringing. He likens a fallible forecaster to a navigator whose craft remains useful despite errors. See [Ashmand, I.2, especially the opening examples and pp. 6–7](https://www.gutenberg.org/cache/epub/70850/pg70850-images.html#Page_6).
 
 A modern symbolic reading may use the sky to prompt reflection. Ptolemy stakes more on the argument. He thinks real influences make prediction possible. The tide example gives a reason to investigate what particular heavenly bodies can do. It supplies no estimate of how often a prediction about two future spouses should succeed. Compare [the separate numerical test of a proposed cause of lunar motion](newton.md).
 
@@ -22,7 +22,7 @@ A modern symbolic reading may use the sky to prompt reflection. Ptolemy stakes m
 
 The editions differ in numbering. [Ashmand’s preface](https://www.gutenberg.org/cache/epub/70850/pg70850-images.html) says he translated the Greek paraphrase attributed to Proclus, using the 1635 Elzevir edition and consulting texts of Ptolemy too. The chapter on mutual configurations is I.16. In [F. E. Robbins’s Greek and English *Tetrabiblos*, Loeb 435, first printed 1940, pp. 73–75](https://upload.wikimedia.org/wikipedia/commons/f/fe/Loeb_435_-_Ptolemy_-_Tetrabiblos_by_Robbins_%281940%29.pdf#page=97), look for I.13.
 
-Draw a circle like a clock. Mark twelve equal divisions, starting with zero. Use the start of Aries, the spring equinox in Ptolemy’s setting, as the zero of longitude. Cancer starts at the summer solstice, Libra at the autumn equinox and Capricorn at the winter solstice. Here signs are equal angular intervals tied to seasonal points. No one has measured the widths of the visible constellations in order to draw them. See [Ashmand, I.14, p. 23](https://www.gutenberg.org/cache/epub/70850/pg70850-images.html).
+Draw a circle like a clock. Mark twelve equal divisions, starting with zero. Use the start of Aries, the spring equinox in Ptolemy’s setting, as the zero of longitude. Cancer starts at the summer solstice, Libra at the autumn equinox and Capricorn at the winter solstice. Here signs are equal angular intervals tied to seasonal points. No one has measured the widths of the visible constellations in order to draw them. See [Ashmand, I.14, p. 23](https://www.gutenberg.org/cache/epub/70850/pg70850-images.html#Page_23).
 
 Each step is `360° / 12 = 30°`. Count steps from the first mark to another. To compare points inside signs, take the same offset into each sign, say five degrees. Otherwise the exact angles below need not follow merely from the names of the two signs.
 
@@ -31,13 +31,13 @@ Each step is `360° / 12 = 30°`. Count steps from the first mark to another. To
 - Four give 120°, a **trine**. Three jumps close an equilateral triangle.
 - Six give 180°, **opposition**. Two jumps retrace a diameter.
 
-The diameter gives the starting relation. Halving the straight angle gives 90°. Trisecting gives marks at 60° and 120°. For another way to tie the three points together, calculate `90/60 = 3/2` and `120/90 = 4/3`. Robbins explicitly invokes ratios important in music. Ashmand’s text describes the added arcs by letters on a diagram. These are ratios of angular intervals. If you tried to use the straight chords between the marks instead, would the ratios still work? See [Ashmand, I.16, pp. 24–26](https://www.gutenberg.org/cache/epub/70850/pg70850-images.html) and [the construction exercises](geometry.md).
+The diameter gives the starting relation. Halving the straight angle gives 90°. Trisecting gives marks at 60° and 120°. For another way to tie the three points together, calculate `90/60 = 3/2` and `120/90 = 4/3`. Robbins explicitly invokes ratios important in music. Ashmand’s text describes the added arcs by letters on a diagram. These are ratios of angular intervals. If you tried to use the straight chords between the marks instead, would the ratios still work? See [Ashmand, I.16, pp. 24–26](https://www.gutenberg.org/cache/epub/70850/pg70850-images.html#Page_24) and [the construction exercises](geometry.md).
 
 One check needs only a unit circle and a right triangle. The side of its inscribed regular hexagon is one radius. The side of the inscribed square has length `√2` by Pythagoras, using two perpendicular radii. Thus the ratio of those chords is about 1.414. The corresponding angle ratio was 1.5. Even an exact analogy needs the right choice of what to measure.
 
 ## Test the word “harmonious”
 
-In [Ashmand, I.15–16, pp. 23–26](https://www.gutenberg.org/cache/epub/70850/pg70850-images.html), signs alternate between the traditional labels masculine and feminine. Aries and Libra are expressly placed in the same class. The author also reports other schemes. Stick with the alternating one for this trial and use A and B as labels.
+In [Ashmand, I.15–16, pp. 23–26](https://www.gutenberg.org/cache/epub/70850/pg70850-images.html#Page_23), signs alternate between the traditional labels masculine and feminine. Aries and Libra are expressly placed in the same class. The author also reports other schemes. Stick with the alternating one for this trial and use A and B as labels.
 
 On the drawing, a jump of two or four steps preserves the label. A jump of three changes it. So far the classification looks persuasive. The sextile and trine are called harmonious, the square discordant. But a jump of six also preserves the label. Aries and Libra, on opposite ends of a diameter, are both A. Ashmand’s explanation of discord by difference of sex fails for just this case.
 
@@ -49,7 +49,7 @@ Augustine remembers a friend, Firminus, reporting two births in different househ
 
 Ptolemy’s concessions suggest a reply. The households belong among the other causes. But if the reader supplies information about each family, the chart must earn its place anew. Can it improve a prediction already based on those circumstances?
 
-A medieval Italian poet raises a different challenge. In [*L’Acerba*, II.1, pp. 52–53, ed. Pasquale Rosario, Lanciano, 1916](https://www.gutenberg.org/cache/epub/77167/pg77167-images.html), Cecco d’Ascoli calls the heavens divine instruments and says they dispose a human being towards a course of action. The soul can refuse. Without that freedom, how could God justly hold it responsible? Cecco then addresses Dante by name and accuses him of making the goods of fortune necessary.
+A medieval Italian poet raises a different challenge. In [*L’Acerba*, II.1, pp. 52–53, ed. Pasquale Rosario, Lanciano, 1916](https://www.gutenberg.org/cache/epub/77167/pg77167-images.html#cap1-2), Cecco d’Ascoli calls the heavens divine instruments and says they dispose a human being towards a course of action. The soul can refuse. Without that freedom, how could God justly hold it responsible? Cecco then addresses Dante by name and accuses him of making the goods of fortune necessary.
 
 Read the charge against two speeches in Dante.
 
@@ -60,7 +60,7 @@ Here we have a named interlocutor, a stronger historical link than a shared imag
 
 ## A prediction with an outcome
 
-In [*Tetrabiblos*, Ashmand IV.5, “Marriage,” pp. 124–126](https://www.gutenberg.org/cache/epub/70850/pg70850-images.html), Ptolemy expects trine or sextile relations between two people’s luminaries to favour lasting cohabitation. He singles out the husband’s Moon and wife’s Sun and allows other planets to modify the result. The gendered roles belong to his scheme. Simply comparing two Sun signs would leave out much of the proposed procedure.
+In [*Tetrabiblos*, Ashmand IV.5, “Marriage,” pp. 124–126](https://www.gutenberg.org/cache/epub/70850/pg70850-images.html#Page_124), Ptolemy expects trine or sextile relations between two people’s luminaries to favour lasting cohabitation. He singles out the husband’s Moon and wife’s Sun and allows other planets to modify the result. The gendered roles belong to his scheme. Simply comparing two Sun signs would leave out much of the proposed procedure.
 
 A modern study puts precisely that simpler practice to the test. Jonas Helgertz and Kirk Scott compared six online compatibility schemes with Swedish registers for 1968–2001. Their sample was restricted to heterosexual marriages between Nordic-born partners, ages 18 to 70. Legal divorce is observable. Satisfaction and care are different outcomes. See [“The validity of astrological predictions on marriage and divorce,” *Genus* 76, 34, 2020, data and methods](https://doi.org/10.1186/s41118-020-00103-5).
 

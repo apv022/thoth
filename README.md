@@ -6,12 +6,20 @@ A multilingual, offline EPUB and PDF reading room. Install it on a computer runn
 [Sol](https://github.com/apv022/sol), browse a source-reviewed collection, search the downloaded
 text, and read from your own paired devices. Private imports stay on the host.
 
-The source repository includes reader code, acquisition logs, the [edition catalog](catalog.json),
-and [acquisition queue](queue.tsv), not the downloadable books. In a first-time normal Sol install,
+This checkout includes the [study guides](studies/index.md), reader code, [source logs](sources/),
+[edition catalog](catalog.json) and [acquisition queue](queue.tsv). Books stay outside Git. In a first-time normal Sol install,
 the library lives under the host's private Sol appdata (usually
 `~/.local/share/sol/appdata/thoth/managed/`). A separate standalone developer collection uses
 `library/local/books`. See [publication and rights](PUBLICATION.md) before redistributing files.
 There is no account, CDN or public service required to read cached books.
+
+**Start with one question.** [What falls when the Moon goes round?](studies/newton.md)
+compares Newton's translation of the Emerald Tablet with a calculation anyone can
+repeat. Or [read a hymn at ang 695](studies/sikh.md),
+[inspect the change of translator inside a Freud edition](studies/compilations.md)
+or [draw a pentagon](studies/geometry.md).
+The [reading paths](studies/index.md#read-the-collection) give a passage or exercise for
+each addition. [Collection workflow](COLLECTION.md) · [Review and limits](REVIEW.md)
 
 **Source preview.** Start with a shelf to narrow the library, then filter by language or format. These views use the standalone reader with 50 synthetic catalog entries and typographic covers. No books were downloaded.
 
@@ -20,7 +28,9 @@ There is no account, CDN or public service required to read cached books.
 <a href="docs/tour/thoth-mobile.webp"><img src="docs/tour/thoth-mobile.webp" alt="Reading room at phone width" width="21%"></a>
 </p>
 
-## Install on a Sol host (v1.1.1)
+## Install on a Sol host
+
+The guides and selection options below describe this checkout. They require its source on the host. There is no new signed release.
 
 On the computer where books should live, install and start Sol. You need Git, Python 3.11+
 with SQLite FTS5, and Poppler (`pdftotext` and `pdftoppm`) for PDFs. On Ubuntu,
@@ -40,6 +50,36 @@ host; it does not download the whole library onto the phone or publish a public 
 
 For a first read, choose **Get books**, find one EPUB and check the rights in your jurisdiction before downloading it. Open the cached edition and search for a phrase with **Search inside books**. You can also [import your own book](#private-imports). The command above stages the reader without downloading the collection.
 
+### Choose a study or one book
+
+Open **Study guides** in the sidebar or phone drawer. Search by word, title or source.
+Use **Save Markdown** to take a guide away. The index and guides work offline
+even before you have books. The portable setup screen also links to the guides.
+For a local look from a fresh source checkout, run `python3 reader.py` and
+open [Study guides](http://127.0.0.1:8787/guides.html). This uses the separate
+standalone library and leaves Sol appdata alone. External records require a connection.
+
+Use **Read locally** beside a citation to open the host’s matching edition. A direct
+PDF page or verified EPUB passage is a temporary lookup. Following it leaves your
+saved section alone until you turn a page or change sections. A general citation
+opens the book at your usual place. Open the title to compare other cached volumes
+and translations. A common work title does not imply common pagination.
+
+If an edition is missing, check the source and terms first. From this checkout on the
+Sol host, use its exact ID from a reading path. Repeat `--edition` to acquire a pair.
+The following example selects Thompson’s illustrated *On Growth and Form* and
+Best’s *Introducing Mathematical Biology*.
+
+```sh
+python3 thoth.py update --edition 55264 --edition best-mathematical-biology
+```
+
+This also works for a first `install`. Unknown or held IDs stop selection before any
+book is requested. `--shelf` instead matches a substring of a category or topic.
+For example, `python3 thoth.py update --shelf 'Projective geometry' --workers 1`
+gets Lehmer’s illustrated text. **Get books** retains its individual Gutenberg EPUB
+workflow. Use the host command for reviewed PDFs.
+
 ### Optional full collection
 
 Run the following from the same checkout only if you want the full catalog. The first acquisition can transfer several GiB. Check local rights first. You can read as books arrive. Later runs acquire missing or changed editions.
@@ -57,7 +97,20 @@ A default pool of four network workers stages downloads in parallel, with a mini
 
 ### Sikh collection
 
-The Sikh shelf includes all six volumes of Max Arthur Macauliffe's 1909 *The Sikh Religion* (historical English translations alongside biographies, not a complete English Guru Granth Sahib); a full original Gurmukhi reading PDF with all 1,430 numbered angs, plus 1899 Gurmukhi and 1927 Devanagari historical witnesses; a 1925 original Punjabi play by Bhai Vir Singh; two Suraj Prakash manuscript witnesses; Cunningham's 1849 history and Trumpp's partial 1877 translation (historically contested). The manuscript witnesses and aged printed scans have uneven OCR, damaged or obscured pages and historical pagination; use the separate, 2008 original-only typeset Guru Granth Sahib PDF for standard ang navigation. This latter file has 1,430 pages and spot-checked numbering; it is not a line-by-line scholarly collation. It includes Japji Sahib at the opening and no English translation. PDF images remain authoritative for the facsimiles. New scans carry checked edition evidence and pinned SHA-256 digests. The full modern English translation, a fully searchable validated Gurmukhi Unicode transcription, and several newer Bhai Vir Singh reprints remain rights/provenance review leads rather than automatic downloads.
+The **Sikh** selection includes the 1,430-ang Gurmukhi reading PDF, 1899 Gurmukhi
+and 1927 Devanagari witnesses, the six volumes of Macauliffe’s 1909 *The Sikh
+Religion*, Cunningham’s 1849 history and Trumpp’s contested partial translation.
+The 2008 reading PDF has spot-checked numbering. It contains the original text
+without an English translation. Macauliffe includes historical translations and
+biographies. For a comparison with Manmohan Singh and modern scholarship, follow
+[the Pipa study](studies/sikh.md) and [edition notes](studies/references-indic.md).
+
+Read Bhai Vir Singh’s *Tarel Tupke* (1921, gaps and repeated pages) beside his
+1925 play. Compare the manuscript of *Sri Nanak Prakash* with two *Suraj Prakash*
+witnesses and Jvala Singh’s historical study. The dates of composition do not date
+the copies. Check the images for damaged leaves and page numbers. OCR is uneven.
+Complete modern English translations remain reading links pending edition and
+permission checks.
 
 To install or update only this shelf:
 
@@ -80,7 +133,7 @@ The private `.thoth-covers/` directory beside the local catalog holds these choi
 
 Choose **Enter fullscreen** beside Actions to hide the library and read with compact page controls. Use **Exit fullscreen** or Escape to return. Where native fullscreen is unavailable, the reader fills the available app window. To focus on indexed PDF text, expand **Page text** before entering fullscreen.
 
-Thoth 1.1.1 uses a black desktop category sidebar, per-category cached edition counts, a slide-in left mobile sidebar (open with the floating menu button or rightward edge swipe; close with the close button, backdrop, leftward swipe or Escape) and recent books saved only in the current browser. Selecting a shelf scopes metadata and full-text search before the result limit is applied. The app and reading pages always use dark mode, irrespective of the device preference. In the reader, arrow buttons, unmodified keyboard arrows, and horizontal mobile swipes move between PDF pages or EPUB spine sections (not artificial EPUB pages). Vertical scrolling, text selection and pinch/zoom remain available. The original PDF remains accessible for exact colors and native viewer tools. Your existing highlights, reading positions, private library and book files are preserved when upgrading.
+Thoth uses a black desktop category sidebar, per-category cached edition counts, a slide-in left mobile sidebar (open with the floating menu button or rightward edge swipe; close with the close button, backdrop, leftward swipe or Escape) and recent books saved only in the current browser. Selecting a shelf scopes metadata and full-text search before the result limit is applied. The app and reading pages always use dark mode, irrespective of the device preference. In the reader, arrow buttons, unmodified keyboard arrows, and horizontal mobile swipes move between PDF pages or EPUB spine sections (not artificial EPUB pages). Vertical scrolling, text selection and pinch/zoom remain available. The original PDF remains accessible for exact colors and native viewer tools. Your existing highlights, reading positions, private library and book files are preserved when upgrading.
 
 ### Jung and Hermetic alchemy editions
 
@@ -150,15 +203,20 @@ python3 verify.py
 python3 reader.py
 ```
 
-The feed and fetch steps require network access. Run just `python3 build.py` to regenerate the index from local files and the saved eligibility list. Only rebuild from a complete local directory if you want to preserve the full manifest. The build rewrites the manifest and queue to reflect available files. Verification reads every file and checks the search database. Compare with the original Git manifest if you need a specific historical conversion. Gutenberg regenerates EPUBs periodically.
+The feed and fetch steps require a network connection. **Use a clean, separate
+checkout for rebuilds.** `build.py` replaces the catalog and queue with what it
+can verify locally, including when that directory is incomplete. Keep the source
+manifest for comparison. Use the [collection workflow](COLLECTION.md) to review
+digests, imprints, illustration counts, public study copies and missing IDs.
+An ordinary reader update never requires a source rebuild.
 
 ## Sources and scope
 
 The rights baseline is the United States. Check the law where you use the files. Each numeric Gutenberg ID identifies one digital edition, including its translation. The coordinator checks the [Gutenberg RDF feed](https://www.gutenberg.org/cache/epub/feeds/) for an explicit US public-domain statement and requires a matching ID and rights statement in each EPUB package. EPUB files retain the original Gutenberg notices. The mirror fetcher starts at most one request per second with four workers, stops scheduling on HTTP 429 and leaves failures for later review. Scans and typeset PDFs use a serial download with checksum pinning.
 
-- [Source logs](sources/) map each lane's Gutenberg IDs to traditions. Look up IDs at `https://www.gutenberg.org/ebooks/ID`. The follow-ups cover Chinese classics, Finnic oral poetry, Sufism, Theosophy, labor and syndicalism. [PDF evidence](sources/scans.json) records the scanned imprint or Gutenberg edition and rights basis, including the named translation when credited.
+- [Gutenberg records](sources/editions.json) add reviewed imprints, credits and checks for illustrations to the selection logs. [Historical PDFs](sources/scans.json) and [other reviewed PDFs](sources/licensed.json) retain their own evidence, notices and checksum pins. [Held records](sources/held.json) retain the ID and digest for existing copies. They cannot be fetched.
 - The manifest uses the digital issue date for Gutenberg files and the printed edition date for scans. Empty creator or translator fields mean no corresponding credit was identified. Some traditional works have no single author. Metadata reflects the sources and may contain historical terminology. Publicly authored accounts and published folktales reflect particular tellers, editors and translators. Do not infer community endorsement from copyright status.
-- The queue includes unresolved access, attribution, cultural sharing and licensing questions. Recheck these before adding material. Keep uncertain titles as links. To add an eligible Gutenberg edition, append its ID and tradition as tab-separated fields to a lane log, then repeat the acquisition steps. For a new PDF, review the exact edition and download permissions first, then record the evidence and checksum in the PDF log.
+- The queue includes unresolved access, attribution, cultural sharing and licensing questions. Keep uncertain titles as references. See [how to add an edition or study](COLLECTION.md).
 
 ## Packaging
 
@@ -200,6 +258,7 @@ Build application-only packages with `python3 package_sol.py /path/to/new/thoth`
 
 ## Verification and limitations
 
+Run `python3 audit.py` for read-only catalog and study checks.
 Run `python3 test_library_sync.py` to check incremental acquisition, cache reuse, concurrency,
 source rate limits and private imports with disposable fixtures. CI also exercises reader appearance,
 paired-proxy CSP and EPUB/PDF rendering. This is not a guarantee that every source is reachable,
@@ -214,9 +273,12 @@ Thoth's application code is licensed under the [GNU Affero General Public Licens
 
 The default acquisition catalog excludes works primarily devoted to Vodou/Voodoo, Vodun, Juju, Obeah, related ritual magic, general African history, African Christianity (including Ethiopian Christianity), and Rastafari. Ancient Egyptian religion and esotericism remain included, as do unrelated regional folktales and economics, philosophy and other books irrespective of author identity. The Ethiopian Christianity entry *Vida de Takla Haymanot* (Gutenberg 28692) was removed from the default catalog and source selection; no other title/tag matches were found. General U.S. Black social history, abolition histories and slavery autobiographies are outside this collection's reading scope. Twelve such works (including *Up from Slavery*, Gutenberg 2376) were removed from the default selection. Selection is by subject, not an author's background; works principally devoted to political economy or labor remain, as do unrelated philosophical and interdisciplinary titles. This is a catalog selection policy, not an instruction to delete or alter any user's existing or private books.
 
-## Study · Wireframes
+## Personal study
 
-Open **Study · Wireframes** in the sidebar or phone drawer. Draw on the personal
+Choose **Personal study** for the existing Study · Wireframes workspace.
+The [earlier public questions](studies/index.md#earlier-questions) are readable
+as Markdown without importing anything. The original public graphs remain in
+[seeds](seeds/README.md). Draw on the personal
 canvas or queue a bounded research pass. Thoth owns the graph, layout, drafts,
 jobs and history in the host's private appdata. A separate repository is optional.
 Browser annotations and bookmarks stay in that browser.

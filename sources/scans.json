@@ -2145,7 +2145,7 @@
     "date": "Undated",
     "edition": "Braj verse in Gurmukhi script. Panjab Digital Library manuscript facsimile, undated copy of a work completed in 1823. The Guru Nanak portion read with Suraj Prakash. No modern commentary. Completeness and scribal date unverified. Read the images, as the OCR is unreliable.",
     "source": "https://archive.org/details/nanakparkash_misc",
-    "rights": "Public domain in the USA. Nineteenth-century text by Santokh Singh, who died in 1843. The source marks the manuscript facsimiles Public Domain Mark 1.0.",
+    "rights": "Public domain in the USA. Nineteenth-century text by Santokh Singh, who died in 1843. The Internet Archive collection record applies Public Domain Mark 1.0 to the facsimiles.",
     "url": "https://archive.org/download/nanakparkash_misc/nanakprakash_fullmanuscript_text.pdf",
     "sha256": "070f0b2001051caaf07f204ae530bade7df3b07d5bc443c777080622e2d8991f",
     "evidence": "The archive record, ark:/13960/s2f8bjzqrx8, marks the collection PDM 1.0. The digitizer is named in each sampled image. The red-bordered opening has an invocation and the title Sri Nanak Prakas at PDF 12. Folio 2 is visible on PDF 13 and folio 503 on PDF 1015. The record warns of possible gaps. No complete-edition claim, despite the filename. The Punjabi University Encyclopaedia of Sikhism entries on Santokh Singh and Sri Gur Pratap Suraj Granth distinguish the 1823 poem from the later narrative. Archive language pan refers to the collection. Braj is the literary language. 1,024 PDF images. The 25,272,642 bytes and SHA-1 match the archive record. Rights metadata at https://creativecommons.org/publicdomain/mark/1.0/",
@@ -2159,6 +2159,189 @@
       [
         "Religion",
         "Sikhism"
+      ]
+    ]
+  },
+  {
+    "id": "math26839",
+    "url": "https://gutenberg.pglaf.org/2/6/8/3/26839/26839-pdf.pdf",
+    "tags": [
+      [
+        "Mathematics",
+        "Mathematical recreations"
+      ]
+    ],
+    "sha256": "03e9b23e032c4f16016a58bfd4ed067a267f41d11a94235dcad563f64ef07c04",
+    "title": "Mathematical Recreations and Essays",
+    "language": "en",
+    "source": "https://www.gutenberg.org/ebooks/26839",
+    "author": "W. W. Rouse Ball",
+    "translator": "",
+    "edition": "Project Gutenberg #26839 (typeset PDF) — Fourth edition, Macmillan, 1905. See the title and transcription notes on PDF pp. 3–4.",
+    "date": "2008-10-08",
+    "rights": "Public domain in the USA. Project Gutenberg RDF record #26839.",
+    "lane": "mathematics",
+    "tradition": "Mathematical recreations"
+  },
+  {
+    "id": "radioactivity00ruth",
+    "title": "Radio-Activity",
+    "author": "Ernest Rutherford",
+    "translator": "",
+    "language": "en",
+    "date": "1905",
+    "edition": "Cambridge University Press, second edition, 1905. Cambridge Physical Series. Francis A. Countway Library of Medicine copy.",
+    "source": "https://archive.org/details/radioactivity00ruth",
+    "rights": "Public domain in the USA. Published in 1905. First edition 1904. Author died in 1937. The Archive record has no explicit license. US determination based on original publication.",
+    "url": "https://archive.org/download/radioactivity00ruth/radioactivity00ruth.pdf",
+    "sha256": "138bb549a55f12a0397c8ce0d6eda438f0136b677190dfc5be754baa1ddbbe91",
+    "evidence": "Title and publication history on PDF pp. 9–10, errata on p. 18. Chapter II, printed p. 37, PDF p. 57, retains the equations for low voltages, missing from the Gutenberg 64693 EPUB. Read formulae from the images. 610 PDF pages. Archive file size and SHA-1 verified 1 January 2027. Rights metadata at https://archive.org/metadata/radioactivity00ruth",
+    "lane": "science",
+    "tradition": "Atomic physics",
+    "tags": [
+      [
+        "Natural science",
+        "Atomic physics"
+      ]
+    ]
+  },
+  {
+    "id": "treatiseonmechan00katerich",
+    "title": "A Treatise on Mechanics",
+    "author": "Henry Kater; Dionysius Lardner",
+    "translator": "",
+    "language": "en",
+    "date": "1852",
+    "edition": "London, Longman, Brown, Green & Longmans, 1852. Revised and corrected by Lardner. Chapter XXI by Kater. University of California Libraries copy.",
+    "source": "https://archive.org/details/treatiseonmechan00katerich",
+    "rights": "Public domain in the USA. Published in 1852. Kater died in 1835, Lardner in 1859. Archive metadata records NOT_IN_COPYRIGHT.",
+    "url": "https://archive.org/download/treatiseonmechan00katerich/treatiseonmechan00katerich.pdf",
+    "sha256": "a9c33b88d070781a45582d9cfb6f2fc5c4513e32903886636a97884287f59e05",
+    "evidence": "Title page PDF p. 7 and January 1852 advertisement on p. 9 identify authorship. Action and reaction on PDF pp. 50–52. Illustrated plate facing printed p. 314 on PDF p. 367. Use the page images for figures and equations. 408 PDF pages. Archive file size and SHA-1 verified 1 January 2027. Rights metadata at https://archive.org/metadata/treatiseonmechan00katerich",
+    "lane": "science",
+    "tradition": "Mechanics and machines",
+    "tags": [
+      [
+        "Natural science",
+        "Mechanics and machines"
+      ]
+    ]
+  },
+  {
+    "id": "chemicalhistoryo00faraiala",
+    "title": "The Chemical History of a Candle",
+    "author": "Michael Faraday",
+    "translator": "",
+    "language": "en",
+    "date": "1908",
+    "edition": "New illustrated impression, London, Chatto & Windus, 1908. Edited by William Crookes. University of California Libraries copy.",
+    "source": "https://archive.org/details/chemicalhistoryo00faraiala",
+    "rights": "Public domain in the USA. Published in 1908. Faraday died in 1867, Crookes in 1919. Archive metadata records NOT_IN_COPYRIGHT.",
+    "url": "https://archive.org/download/chemicalhistoryo00faraiala/chemicalhistoryo00faraiala.pdf",
+    "sha256": "522fc7092b5e98daff10d72af09178892f8ab2291f6ba6861f2936f77b35ddd4",
+    "evidence": "Title page PDF p. 7. Contents on PDF pp. 13–14. Lecture II, fig. 7, printed p. 44, PDF p. 46, shows the apparatus. Read as history of science. 232 PDF pages. Archive file size and SHA-1 verified 1 January 2027. Rights metadata at https://archive.org/metadata/chemicalhistoryo00faraiala",
+    "lane": "science",
+    "tradition": "Chemistry and matter",
+    "tags": [
+      [
+        "Natural science",
+        "Chemistry and matter"
+      ]
+    ]
+  },
+  {
+    "id": "cu31924004359117",
+    "title": "The Conservation of Energy",
+    "author": "Balfour Stewart",
+    "translator": "",
+    "language": "en",
+    "date": "1875",
+    "edition": "New York, D. Appleton, 1875. International Scientific Series VII. Appendices by Joseph Le Conte and Alexander Bain. Cornell University Library copy.",
+    "source": "https://archive.org/details/cu31924004359117",
+    "rights": "Public domain in the USA. Published in 1875. Stewart died in 1887, Le Conte in 1901 and Bain in 1903. Cornell states no known US copyright restrictions on the text on PDF p. 2.",
+    "url": "https://archive.org/download/cu31924004359117/cu31924004359117.pdf",
+    "sha256": "4de4e07147259247f7b28b6e5012cdf38ae1660ba17fcb2ef94b133eec4db384",
+    "evidence": "Title, 1874 registration and note to the American edition on PDF pp. 7–10. Contents on p. 13. Pulley diagram at printed p. 30, PDF p. 44, §42. Appendices begin on PDF pp. 185 and 219. 262 PDF pages. Archive file size and SHA-1 verified 1 January 2027. Rights metadata at https://archive.org/metadata/cu31924004359117",
+    "lane": "science",
+    "tradition": "Thermodynamics",
+    "tags": [
+      [
+        "Natural science",
+        "Thermodynamics"
+      ]
+    ]
+  },
+  {
+    "id": "elementsofarithm00demorich",
+    "title": "Elements of Arithmetic",
+    "author": "Augustus De Morgan",
+    "translator": "",
+    "language": "en",
+    "date": "1858",
+    "edition": "London, Walton and Maberly, 1858. Seventeenth thousand. University of California Libraries copy.",
+    "source": "https://archive.org/details/elementsofarithm00demorich",
+    "rights": "Public domain in the USA. Published in 1858. Author died in 1871. Archive metadata records NOT_IN_COPYRIGHT.",
+    "url": "https://archive.org/download/elementsofarithm00demorich/elementsofarithm00demorich.pdf",
+    "sha256": "a7741fc7d3acdbb7d7fa0f45eff7eaf5e74b883608d9422ce7f5bead691e1fa3",
+    "evidence": "Title leaf on PDF p. 11. Compare §108 on equivalent fractions and the ruled line on printed p. 54, PDF p. 70. Use the page images for arithmetic. 252 PDF pages. Archive file size and SHA-1 verified 1 January 2027. Rights metadata at https://archive.org/metadata/elementsofarithm00demorich",
+    "lane": "mathematics",
+    "tradition": "Arithmetic and number theory",
+    "tags": [
+      [
+        "Mathematics",
+        "Arithmetic and number theory"
+      ]
+    ]
+  },
+  {
+    "id": "timefreewillessa00berguoft",
+    "title": "Time and Free Will: An Essay on the Immediate Data of Consciousness",
+    "author": "Henri Bergson",
+    "translator": "F. L. Pogson",
+    "language": "en",
+    "date": "1913",
+    "edition": "London, George Allen & Company, and New York, Macmillan. Third English edition, March 1913. Robarts Library, University of Toronto copy.",
+    "source": "https://archive.org/details/timefreewillessa00berguoft",
+    "rights": "Public domain in the USA. Published in 1913. Author died in 1941, translator in 1910. Archive metadata records NOT_IN_COPYRIGHT.",
+    "url": "https://archive.org/download/timefreewillessa00berguoft/timefreewillessa00berguoft.pdf",
+    "sha256": "10641135eb3360cf59531ad6d95331c4959ac451b2979459143432a716156f47",
+    "evidence": "Title and printing history on PDF pp. 9–10 take precedence over abbreviated publisher metadata. The diagram of the two directions, chapter III, printed p. 176, PDF p. 206, is missing in the Gutenberg 56852 EPUB. Compare translator authority at https://www.gutenberg.org/ebooks/56852 . 288 PDF pages. Archive file size and SHA-1 verified 1 January 2027. Rights metadata at https://archive.org/metadata/timefreewillessa00berguoft",
+    "lane": "philosophy",
+    "tradition": "Time and consciousness",
+    "tags": [
+      [
+        "Philosophy",
+        "Time and consciousness"
+      ],
+      [
+        "Psychology",
+        "Consciousness"
+      ]
+    ]
+  },
+  {
+    "id": "mendelsprinciple02bate",
+    "title": "Mendel’s Principles of Heredity: A Defence",
+    "author": "William Bateson; Gregor Mendel",
+    "translator": "Royal Horticultural Society (first paper, revised by Bateson)",
+    "language": "en",
+    "date": "1902",
+    "edition": "Cambridge University Press, 1902. Bateson’s introduction and defence, with two papers by Mendel in English. Francis A. Countway Library of Medicine copy.",
+    "source": "https://archive.org/details/mendelsprinciple02bate",
+    "rights": "Public domain in the USA. Published in 1902. Mendel died in 1884 and Bateson in 1926. English texts printed by 1902. No explicit license on the Archive record. US determination based on original publication.",
+    "url": "https://archive.org/download/mendelsprinciple02bate/mendelsprinciple02bate.pdf",
+    "sha256": "a5e4a4183e8c840ca8b4523ff4dd7efcf7960a0a35883dc55c8bc65ca8f80848",
+    "evidence": "Portrait on PDF p. 8, title leaf on p. 9. The preface, printed p. vii, PDF p. 13, and note to the first paper, printed p. 40, PDF p. 60, identify the first translation and its revision. No separate translator is named for the second. 236 PDF pages. Archive file size and SHA-1 verified 1 January 2027. Rights metadata at https://archive.org/metadata/mendelsprinciple02bate",
+    "lane": "science",
+    "tradition": "Evolution and heredity",
+    "tags": [
+      [
+        "Natural science",
+        "Evolution and heredity"
+      ],
+      [
+        "Natural science",
+        "Biology"
       ]
     ]
   }

@@ -287,7 +287,7 @@ let scroll;
 const pageTheme=()=> 'dark';
 
 let pdfGeneration=0;
-function openBook(b,n,preview=false){
+function openBook(b,n,preview=false,anchor=''){
   if(!$('browse').hidden)scroll=window.scrollY;
   book=b;rememberRecent(b);closeMenu();
   $('reading').hidden=false;$('browse').hidden=true;
@@ -324,7 +324,7 @@ function openBook(b,n,preview=false){
     new Option((i+1)+' / '+b.parts.length+(b.headings?.[i]?' · '+b.headings[i]:''),i)));
   const remembered=localStorage.getItem('position:'+b.id);
   const first=Math.max(0,b.parts.findIndex(p=>!p.includes('/wrap0000.')));
-  go(n??Number(remembered??first),null,{opening:n==null&&remembered==null,preview});
+  go(n??Number(remembered??first),null,{opening:n==null&&remembered==null,preview,anchor});
   window.scrollTo(0,0);
 }
 function position(n,preview=false){
@@ -334,7 +334,7 @@ function position(n,preview=false){
   $('next').disabled=n>=book.parts.length-1;
   if(!preview)localStorage.setItem('position:'+book.id,n);
 }
-function go(n,focus,{opening=false,preview=false}={}){
+function go(n,focus,{opening=false,preview=false,anchor=''}={}){
   position(Math.min(book.parts.length-1,Math.max(n,0)),preview);
   ++pdfGeneration;
   const darkPdf=book.format==='pdf' && pageTheme()==='dark';
@@ -352,14 +352,17 @@ function go(n,focus,{opening=false,preview=false}={}){
     frame.sandbox='allow-same-origin';
     frame.className='thoth-epub';
     const chapterFrame=frame, chapterBook=book;
-    frame.src='/epub/'+book.id+'/'+book.parts[part];
+    frame.src='/epub/'+book.id+'/'+book.parts[part]+(anchor?'#'+encodeURIComponent(anchor):'');
     frame.onload=()=>{
       if(frame!==chapterFrame||book!==chapterBook)return;
       const d=chapterFrame.contentDocument;
       if(!d?.documentElement||!d.head)return;
       d.documentElement.setAttribute('data-thoth-theme',pageTheme());
+      d.documentElement.toggleAttribute('data-thoth-plates',!!chapterBook.illustrated);
       const index=book.parts.indexOf(decodeURIComponent(d.location.pathname.split('/').slice(3).join('/')));
-      if(index>=0)position(index);
+      const target=preview && index===part && anchor ? d.getElementById(anchor) : null;
+      if(index>=0)position(index,preview && index===part);
+      preview=false;
       d.addEventListener('keydown',keys);
       swipeEvents(d,true);
       d.addEventListener('click',e=>{
@@ -369,8 +372,15 @@ function go(n,focus,{opening=false,preview=false}={}){
       const css=d.createElement('link');
       css.rel='stylesheet';
       css.href='/epub-theme.css';
-      css.onload=()=>{if(frame===chapterFrame)chapterFrame.dataset.ready='';};
-      css.onerror=()=>{if(frame===chapterFrame)chapterFrame.dataset.ready='';};
+      css.onload=css.onerror=()=>{
+        if(frame!==chapterFrame||chapterFrame.contentDocument!==d)return;
+        // The theme changes line breaks and plate sizes after native fragment navigation.
+        if(target){
+          const w=chapterFrame.contentWindow;
+          w.scrollTo(0,w.scrollY+target.getBoundingClientRect().top-8);
+        }
+        chapterFrame.dataset.ready='';
+      };
       d.head.append(css);
       if(opening){
         opening=false;
@@ -505,12 +515,16 @@ fetch('/catalog').then(r=>r.json()).then(data=>{
   const chosen=requested&&books.find(b=>b.id===requested);
   if(chosen){
     const page=Number(url.searchParams.get('page'));
-    // Looking up a cited PDF page leaves the reader's place intact. Resume
-    // normal position saving on the next page turn. Consume the link once.
-    const preview=chosen.format==='pdf'&&Number.isInteger(page)&&page>0&&page<=chosen.parts.length;
+    // A citation preview leaves the reader's place intact. Older EPUB links
+    // from personal study still select a saved section without an anchor.
+    const validPage=Number.isInteger(page)&&page>0&&page<=chosen.parts.length;
+    const target=url.searchParams.get('anchor')||'';
+    const anchor=validPage&&chosen.format==='epub'&&/^[a-zA-Z0-9_.:-]+$/.test(target)?target:'';
+    const preview=validPage&&(chosen.format==='pdf'||!!anchor);
     url.searchParams.delete('book');
     url.searchParams.delete('page');
+    if(anchor)url.searchParams.delete('anchor');
     try{history.replaceState(history.state,'',url)}catch{/* Embedded hosts may restrict history. */}
-    openBook(chosen,preview?page-1:undefined,preview);
+    openBook(chosen,validPage?page-1:undefined,preview,anchor);
   }
 });

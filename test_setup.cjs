@@ -27,6 +27,15 @@ const assert=require('node:assert/strict');
       const button=await page.getByRole('button',{name:'Import both ZIPs from Downloads'}).boundingBox();
       assert.ok(button.height>=44);
       assert.deepEqual(await page.evaluate(()=>window.violations),[]);
+      await page.getByRole('link',{name:'Study guides'}).click();
+      await page.locator('#reading a[href="#newton"]').click();
+      await page.getByRole('heading',{name:'What falls when the Moon goes round?'}).waitFor();
+      assert.equal(await page.locator('a.local').count(),0);
+      assert.equal(await page.locator('a[href="/study.html?thoth"]').count(),0);
+      assert.deepEqual(await page.evaluate(()=>window.violations),[]);
+      await page.getByRole('link',{name:'Get books'}).click();
+      await page.getByRole('searchbox',{name:'Search available books'}).waitFor();
+      assert.equal(await page.locator('#rights').isChecked(),false);
       console.log(colorScheme+': mobile setup under paired-app CSP, bounded glyph, readable controls and explicit book selection passed');
       await page.close();
     }

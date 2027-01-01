@@ -4,24 +4,32 @@ from urllib.parse import urlsplit,parse_qs,unquote
 import sqlite3, mimetypes, json, re, shutil, zipfile, subprocess, threading
 from contextlib import closing
 from covers import cover
-from guides import guides
-from fetch import books,base,Path,HELD,shell_records
+from guides import guides,public_catalog,same_edition
+from fetch import books,base,Path,HELD,ILLUSTRATED,REPLACES,shell_records
 
 work_names={i:name for name,ids in (shell_records('works') or {}).items() for i in ids}
+corrections={b['id']:b for b in public_catalog() if b['id'] in REPLACES}
 
 def load_catalog():
-    rows={b['id']:b for b in json.loads((base/'catalog.json').read_text())}
+    manifest=base/'catalog.json'
+    if not manifest.is_file(): return {}
+    rows={b['id']:b for b in json.loads(manifest.read_text())}
     # Overlay the public crosswalk and corrections without rewriting the
     # host-owned index, book, page list or position keys.
     for i,b in rows.items():
         if i in work_names: b['work']=work_names[i]
+        if i in ILLUSTRATED: b['illustrated']=True
         if i in HELD and b.get('sha256')==HELD[i]['sha256']: b.update(HELD[i])
+        if i in corrections and same_edition(b,corrections[i]):
+            for field,old in REPLACES[i].items():
+                if b.get(field)==old:
+                    b[field]=corrections[i][field]
     return rows
 
-catalog=load_catalog() if (base/'catalog.json').exists() else {}
+catalog=load_catalog()
 
 def search(q,category='',tradition='',language='',format=''):
-    if not q: return {}
+    if not q or not catalog: return {}
     db=sqlite3.connect((base/'search.db').resolve().as_uri()+'?mode=ro',uri=True)
     try:
         constrained=any((category,tradition,language,format))
@@ -50,6 +58,13 @@ def search(q,category='',tradition='',language='',format=''):
 pdf_slots = threading.BoundedSemaphore(2)
 
 class Reader(BaseHTTPRequestHandler):
+    def handle(self):
+        try:
+            super().handle()
+        except (BrokenPipeError, ConnectionResetError):
+            # Changing pages can cancel a large cover or PDF response in flight.
+            self.close_connection=True
+
     def headers_for(self,size,mime,epub=False):
         self.send_response(200)
         self.send_header('Content-Type',mime)
@@ -82,8 +97,9 @@ class Reader(BaseHTTPRequestHandler):
         elif path == '/guides.json':
             # Keep private imports, generated maps and local annotations outside this index.
             from guides import available_books
-            available = available_books(load_catalog(), books) if (base/'catalog.json').exists() else []
-            raw = json.dumps(dict(pages=guides(), available=available), ensure_ascii=False).encode()
+            pages = guides()
+            available = available_books(load_catalog(), books, pages)
+            raw = json.dumps(dict(pages=pages, available=available), ensure_ascii=False).encode()
             self.send_response(200)
             self.send_header('Content-Type','application/json')
             self.send_header('Content-Length',str(len(raw)))

@@ -1,20 +1,20 @@
 # What can a recurring image tell us?
 
-A moth beats its wings against a lamp in a railway carriage. A traveller dozes and finds herself composing a poem in which a moth addresses the sun. If you came across another moth in a mystical poem, where would you look first for an explanation of the resemblance?
+A moth beats its wings against a lamp in a railway carriage. A traveller tries to doze and finds herself composing a poem in which a moth addresses the sun. If you came across another moth in a mystical poem, where would you look first for an explanation of the resemblance?
 
 C. G. Jung gives us several ways into this problem. He could be a remarkably literal reader when chasing a remembered detail. Elsewhere he moved from a person’s words to an account of the structure of the psyche. Following those moves in order makes it easier to decide how far to follow him.
 
 ## Read the poem twice
 
-Begin with the two opening pages of [Jung, *Psychology of the Unconscious*, translated by Beatrice M. Hinkle, Moffat, Yard, 1916, part I, chapter IV, “The Song of the Moth,” pp. 87–88](https://www.gutenberg.org/cache/epub/65903/pg65903-images.html). Stop after the poem *The Moth to the Sun*. Reconstruct the event and then list the changes the poem makes to it.
+Begin with the two opening pages of [Jung, *Psychology of the Unconscious*, translated by Beatrice M. Hinkle, Moffat, Yard, 1916, part I, chapter IV, “The Song of the Moth,” pp. 87–88](https://www.gutenberg.org/cache/epub/65903/pg65903-images.html#Page_87). Stop after the poem *The Moth to the Sun*. Reconstruct the event and then list the changes the poem makes to it.
 
 - The account places Miss Miller on the Geneva–Paris train, tired and hot. At about four in the morning she notices a moth at the carriage light and tries to sleep again.
 - In the poem, the light has become the sun. The speaker remembers its life before it had wings. Other moths exhaust themselves against a lesser spark. A single glimpse of the source would satisfy the speaker even at the end of its life.
 - The poem gives the insect a past, a purpose and a scale of value. Its first-person voice makes the cost of its desire intelligible from the inside. Whether that desire should be called religious, erotic or artistic is still open.
 
-Now turn to [pp. 93–94 of the same chapter](https://www.gutenberg.org/cache/epub/65903/pg65903-images.html). Miller reports finding a line in a book she had read the preceding winter. The line compares a moth’s desire for a star with a person’s desire for God. She also recalls a play, *La Mite et La Flamme*. Here is a serious alternative to inventing the entire image afresh. Recent perception can supply an occasion, older language a comparison, and the poem a new voice.
+Now turn to [pp. 93–94 of the same chapter](https://www.gutenberg.org/cache/epub/65903/pg65903-images.html#Page_93). Miller reports finding a line in a book she had read the preceding winter. The line compares a moth’s desire for a star with a person’s desire for God. She also recalls a play, *La Mite et La Flamme*. Here is a serious alternative to inventing the entire image afresh. Recent perception can supply an occasion, older language a comparison, and the poem a new voice.
 
-Jung takes a further step. He identifies Miller with the moth and links her longing to a singing ship’s officer discussed in the preceding chapter. Go back to p. 88. He acknowledges a gap in the record between the two poems and entertains the idea that the same emotional complex has continued working across it. What would we need to know about those intervening weeks to discriminate between that reading and a fresh use of a remembered phrase? Silence in the record supplies little evidence either way.
+Jung takes a further step. He identifies Miller with the moth and links her longing to a singing ship’s officer discussed in the preceding chapter. Go back to p. 88. He acknowledges a gap in the record between the two poems and entertains the idea that the same emotional complex has continued working across it. What would we need to know about that interval to discriminate between that reading and a fresh use of a remembered phrase? Silence in the record supplies little evidence either way.
 
 Three kinds of evidence are already in play. We can inspect the words of the poem. We have Miller’s account of her reading as presented through Jung and Hinkle. We have Jung’s interpretation of her desire. Each deserves a separate entry in a reader’s notebook.
 
@@ -26,7 +26,7 @@ The [Princeton edition of *Symbols of Transformation*, Collected Works 5, transl
 
 ## The rabbits on the island
 
-An unusually testable case appears in Jung’s 1902 thesis. Read [*Collected Papers on Analytical Psychology*, edited by Constance E. Long, second edition reprinted 1920, chapter I, translated by M. D. Eder, pp. 86–89 and note 1](https://www.gutenberg.org/cache/epub/48225/pg48225-images.html). The problem is *cryptomnesia*. A remembered item returns without the felt mark of having been remembered. It can seem like a new idea.
+An unusually testable case appears in Jung’s 1902 thesis. Read [*Collected Papers on Analytical Psychology*, edited by Constance E. Long, second edition reprinted 1920, chapter I, translated by M. D. Eder, pp. 86–89 and note 1](https://www.gutenberg.org/cache/epub/48225/pg48225-images.html#Page_86). The problem is *cryptomnesia*. A remembered item returns without the felt mark of having been remembered. It can seem like a new idea.
 
 Compare [Nietzsche, *Thus Spake Zarathustra*, translated by Thomas Common, part II, chapter XL, “Great Events”](https://www.gutenberg.org/cache/epub/1998/pg1998-images.html) with the earlier story Jung reproduces from Justinus Kerner’s *Blätter aus Prevorst*, volume IV, p. 57. In both, a party from a ship lands on a volcanic island, goes ashore to shoot rabbits and witnesses a strange flight through the air. The figures and timing differ. Why does Jung give the rabbits so much weight?
 
@@ -49,7 +49,7 @@ See [“Monitoring source in an unconscious plagiarism paradigm,” *Psychonomic
 
 ## An image, a sign and a symbol
 
-Jung’s [*Psychologische Typen*, Rascher, Zürich, 1921, chapter XI, definition 8, “Bild,” pp. 596–600](https://www.gutenberg.org/cache/epub/61543/pg61543-images.html) offers a more ambitious account. The English glosses here follow the German of this edition.
+Jung’s [*Psychologische Typen*, Rascher, Zürich, 1921, chapter XI, definition 8, “Bild,” pp. 596–600](https://www.gutenberg.org/cache/epub/61543/pg61543-images.html#Bild) offers a more ambitious account. The English glosses here follow the German of this edition.
 
 - *Bild* here means an imaginative image. Jung stresses how material from different sources comes together in a present situation. What is conscious now helps select which other material can enter the image.
 - He calls an image *urtümlich*, here rendered “primordial,” when it shows a striking correspondence with familiar mythological motifs. On p. 598 he connects this usage with *Archetypus*. He allows a collective range as limited as particular peoples or periods and conjectures a much wider range for major motifs.
@@ -57,7 +57,7 @@ Jung’s [*Psychologische Typen*, Rascher, Zürich, 1921, chapter XI, definition
 
 The last question is a real challenge to a simple copying theory. It leaves several answers available. A story can personify a process for the benefit of listeners. A ritual can give a community a shared way to mark a season. A poet can turn a visible sun into the object of a desire. The fact of transformation by itself cannot adjudicate between these accounts.
 
-Turn to [definition 51, “Symbol,” pp. 674–676](https://www.gutenberg.org/cache/epub/61543/pg61543-images.html). The winged wheel on a railway official’s insignia is a *Zeichen*, a sign with a known referent. A living symbol is, for Jung, the best available expression of something still only partly understood. His example of the cross shows how much depends on the act of reading. A person who can replace it completely with a familiar paraphrase is treating it as a sign. Another may find in it a depth for which no available paraphrase suffices. This is Jung’s psychological distinction. Christian accounts of the cross have their own theological grounds.
+Turn to [definition 51, “Symbol,” pp. 674–676](https://www.gutenberg.org/cache/epub/61543/pg61543-images.html#Symbol). The winged wheel on a railway official’s insignia is a *Zeichen*, a sign with a known referent. A living symbol is, for Jung, the best available expression of something still only partly understood. His example of the cross shows how much depends on the act of reading. A person who can replace it completely with a familiar paraphrase is treating it as a sign. Another may find in it a depth for which no available paraphrase suffices. This is Jung’s psychological distinction. Christian accounts of the cross have their own theological grounds.
 
 Return to the carriage. If we announce that a moth always means one particular desire, we risk turning a living symbol into a railway badge by the very act of interpreting it.
 
@@ -85,6 +85,6 @@ These experiments concern a link between speech sounds and outlines. Even a very
 3. Find one close parallel. Which detail plays the role of the rabbits? What route of transmission can you document? Ask what you would have counted as a miss.
 4. Spend a minute with the image without attempting to solve it. Write down what changed in your attention. Keep this observation in the first person. A private response gives no license to interpret someone else’s inner life for them.
 
-Continue to [touch, sight and consciousness](perception.md), [the probability of finding a match](probability.md) or [Hermetic texts and their interpretation](hermetic.md).
+Continue to [Jung on psychic energy](energy.md), [the memory experiment](memory.md), [what a title page conceals](compilations.md), [touch, sight and consciousness](perception.md), [the probability of finding a match](probability.md) or [Hermetic texts and their interpretation](hermetic.md).
 
 Links and cited passages checked 1 January 2027.

@@ -108,7 +108,7 @@
     "url": "https://forallx.openlogicproject.org/forallxyyc-f21.pdf",
     "sha256": "da452f93c1d9e5af4686f9f441e84783d5f7c3b2d0d527dfe342c0772029c972",
     "license": "https://creativecommons.org/licenses/by/4.0/",
-    "evidence": "Open Logic Project lists the archived Fall 2021 PDF. Pages 1–3 distinguish Magnus and Button, additions by Loftis and Trueman, revisers, original credits, revision and license. See chs. 10 and 23 on connectives and quantifiers.",
+    "evidence": "Open Logic Project lists the archived Fall 2021 PDF. Pages 1–3 distinguish Magnus and Button, material from the Lorain County Remix by Cathal Woods and J. Robert Loftis, Robert Trueman’s material used with permission, cover design by Mark Lyall, revisers, original credits, revision and license. See chs. 10 and 23 on connectives and quantifiers.",
     "format": "pdf",
     "lane": "mathematics",
     "tradition": "Logic and proof",
@@ -152,7 +152,7 @@
     "date": "2019-08-12",
     "edition": "Fourth edition, OpenIntro, updated 12 August 2019. Tablet PDF.",
     "source": "https://www.openintro.org/book/os/",
-    "rights": "CC BY-SA 3.0 Unported. © 2019. Keep original credits, including third-party figure credits. Trademarks excluded. Adaptations require the same license and a distinct title.",
+    "rights": "CC BY-SA 3.0 Unported. © 2019. Keep original credits, including third-party figure credits. Branding, logos and book covers excluded from general reuse. Adaptations require the same license and a distinct title.",
     "url": "https://www.openintro.org/go/?id=os4_tablet",
     "sha256": "2dabf41f78a929bd09679722253716af8e1b6a536523f82448a9ec50be871260",
     "license": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -204,7 +204,7 @@
     "url": "https://vtechworks.lib.vt.edu/server/api/core/bitstreams/d9158fe6-a030-480e-a93d-8abe6a72be1b/content",
     "sha256": "9974e951ba9e680e7879821fd047797f6fb737edc7488b4928b715085b198687",
     "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "evidence": "Virginia Tech institutional repository. Page iv (PDF p. 5) specifies copyright, CC BY-SA 4.0, cover license, DOI and eISBN. 228 pages. §5.8, equation 5.211, PDF p. 94.",
+    "evidence": "Virginia Tech institutional repository. Page iv (PDF p. 5) specifies copyright, CC BY-SA 4.0, cover license, DOI and eISBN. 228 pages. §5.8, equation 5.211, PDF p. 94. PDF p. 60, fig. 3.3 credit to K. A. Mauritz. Modified by Ellingson. Attribution required. https://commons.wikimedia.org/wiki/File:Dielectric_responses.svg",
     "format": "pdf",
     "lane": "science",
     "tradition": "Electromagnetism",
@@ -224,7 +224,7 @@
     "date": "2025",
     "edition": "TU Delft OPEN Publishing, Delft, edition 1.1 (2025), eISBN 9789463667951",
     "source": "https://books.open.tudelft.nl/home/catalog/book/170",
-    "rights": "CC BY 4.0, Peter G. Steeneken, TU Delft OPEN Publishing. https://creativecommons.org/licenses/by/4.0/ Unmodified publisher PDF. Keep attribution and any separate third-party notices.",
+    "rights": "CC BY 4.0, Peter G. Steeneken, TU Delft OPEN Publishing. https://creativecommons.org/licenses/by/4.0/ Unmodified publisher PDF. Keep attribution and any separate third-party notices. CC BY 4.0 covers original content. Special permissions granted to TU Delft by third parties do not transfer.",
     "url": "https://books.open.tudelft.nl/home/catalog/download/170/302/547",
     "sha256": "d4e2a72d2c70783d17a1bd9a5428c1bed89da85d8c856df791651afa7e538d31",
     "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -412,6 +412,174 @@
       [
         "Religion",
         "Sikhism"
+      ]
+    ]
+  },
+  {
+    "id": "li-2021-apj",
+    "title": "A Sub-2% Distance to M31 from Photometrically Homogeneous Near-infrared Cepheid Period–Luminosity Relations Measured with the Hubble Space Telescope",
+    "author": "Siyang Li; Adam G. Riess; Michael P. Busch; Stefano Casertano; Lucas M. Macri; Wenlong Yuan",
+    "translator": "",
+    "language": "en",
+    "date": "2021",
+    "edition": "The Astrophysical Journal 920, article 84, 18 October 2021. American Astronomical Society, publisher PDF, 13 pages. DOI 10.3847/1538-4357/ac1597.",
+    "source": "https://doi.org/10.3847/1538-4357/ac1597",
+    "rights": "CC BY 4.0. © 2021 The Authors. Published by the American Astronomical Society. https://creativecommons.org/licenses/by/4.0/ Unmodified publisher PDF. Retain all authors, title, The Astrophysical Journal 920, article 84 (2021), DOI 10.3847/1538-4357/ac1597, and the original notices.",
+    "url": "https://inspirehep.net/files/085b8e856c5000a93ccc4c57486a0289",
+    "sha256": "94d37109fa8b632ad79fac19c56f3884b37ee8e3cfd08c4231b48e4f9d701219",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "Page 1, lower left, specifies CC BY 4.0 and required attribution. Date is the publication line on p. 1. INSPIRE record 1886733 lists this publisher file, and IOP’s licence applies to the publication. The arXiv preprint has a different notice. File MD5 equals the INSPIRE key and response ETag. Sections 2.4 and 4, Table 3 and Fig. 4 identify the photometric system and M31 distance calibration.",
+    "format": "pdf",
+    "lane": "science",
+    "tradition": "Astronomy and cosmology",
+    "tags": [
+      [
+        "Natural science",
+        "Astronomy and cosmology"
+      ]
+    ]
+  },
+  {
+    "id": "riess-2022-apj",
+    "title": "A Comprehensive Measurement of the Local Value of the Hubble Constant with 1 km s−1 Mpc−1 Uncertainty from the Hubble Space Telescope and the SH0ES Team",
+    "author": "Adam G. Riess; Wenlong Yuan; Lucas M. Macri; Dan Scolnic; Dillon Brout; Stefano Casertano; David O. Jones; Yukei Murakami; Gagandeep S. Anand; Louise Breuval; Thomas G. Brink; Alexei V. Filippenko; Samantha Hoffmann; Saurabh W. Jha; W. D’arcy Kenworthy; John Mackenty; Benjamin E. Stahl; WeiKang Zheng",
+    "translator": "",
+    "language": "en",
+    "date": "2022",
+    "edition": "The Astrophysical Journal Letters 934, article L7, 22 July 2022. American Astronomical Society, publisher PDF, 52 pages. DOI 10.3847/2041-8213/ac5c5b.",
+    "source": "https://doi.org/10.3847/2041-8213/ac5c5b",
+    "rights": "CC BY 4.0. © 2022 The Authors. Published by the American Astronomical Society. https://creativecommons.org/licenses/by/4.0/ Unmodified publisher PDF. Retain all authors, title, The Astrophysical Journal Letters 934, article L7 (2022), DOI 10.3847/2041-8213/ac5c5b, and the original notices.",
+    "url": "https://inspirehep.net/files/644aa8025712149faf2b702ca9c295f4",
+    "sha256": "5ddaa05c7f34c6d2330a70e8bea7d6f4be6f565c045eab8d013387a42e087297",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "Page 1, lower left, specifies CC BY 4.0 and required attribution. Date is the publication line on p. 1. INSPIRE record 1986964 lists this publisher file, and IOP’s licence applies to the publication. The arXiv preprint has a different notice. File MD5 equals the INSPIRE key and response ETag. Figure 1 and pp. 6–7 set out the calibration of the distance ladder.",
+    "format": "pdf",
+    "lane": "science",
+    "tradition": "Astronomy and cosmology",
+    "tags": [
+      [
+        "Natural science",
+        "Astronomy and cosmology"
+      ]
+    ]
+  },
+  {
+    "id": "navarro-learning-statistics-r",
+    "title": "Learning statistics with R: A tutorial for psychology students and other beginners",
+    "author": "Danielle Navarro",
+    "translator": "",
+    "language": "en",
+    "date": "2018",
+    "edition": "Version 0.6. Author’s PDF, University of New South Wales affiliation. File dated 1 May 2018. Read the preface warning about etaSquared for unbalanced designs.",
+    "source": "https://old.learningstatisticswithr.com/",
+    "rights": "CC BY-SA 4.0. Creative Commons Attribution-ShareAlike 4.0 International. Credit Danielle Navarro, retain the license and indicate changes. Adaptations must use the same license.",
+    "url": "https://old.learningstatisticswithr.com/lsr-0.6.pdf",
+    "sha256": "ceb73307b5b0d310120e3e1470917b80189afa11bec3487f3910c8b1fa5bfe16",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "evidence": "Author’s site links this version and states CC BY-SA 4.0. PDF pp. 1–3 and 10 verify title, author, version, explicit grant and preface. PDF metadata dates the file. Chapter 2, §§2.3 and 2.6.3, printed pp. 19 and 24, distinguishes inter-rater reliability from construct validity. Unmodified PDF of 613 pages.",
+    "format": "pdf",
+    "lane": "psychology",
+    "tradition": "Experimental psychology",
+    "tags": [
+      [
+        "Psychology",
+        "Experimental psychology"
+      ],
+      [
+        "Mathematics",
+        "Probability and statistics"
+      ]
+    ]
+  },
+  {
+    "id": "best-mathematical-biology",
+    "title": "Introducing Mathematical Biology",
+    "author": "Alex Best",
+    "translator": "",
+    "language": "en",
+    "date": "2023-07-12",
+    "edition": "University of Sheffield, 12 July 2023. Digital PDF, 162 pages. Model diagrams and equations are visible on the page. Formula search and copy can omit symbols.",
+    "source": "https://sheffield.pressbooks.pub/introducingmathematicalbiology/",
+    "rights": "CC BY 4.0. Alex Best, © 2023 The University of Sheffield. Cover credit Alex Best, CC BY 4.0. Original PDF unchanged. Retain attribution and license, indicate changes.",
+    "url": "https://sheffield.pressbooks.pub/introducingmathematicalbiology/open/download?type=pdf",
+    "sha256": "0def8287702c4c0a6a4c25ac21fa4de9ce61cec8f98a3a0f98b2cee4813f38fb",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "University Pressbooks landing page supplies date, owner and download. Title and grant on PDF pp. 3–4. Checked all 40 raster figures and searched full text for exceptions. Chapter 1, spruce budworm, printed pp. 12–13 (PDF pp. 20–21), asks how a stable zero population could escape a graph of the two rates. Chapter 2, red and grey squirrels, printed pp. 16–17 (PDF pp. 24–25), separates competition within and between species. Recompute the caption parameters on printed p. 13. They imply predation thresholds of 500 and 781.25, in agreement with the plot. The prose on pp. 13–14 instead gives 100 and about 300.",
+    "format": "pdf",
+    "lane": "science",
+    "tradition": "Mathematical biology",
+    "tags": [
+      [
+        "Natural science",
+        "Mathematical biology"
+      ],
+      [
+        "Natural science",
+        "Biology"
+      ],
+      [
+        "Mathematics",
+        "Mathematical biology"
+      ]
+    ]
+  },
+  {
+    "id": "raven-atomic-physics",
+    "title": "Atomic Physics for Everyone: An Introduction to Atomic Physics, Quantum Mechanics, and Precision Spectroscopy with No College-Level Prerequisites",
+    "author": "Will Raven",
+    "translator": "",
+    "language": "en",
+    "date": "2025",
+    "edition": "Springer, 2025 imprint. E-book published 17 October 2024, DOI 10.1007/978-3-031-69507-0. Smith ScholarWorks copy with repository cover sheet. Printed p. 163 omits sodium in the group 1 list. Check Appendix A, p. 245.",
+    "source": "https://scholarworks.smith.edu/textbooks/9/",
+    "rights": "CC BY 4.0. © 2025 Will Raven. Retain source, license and credit lines and mark changes. Two figures are CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fig. 1.9, panel e, Dr. Tonomura and Belsazar, Wikimedia Commons. Fig. 2.7, solar spectrum, Robert A. Rohde, Wikimedia Commons. Respect ShareAlike on adaptations of those figures. Original PDF unchanged.",
+    "url": "https://scholarworks.smith.edu/cgi/viewcontent.cgi?article=1008&context=textbooks",
+    "sha256": "bcc5673edb3ce63d985008b828313c00a87645a95953f987f05ce6b4bb2da323",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "Smith College record and PDF pp. 1–5 identify author, edition and blanket image coverage except for explicit credits. Source credits on PDF pp. 24 and 49 checked against https://commons.wikimedia.org/wiki/File:Tonomura_e.jpg and https://commons.wikimedia.org/wiki/File:Solar_Spectrum.png. Exercise 2.9(a), printed p. 38 (PDF p. 49), fits a blackbody curve to sunlight. Problem 8.6, printed pp. 174–175 (PDF pp. 178–179), builds the term symbol of boron. This digital PDF has 262 pages.",
+    "format": "pdf",
+    "lane": "science",
+    "tradition": "Atomic physics",
+    "tags": [
+      [
+        "Natural science",
+        "Atomic physics"
+      ],
+      [
+        "Natural science",
+        "Waves and optics"
+      ]
+    ]
+  },
+  {
+    "id": "middelburg-thermodynamics-equilibria",
+    "title": "Thermodynamics and Equilibria in Earth System Sciences: An Introduction",
+    "author": "Jack J. Middelburg",
+    "translator": "",
+    "language": "en",
+    "date": "2024-02-27",
+    "edition": "SpringerBriefs in Earth System Sciences, 27 February 2024. DOI 10.1007/978-3-031-53407-2. Publisher PDF, 91 pages, held by Universitas Syiah Kuala Library.",
+    "source": "https://oer.usk.ac.id/items/show/8765",
+    "rights": "CC BY 4.0. © 2024 Jack J. Middelburg. Original PDF unchanged. Retain author, source and license, indicate changes.",
+    "url": "https://oer.usk.ac.id/files/original/90410c263930747330c626065e5c0167.pdf",
+    "sha256": "33daf8d8b1ea6d3b60bf3285ecb0328e914aeac46ce286f3f38e448fb3238bca",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "Springer e-book and Utrecht University record confirm the edition and grant. USK links its copy and identifies OAPEN as source. PDF pp. 4–5 give title, DOI and license including figures unless separately credited. No excluded figures or tables found. In §2.6, printed pp. 19–20 (PDF pp. 27–28), account for heat during two flat stretches of the water heating curve. In §6.3, Box 4, printed pp. 74–75 (PDF pp. 79–80), trace how changed carbon dioxide pressure links calcite dissolution in soil to precipitation in caves.",
+    "format": "pdf",
+    "lane": "science",
+    "tradition": "Physical chemistry",
+    "tags": [
+      [
+        "Natural science",
+        "Physical chemistry"
+      ],
+      [
+        "Natural science",
+        "Chemistry"
+      ],
+      [
+        "Natural science",
+        "Thermodynamics"
       ]
     ]
   }

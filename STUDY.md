@@ -1,5 +1,7 @@
 # Thoth Study
 
+For reading, start with [Study guides](studies/index.md). They are ordinary Markdown and ship with the reader. The [earlier questions](studies/index.md#earlier-questions) reproduce both public drafts without opening any private workspace. Use [the concordance](studies/concordance.md) for line numbers that moved. See [the workflow](COLLECTION.md) for a new guide or correction.
+
 Thoth owns the JSON research graph, draft questions, jobs, checkpoint records,
 revision history, review decisions and canvas. Sol keeps them on the hosting
 computer in `$SOL_DIR/appdata/thoth/study/study.sqlite`, separate from both the app
@@ -15,7 +17,7 @@ git pull --ff-only && python3 thoth.py update --app-only
 sol open thoth
 ```
 
-Choose **Study · Wireframes** in the sidebar or phone drawer. Start with the
+Choose **Personal study** in the sidebar or phone drawer to open Study · Wireframes. Start with the
 generated research maps, open your personal canvas, or create a question under **Research passes**. A phone needs a connection
 to its host. The host can work without internet. External sources need connectivity.
 

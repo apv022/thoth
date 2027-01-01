@@ -9,6 +9,7 @@ These are reading links, checked 1 January 2027. They point to particular witnes
 - [Min al-kīmiyāʾ ad alchimiam](https://research.dial.uclouvain.be/server/api/core/bitstreams/3611dbcb-9f2a-4cf9-bad7-5a586ed9ec1e/content#page=39) — Sébastien Moureau, 2020, English, *Micrologus* 28, SISMEL. University repository copy. Start with entry 40, then compare the evidence that survives for the other Arabic and Latin texts.
 - [The Secrets of Alchemy](https://press.uchicago.edu/ucp/books/book/chicago/S/bo12335123.html) — Lawrence M. Principe, 2012, English, University of Chicago Press. Publisher contents and book access. Read a historian’s account of how to recover material operations from deliberately obscure language.
 - [Furnace and Fugue](https://www.furnaceandfugue.org/) — Michael Maier, *Atalanta fugiens* of 1618, digital edition edited by Tara Nummedal and Donna Bilak, 2020, Latin, German and English, University of Virginia Press and Brown University. Open edition with recordings, CC BY-NC-ND 4.0 with separate asset credits. Follow one emblem between the sung parts, picture and commentary.
+- [Utriusque cosmi, maioris scilicet et minoris, metaphysica, physica atque technica historia](https://doi.org/10.3931/e-rara-88822) — Robert Fludd, Latin, Oppenheim, volumes of 1617 and 1619. Open scans at Basel University Library. In volume II compare the preface on p. 64 with the opening of book VI on p. 109. See [the two worlds](microcosm.md).
 
 ## The Rosicrucian appeal and its reception
 

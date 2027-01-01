@@ -6,7 +6,7 @@ Three different operations can feel like looking from a small world into a large
 
 ## The billion cells in a stopper
 
-In [Robert Hooke, Micrographia (London, 1665), Observation XVIII, Scheme XI, figures A and B](https://www.gutenberg.org/cache/epub/15491/pg15491-images.html), a smooth surface gives him an uncertain view. He changes the preparation. A very thin slice against black, lit with a lens, reveals thin walls, irregular compartments and partitions across long pores. Read his comparison with a honeycomb twice. On the second pass look for the ways in which he says it fails.
+In [Robert Hooke, Micrographia (London, 1665), Observation XVIII, Scheme XI, figures A and B](https://www.gutenberg.org/cache/epub/15491/pg15491-images.html#obsXVIII), a smooth surface gives him an uncertain view. He changes the preparation. A very thin slice against black, lit with a lens, reveals thin walls, irregular compartments and partitions across long pores. Read his comparison with a honeycomb twice. On the second pass look for the ways in which he says it fails.
 
 Near the end of the observation he counts along several lines. His typical sixty cells span one eighteenth of an inch. The arithmetic can be reconstructed.
 
@@ -77,6 +77,6 @@ When a small form seems to mirror a larger order, write down the feature you thi
 
 A repeated motif can direct attention or sustain contemplation. Attributing it to a shared historical source calls for a trace of transmission. Treating it as a physical mechanism calls for a prediction that distinguishes alternatives. None of these calculations determines whether the world has a divine significance or an inner life.
 
-Continue with [geometric constructions](geometry.md), [Newton's comparison of motions](newton.md) or [why feedback can amplify a disturbance](feedback.md).
+Continue with [Thompson’s changing grids](shape.md), [a calibration error in astronomy](light.md), [geometric constructions](geometry.md), [Newton's comparison of motions](newton.md) or [why feedback can amplify a disturbance](feedback.md).
 
 Sources checked 1 January 2027.

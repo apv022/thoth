@@ -13,6 +13,7 @@ import time
 from urllib.parse import urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler
 
+from fetch import HELD
 from library_sync import reviewed_catalog
 
 HERE = Path(__file__).resolve().parent
@@ -115,7 +116,9 @@ def validate(data, drafts=False):
     fields(data, "version sources topics", structured="version sources topics")
     require(type(data["version"]) is int and data["version"] == 1, "unsupported schema")
     sources, topics = records(data["sources"]), records(data["topics"])
-    catalog = reviewed_catalog(HERE / "catalog.json")
+    # A hold suspends acquisition, while existing notes can still cite that
+    # public edition. Keep the recommendation pool below restricted to eligible books.
+    catalog = reviewed_catalog(HERE / "catalog.json").keys() | HELD.keys()
     urls, hashes, claims, used = set(), set(), set(), set()
     for i, s in sources.items():
         fields(

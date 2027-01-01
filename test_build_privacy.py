@@ -43,6 +43,29 @@ class BuildTests(TestCase):
         with closing(sqlite3.connect(self.root/'search.db')) as db:
             self.assertEqual(db.execute('SELECT book,part FROM page').fetchall(),[('123',0)])
 
+    def test_sync_invalidates_source_build_cache(self):
+        entry=json.loads(Path('catalog.json').read_text())[0]
+        original=self.source.read_bytes()
+        replacement=Path('second.epub')
+        make_epub(replacement,'Other specimen. '*20)
+        entry['sha256']=digest(replacement)
+        self.assertEqual(sync_one(self.root,entry,
+            lambda _,dest:dest.write_bytes(replacement.read_bytes())),'downloaded')
+        self.source.write_bytes(original)
+        build.build()
+        with closing(sqlite3.connect(self.root/'search.db')) as db:
+            self.assertIn('Public specimen',db.execute('SELECT body FROM page').fetchone()[0])
+
+    def test_missing_illustrations_leave_room_for_retry(self):
+        plain=self.source.read_bytes()
+        self.source.unlink()
+        with patch.dict(fetch.ILLUSTRATED,{'123':3}), patch.object(fetch,'wait_turn',return_value=True), \
+                patch('library_sync.fetch_book',side_effect=lambda _,path:path.write_bytes(plain)) as obtain:
+            fetch.acquire('123')
+            obtain.assert_called_once()
+            self.assertFalse(self.source.exists())
+            self.assertFalse(self.source.with_suffix('.part').exists())
+
     def test_mixed_library_is_preserved(self):
         private=Path('owner.epub')
         make_epub(private,'Private specimen. '*20)

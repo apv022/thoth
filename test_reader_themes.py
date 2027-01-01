@@ -66,7 +66,7 @@ def fixtures(data, artwork=False):
 <style>body{background:white;color:black} span{background:#fafafa;color:#080808}</style>
 </head><body><p><span>Choose discernment</span></p><p><a href="second.xhtml">Next in book</a></p>
 <img alt="color fixture" src="pixel.svg"></body></html>''')
-        out.writestr('second.xhtml','<!doctype html><html><body><p>Second chapter</p>' + '<p>Long reading sample with flowing text. </p>' * 100 + '</body></html>')
+        out.writestr('second.xhtml','<!doctype html><html><body><p>Second chapter</p>' + '<p>Long reading sample with flowing text. </p>' * 100 + '<p id="fig1">A plate</p></body></html>')
         out.writestr('pixel.svg','<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect width="24" height="24" fill="red"/></svg>')
     if artwork:
         with zipfile.ZipFile(books/'plain.epub','w') as out:

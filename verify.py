@@ -1,7 +1,8 @@
 """Offline consistency checks for a built library, including all book bytes."""
 import csv,hashlib,json,sqlite3,zipfile,subprocess
 from collections import Counter
-from fetch import base,books,package,Path,selections,HELD
+from fetch import base,books,package,Path,selections,HELD,ILLUSTRATED
+from build import epub
 
 def verify():
     manifest=json.loads(Path('catalog.json').read_text())
@@ -29,6 +30,7 @@ def verify():
             with zipfile.ZipFile(f) as z:
                 package(z,i)
                 assert z.testzip() is None,i
+            if i in ILLUSTRATED: epub(f)
         else:
             subprocess.run(['pdfinfo',str(f)],check=True,stdout=subprocess.DEVNULL)
     with open('queue.tsv') as fh:

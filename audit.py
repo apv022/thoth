@@ -16,9 +16,9 @@ import tarfile
 import unicodedata
 from urllib.parse import unquote, urlsplit
 
-from build import categories
-from fetch import HELD, pdf_editions, selections, url
-from guides import guides, DIRECTORY
+from build import categories, epub
+from fetch import HELD, ILLUSTRATED, pdf_editions, selections, url
+from guides import guides, DIRECTORY, PG_ANCHOR, available_books
 from library_sync import RIGHTS, LICENSED, digest, reviewed_catalog
 from seed_markdown import pages as draft_pages
 
@@ -103,17 +103,25 @@ def audit_catalog(rows, notes, groups):
             tags = [[categories[lane],t] for lane,t in lanes[m[1]]]
             check(all(t in b['tags'] for t in tags), i+' source shelves')
         note=notes.get(i,{})
+        if 'replaces' in note:
+            check(note['replaces'] and all(k in ('title','edition','date') and v!=b[k]
+                                          for k,v in note['replaces'].items()), i+' corrected fields')
         for key in ('edition','tags'):
             if key in note: check(note[key]==b[key], i+' editorial '+key)
         if 'rdf_sha256' in note:
             check(SHA.fullmatch(note['rdf_sha256']) and note['reviewed'] and note['contributors']
                   and note['bytes']>0 and note['parts']>0, i+' provenance')
+        if 'images' in note or 'epub3' in note:
+            check('rdf_sha256' in note and b['format']=='epub' and
+                  isinstance(note.get('images'),int) and note['images']>=2 and
+                  isinstance(note.get('epub3',False),bool), i+' image record')
         if 'credits' in note or 'title_page_credits' in b:
             check(note['sha256']==b['sha256'] and note['evidence'] and
                   list(note['credits'])==b['title_page_credits'] and
                   all(k in ('author','translator') and v and b[k]==v for k,v in note['credits'].items()),
                   i+' supplementary credits')
-    print('Eligible', len(eligible), 'held',len(HELD),'queue',len(queue),'pinned license or status records',len(LICENSED))
+    print('Eligible', len(eligible), 'held',len(HELD),'queue',len(queue),'pinned license or status records',len(LICENSED),
+          'illustrated EPUBs',len(ILLUSTRATED))
     return index
 
 
@@ -122,7 +130,7 @@ def slug(text):
                    unicodedata.category(c)[0] in 'LNM').replace(' ','-')
 
 
-def audit_guides(index):
+def audit_guides(index,required):
     public = guides()
     check(set(public)=={p.name for p in DIRECTORY.glob('*.md')}, 'unlisted guide')
     for name,content in draft_pages():
@@ -130,7 +138,7 @@ def audit_guides(index):
     for path in ('seeds/core-study.json','seeds/psychology.json'):
         check(all(not s['catalog'] or s['catalog'] in index for s in read(path)['sources']), path+' source ID')
     headings={k:{slug(t) for t in re.findall(r'^#{1,3} (.+)$',s,re.M)} for k,s in public.items()}
-    local, external, refs = 0,set(),set()
+    local, external, refs, listed = 0,set(),set(),set()
     for file,source in public.items():
         check(source.startswith('# ') and len(re.findall('^# ',source,re.M))==1,file+' needs one title')
         links=LINK.findall(source)
@@ -149,8 +157,20 @@ def audit_guides(index):
                 check(match and https(match[2]),file+' reading entry')
                 check(match[2] not in refs,file+' duplicate reference '+match[2])
                 refs.add(match[2])
+        if file.startswith('editions-'):
+            for line in source.splitlines():
+                if not line.startswith('- '):continue
+                citation=LINK.match(line[2:])
+                key=re.search(r' · `([a-zA-Z0-9_.-]+)` · \S',line)
+                check(citation and key and key[1] in index,file+' edition ID')
+                record=index[key[1]]
+                check(not record.get('hold') and unquote(citation[2])==unquote(record['source']),
+                      file+' wrong edition for '+key[1])
+                check(key[1] not in listed,file+' repeated edition '+key[1])
+                listed.add(key[1])
+    check(required<=listed,'new editions absent from reading paths')
     print('Markdown files',len(public),'internal links',local,'external URLs',len(external),
-          'further-reading entries',len(refs))
+          'further-reading entries',len(refs),'edition prompts',len(listed))
 
 
 def audit_feed(feed,index,notes):
@@ -168,6 +188,33 @@ def audit_feed(feed,index,notes):
     print('Gutenberg rights and recorded RDF digests verified')
 
 
+def audit_passages(pages, copies, local):
+    """Check the exact file and page/section the reader can actually open.
+
+    A library may contain only a selection. Do not mistake the record of a
+    different scan or a missing copy for a passage in the installed edition.
+    """
+    def key(url):
+        return url.replace('%28','(').replace('%29',')')
+
+    pdfs={key(b['url']):b['id'] for b in copies if b['format']=='pdf'}
+    sections={b['id']:b.get('sections',{}) for b in copies if b['format']=='epub'}
+    targets, anchors = set(), set()
+    for file,document in pages.items():
+        for _,href in LINK.findall(document):
+            url,_,mark=href.partition('#')
+            i=pdfs.get(key(url))
+            if i and mark:
+                check(re.fullmatch(r'page=[1-9]\d*',mark) and int(mark[5:])<=len(local[i]['parts']),
+                      file+' invalid PDF page for '+i+' '+mark)
+                targets.add((i,mark))
+        for i,anchor in PG_ANCHOR.findall(document):
+            if i in sections:
+                check(anchor in sections[i],file+' missing or ambiguous passage for '+i+' '+anchor)
+                anchors.add((i,anchor))
+    return len(targets),len(anchors)
+
+
 def audit_library(root,index,notes,required):
     local={b['id']:b for b in read(root/'catalog.json') if b['id'] in index and b['id'] not in HELD}
     check(required <= local.keys(),'review sample missing new editions')
@@ -180,6 +227,8 @@ def audit_library(root,index,notes,required):
             entry=index[i]
             path=root/'books'/(i+'.'+entry['format'])
             check(digest(path)==b['sha256'],i+' local digest')
+            if i in ILLUSTRATED:
+                check([name for name,_ in epub(path)[1]]==b['parts'],i+' illustrated spine')
             check(len(b['parts'])==counts.get(i) and counts[i]>0,i+' index count')
             check(all(b.get(k)==entry.get(k) for k in ('title','author','translator','edition','language','rights','tags')),i+' metadata')
             if entry['sha256']!=b['sha256']:
@@ -188,6 +237,11 @@ def audit_library(root,index,notes,required):
                 regenerated+=1
             elif i in notes and 'parts' in notes[i]:
                 check(counts[i]==notes[i]['parts'] and path.stat().st_size==notes[i]['bytes'],i+' reviewed size')
+        pages=guides()
+        copies=available_books(local,root/'books',pages)
+        check(len(copies)==len(local),'missing public edition in guides')
+        pdfs,anchors=audit_passages(pages,copies,local)
+        print('Distinct local PDF page targets',pdfs,'EPUB passage targets',anchors)
         print('Verified public books',len(local),'pages and sections',sum(counts[i] for i in local),
               'regenerated EPUBs',regenerated)
     finally:db.close()
@@ -221,7 +275,7 @@ def main():
             if PG.fullmatch(i):check('rdf_sha256' in notes.get(i,{}),i+' missing provenance')
             else:check(index[i]['evidence'],i+' missing evidence')
         print('New eligible',len(required),'changed legacy metadata',sum(b!=index[b['id']] for b in old))
-    audit_guides(index)
+    audit_guides(index,required)
     if options.feed:audit_feed(options.feed,index,notes)
     if options.library:audit_library(options.library,index,notes,required)
 

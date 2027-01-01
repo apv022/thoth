@@ -20,7 +20,7 @@ from xml.etree import ElementTree as ET
 import zipfile
 
 from build import epub, pdf
-from fetch import on_hold, shell_records
+from fetch import on_hold, shell_records, url as gutenberg_url
 
 MAX_EPUB = 80_000_000
 MAX_PDF = 500_000_000
@@ -148,7 +148,7 @@ def fetch_book(row,path):
         raise ValueError('Edition on hold for rights review')
     pdf_format = row['format']=='pdf'
     max_size = MAX_PDF if pdf_format else MAX_EPUB
-    url = row['url'] if pdf_format else f'https://gutenberg.pglaf.org/cache/epub/{row["id"]}/pg{row["id"]}.epub'
+    url = row['url'] if pdf_format else gutenberg_url(row['id'])
     licensed = licensed_pdf(row)
     if (row['id'] in LICENSED or 'license' in row) and not licensed:
         raise ValueError('Unreviewed licensed edition')
@@ -246,6 +246,10 @@ def write_index(root,meta,pages,file):
         db=sqlite3.connect(root/'search.db',timeout=30)
         try:
             db.execute('BEGIN IMMEDIATE')
+            # build.py caches the digest of the book that supplied each set
+            # of pages. An incremental sync replaces that set independently.
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='cache'").fetchone():
+                db.execute('DELETE FROM cache WHERE id=?',(meta['id'],))
             db.execute('DELETE FROM page WHERE book=?',(meta['id'],))
             db.executemany('INSERT INTO page VALUES(?,?,?)',((meta['id'],n,t) for n,(_,t) in enumerate(pages)))
             if file.resolve()!=target.resolve():

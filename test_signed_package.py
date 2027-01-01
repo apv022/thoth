@@ -14,6 +14,7 @@ import tempfile
 import textwrap
 import time
 
+from guides import guides
 from install_sol import root
 from test_reader_themes import fixtures
 
@@ -110,14 +111,31 @@ def check(tmp):
 
     app = profile/'apps/thoth'
     app.mkdir(parents=True)
+    shell = set('''ICON-LICENSE.txt LICENSE app.js app.json board.js build.py catalog.json
+        covers.py epub-theme.css fetch.py guides.css guides.html guides.js guides.py
+        host.py icon.svg index.html library_data.py library_sync.py navigation.js queue.tsv
+        reader.py research.py setup.css setup.js setup_host.py study.css study.html study.js
+        study.py style.css thoth'''.split())
+    public = guides()
+    resources = {'studies/'+name: text.encode('utf-8') for name,text in public.items()}
+    for name in ('editions','held','licensed','works'):
+        path = 'sources/'+name+'.json'
+        resources[path] = (root/path).read_bytes()
+    expected = shell | resources.keys()
     with tarfile.open(artifact) as archive:
         for member in archive:
-            assert member.isfile() and Path(member.name).name == member.name
-            assert member.name not in ('library-root', 'test.key', 'wireframes.json')
-            assert not member.name.endswith(('.db', '.pdf', '.epub'))
+            # Only the indexed Markdown and four exact public ledgers can be
+            # nested. Reject extra assets, duplicate names and non-files.
+            assert member.isfile() and member.name in expected, member.name
+            expected.remove(member.name)
             target_file = app/member.name
-            target_file.write_bytes(archive.extractfile(member).read())
+            target_file.parent.mkdir(exist_ok=True)
+            content = archive.extractfile(member).read()
+            if member.name in resources:
+                assert content == resources[member.name]
+            target_file.write_bytes(content)
             target_file.chmod(member.mode & 0o755)
+    assert not expected, expected
     manifest = json.loads((app/'app.json').read_text())
     assert manifest.pop('updates') == dict(method='github-channel', format='sol-app',
                                             repository='apv022/thoth', publisher=pin)
@@ -146,6 +164,16 @@ def check(tmp):
             assert response.status == status
             if status == 200:
                 assert json.loads(response.read())['total'] == 2
+            conn.close()
+            conn = http.client.HTTPConnection('localhost')
+            conn.sock = socket.socket(socket.AF_UNIX)
+            conn.sock.settimeout(5)
+            conn.sock.connect(str(sock))
+            conn.request('GET', '/guides.json', headers=headers)
+            response = conn.getresponse()
+            assert response.status == status
+            if status == 200:
+                assert json.loads(response.read()) == {'pages': public, 'available': []}
             conn.close()
     finally:
         child.terminate()

@@ -1,5 +1,7 @@
 body{max-width:40em!important;margin:2em auto!important;padding:0 1em;font:19px/1.7 Georgia,serif!important}
 img,svg{max-width:100%;height:auto}
+/* Keep black lines and type on transparent plates visible in both themes. */
+html[data-thoth-plates] img{background-color:white!important;max-width:100%!important;height:auto!important}
 ::highlight(saved){background:#ffe298;color:#19150c}
 html[data-thoth-theme="dark"]{background:#171a1d!important;color:#e5e8eb!important;color-scheme:dark}
 html[data-thoth-theme="dark"] :is(body,article,section,main,div,p,span,li,blockquote,pre,code,table,th,td,figure,figcaption,h1,h2,h3,h4,h5,h6){background-color:transparent!important;color:#e5e8eb!important}

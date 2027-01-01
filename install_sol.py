@@ -34,7 +34,7 @@ def stage(folder, portable=False, library=None):
     for name, markdown in guides().items():
         (folder/'studies'/name).write_text(markdown, encoding='utf-8')
     (folder/'sources').mkdir()
-    for name in ('licensed.json','works.json','held.json'):
+    for name in ('licensed.json','works.json','held.json','editions.json'):
         shutil.copyfile(root/'sources'/name, folder/'sources'/name)
     for name in ('guides.py','guides.html','guides.css','guides.js','research.py','study.py','library_sync.py','build.py','board.js','study.html','study.css','study.js','app.js','style.css','index.html','reader.py','covers.py','fetch.py','queue.tsv','catalog.json','LICENSE','epub-theme.css'):
         shutil.copyfile(root/name, folder/name)

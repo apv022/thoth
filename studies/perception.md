@@ -24,9 +24,9 @@ Success at the first does not secure the second. A correct match need not requir
 
 ## A first-person correction
 
-Helen Keller opens [*The World I Live In*, Hodder and Stoughton edition, copyright notices 1904 and 1908, chapter I, “The Seeing Hand,” pp. 3–6](https://www.gutenberg.org/cache/epub/27683/pg27683-images.html) with an attempt to catch her dog’s posture by touching him very lightly as he rolls on the grass. The dog promptly sits up, licks her hand and presses against it. The act by which she tries to know the scene changes the scene. We learn as much about an exchange of attention as about the contour of a dog.
+Helen Keller opens [*The World I Live In*, Hodder and Stoughton edition, copyright notices 1904 and 1908, chapter I, “The Seeing Hand,” pp. 3–6](https://www.gutenberg.org/cache/epub/27683/pg27683-images.html#Page_3) with an attempt to catch her dog’s posture by touching him very lightly as he rolls on the grass. The dog promptly sits up, licks her hand and presses against it. The act by which she tries to know the scene changes the scene. We learn as much about an exchange of attention as about the contour of a dog.
 
-In [chapter IX, “Inward Visions,” pp. 122–124](https://www.gutenberg.org/cache/epub/27683/pg27683-images.html), Keller asks how she comes to have a sense of the sky’s extent. She combines the small reach of touch, the continuity of air as she moves, descriptions from others, astronomical distances and literary language. There is a great deal of experience in that account. Asking which single sensation gave her the sky would miss how she put the idea together.
+In [chapter IX, “Inward Visions,” pp. 122–124](https://www.gutenberg.org/cache/epub/27683/pg27683-images.html#Page_122), Keller asks how she comes to have a sense of the sky’s extent. She combines the small reach of touch, the continuity of air as she moves, descriptions from others, astronomical distances and literary language. There is a great deal of experience in that account. Asking which single sensation gave her the sky would miss how she put the idea together.
 
 Keller writes about the world of an experienced adult. Molyneux asks about an initial transfer under deliberately restricted conditions. Read them side by side to notice what the thought experiment leaves out. A laboratory error in assigning a new visual shape cannot measure the richness of someone’s existing spatial understanding.
 
@@ -52,7 +52,7 @@ A later single case helps distinguish tasks. Jie Chen and colleagues report succ
 
 ## What a control can miss
 
-Consider a photograph of a box. Hermann von Helmholtz explains how a perspective drawing can reproduce the projected shape of an object from one carefully chosen position. Move your eye sideways and the view of the real object changes differently from the view of the drawing. Even without moving your head, your two eyes see the box from slightly different positions. See [*Popular Lectures on Scientific Subjects*, second series, translated by Edmund Atkinson, 1908 reprint, lecture III, “Form,” pp. 79–80](https://www.gutenberg.org/cache/epub/77725/pg77725-images.html).
+Consider a photograph of a box. Hermann von Helmholtz explains how a perspective drawing can reproduce the projected shape of an object from one carefully chosen position. Move your eye sideways and the view of the real object changes differently from the view of the drawing. Even without moving your head, your two eyes see the box from slightly different positions. See [*Popular Lectures on Scientific Subjects*, second series, translated by Edmund Atkinson, 1908 reprint, lecture III, “Form,” pp. 79–80](https://www.gutenberg.org/cache/epub/77725/pg77725-images.html#Page_79).
 
 This supplies a concrete objection to treating the 92% visual control as proof of full visual access to the solids. An outline can be good enough for a repeated view. A finger that went around the back of the sample has information no single stationary view supplies.
 

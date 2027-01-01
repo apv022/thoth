@@ -112,6 +112,12 @@ def check():
             assert request('/icon.svg')[1]['Content-Type'] == 'image/svg+xml'
             assert request('/setup.css')[1]['Content-Type'].startswith('text/css')
             assert request('/setup.js')[1]['Content-Type'].startswith('text/javascript')
+            for path in ('/guides.html','/guides.css','/guides.js','/guides.json'):
+                assert request(path,headers={})[0] == 403
+            guides=json.loads(request('/guides.json')[2])
+            assert guides['setup'] and guides['available']==[] and 'index.md' in guides['pages']
+            assert request('/study-state')[0] == 404
+            assert not (data/'managed/catalog.json').exists()
             assert request('/get-book','POST',{'id':'1','reviewed':True},headers={'Sol-Self':'1','Sol-Agent':'test'})[0]==403
             assert request('/get-book','POST',{'id':'1','reviewed':False})[0]==400
             if '--data-only' not in sys.argv:

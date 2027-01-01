@@ -3,6 +3,7 @@ from http.server import BaseHTTPRequestHandler
 import json
 from pathlib import Path
 import threading
+from guides import guides
 from library_data import VERSION, provision
 from library_sync import acquire, active_library, offerings, read_catalog
 
@@ -19,7 +20,7 @@ PAGE = """<!doctype html>
 <link rel="stylesheet" href="/setup.css">
 </head><body><main>
 <header><img src="/icon.svg" alt="" width="36" height="36"><h1>Thoth</h1></header>
-<p>Your private offline reading room. Get a book at a time or import the full collection.</p>
+<p>Your private offline reading room. <a href="/guides.html">Study guides</a> are ready before you get a book. Choose an edition below or import the full collection.</p>
 <p id="library-ready" hidden><a href="/">Open reading room →</a></p>
 <p id="full-ready" hidden>The complete local library is ready. <a href="/">Open it</a>.</p>
 <section id="individual" class="card">
@@ -58,12 +59,18 @@ def manage_get(self):
     if self.headers.get('Sol-Self') != '1':
         return self.send_error(403)
     static = {'/icon.svg':('icon.svg','image/svg+xml'),
+              '/guides.html':('guides.html','text/html; charset=utf-8'),
+              '/guides.css':('guides.css','text/css; charset=utf-8'),
+              '/guides.js':('guides.js','text/javascript; charset=utf-8'),
               '/setup.css':('setup.css','text/css; charset=utf-8'),
               '/setup.js':('setup.js','text/javascript; charset=utf-8')}
     if self.path in static:
         name,mime = static[self.path]
         return reply_bytes(self,200,Path(name).read_bytes(),mime)
     data = self.server.data
+    if self.path == '/guides.json':
+        # No catalog, library, or personal study store is needed for this view.
+        return reply_json(self,200,dict(pages=guides(),available=[],setup=True))
     if self.path == '/catalog-index':
         full = (data/VERSION/'catalog.json').is_file()
         current=active_library(data)

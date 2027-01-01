@@ -14,13 +14,15 @@ previously cached editions when their category tags change, and preserves the
 other locally cached books. All new managed EPUBs were obtained from Project
 Gutenberg, checked for consistent title, author, translator, edition ID and an
 explicit US public-domain declaration, archive integrity, readable sections and
-SHA-256. The Gutenberg contributor catalog was also checked conservatively for
-named contributors who died by 1971; unresolved dates were held for further
-review. This is an edition screening, not blanket international copyright advice.
+SHA-256. The original psychology selection also checked named contributors
+against a 1971 death-date cutoff. See [edition evidence](sources/editions.json)
+for the scope of later checks. This is an edition screening, not blanket international copyright advice.
 The Gutenberg metadata date is its digital edition date, not necessarily the
 original print publication date.
 
 ## Reading routes
+
+Start with [the Perception study](studies/perception.md), [Jung and the moth](studies/jung.md), [Freud’s translators](studies/compilations.md) or [memory for detail](studies/memory.md). For experiments and models see [the study path](studies/editions-ideas.md) and [modern research](studies/references-psych.md). The reviewed files include *Computational Cognitive Neuroscience* v5.0.1 and Danielle Navarro’s *Learning statistics with R* v0.6. Check the latter’s preface for limitations of the software examples.
 
 - **Foundations:** Plato, Aristotle, Hume, James, Wundt, Ebbinghaus, Titchener,
   Köhler; compare philosophical introspection with experimental methods.
@@ -52,9 +54,8 @@ historical context and challenge claims using empirical research.
 
 These books have official open reading pages or institutional open-textbook
 records. Follow the current license and download options at the originating
-publisher. They are **not automatic managed downloads**, because the shared
-Thoth acquisition system currently requires strict public-domain edition
-evidence. An authorized PDF/EPUB can be imported privately with
+publisher. These records are reading leads. Where the catalog also offers a
+copy, its permission applies to that precise version and file. An authorized PDF/EPUB can be imported privately with
 `python3 thoth.py import /path/to/book.pdf`. Never commit a private import.
 
 | Book | Authorized source |
@@ -64,7 +65,7 @@ evidence. An authorized PDF/EPUB can be imported privately with
 | Research Methods in Psychology | [Open Textbook Library](https://open.umn.edu/opentextbooks/uki/textbooks/research-methods-in-psychology-3rd-american-edition) |
 | Introduction to Psychology: The Full Noba Collection | [Open Textbook Library](https://open.umn.edu/opentextbooks/uki/textbooks/introduction-to-psychology-the-full-noba-collection) |
 | Lifespan Development: A Psychological Perspective | [Open Textbook Library](https://open.umn.edu/opentextbooks/01/textbooks/lifespan-development-a-psychological-perspective) |
-| Learning Statistics with R | [Open Textbook Library](https://open.umn.edu/opentextbooks/01/textbooks/learning-statistics-with-r-a-tutorial-for-psychology-students-and-other-beginners) |
+| Learning Statistics with R | [Author’s edition](https://old.learningstatisticswithr.com/) · managed ID `navarro-learning-statistics-r` |
 | Principles of Social Psychology | [Open Textbook Library](https://open.umn.edu/opentextbooks/uki/textbooks/principles-of-social-psychology-2014) |
 | Statistical Thinking for the 21st Century | [Open Textbook Library](https://open.umn.edu/opentextbooks/uki/textbooks/statistical-thinking-for-the-21st-century) |
 | Cognitive Psychology | [Open Education Network Manifold](https://manifold.open.umn.edu/projects/cognitive-psychology) |

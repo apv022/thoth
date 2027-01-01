@@ -6,7 +6,7 @@ Three ideas often travel together under the name of balance. A symmetry is a cha
 
 ## Follow the metal before the mathematics
 
-Open [Robert H. Thurston, A History of the Growth of the Steam-Engine, second revised edition (1886), figures 29 and 31](https://www.gutenberg.org/cache/epub/35916/pg35916-images.html). Start with the spindle in figure 29. The engine drives it. Faster rotation carries the suspended balls farther out. The arms move a sliding piece, the lever moves the rod, and the throttle admits less steam. Slower rotation reverses the adjustment. Trace the path back from the steam supply to the speed of the engine. The machine that moves the measuring device is also the machine whose input the device changes.
+Open [Robert H. Thurston, A History of the Growth of the Steam-Engine, second revised edition (1886), figures 29 and 31](https://www.gutenberg.org/cache/epub/35916/pg35916-images.html#Fig29). Start with the spindle in figure 29. The engine drives it. Faster rotation carries the suspended balls farther out. The arms move a sliding piece, the lever moves the rod, and the throttle admits less steam. Slower rotation reverses the adjustment. Trace the path back from the steam supply to the speed of the engine. The machine that moves the measuring device is also the machine whose input the device changes.
 
 Thurston gives a numerical rule for the vertical distance from the suspension to the balls. It is worth deriving because it tells us exactly what his diagram can and cannot promise.
 
@@ -79,7 +79,7 @@ Compute each entropy change along an imagined reversible path between the same e
 
 The reverse would decrease total entropy in an isolated macroscopic system, contrary to the second law. The energy transfers cancel. The entropy changes are weighted by temperature and do not cancel. See [Samuel J. Ling, William Moebs and Jeff Sanny, University Physics, vol. 2 (2016), §1.4, equation 1.5](https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry) and [§4.6, equation 4.12 and example 4.5](https://openstax.org/books/university-physics-volume-2/pages/4-6-entropy).
 
-Read a historical account beside this calculation. In [Sadi Carnot, Reflections on the Motive Power of Heat (1824), R. H. Thurston, editor and translator, second revised edition (1897), part III, pp. 45–47](https://www.gutenberg.org/cache/epub/78610/pg78610-images.html), the steam carries caloric to the condenser. Carnot explains the role of a temperature difference while treating the caloric as transported intact. Turn to appendix A, pp. 224–225. At the end of p. 224 he proposes a comparison. Send steam through the engine in one trial and directly to the condenser in the other. Does the same quantity of heat reach the condenser? On p. 225 the possibility of converting heat and mechanical power into each other becomes explicit. Reading one passage as if it were the other erases a live question.
+Read a historical account beside this calculation. In [Sadi Carnot, Reflections on the Motive Power of Heat (1824), R. H. Thurston, editor and translator, second revised edition (1897), part III, pp. 45–47](https://www.gutenberg.org/cache/epub/78610/pg78610-images.html#Page_45), the steam carries caloric to the condenser. Carnot explains the role of a temperature difference while treating the caloric as transported intact. Turn to appendix A, pp. 224–225. At the end of p. 224 he proposes a comparison. Send steam through the engine in one trial and directly to the condenser in the other. Does the same quantity of heat reach the condenser? On p. 225 the possibility of converting heat and mechanical power into each other becomes explicit. Reading one passage as if it were the other erases a live question.
 
 For a modern cyclic engine with heat input and rejected heat both counted as positive magnitudes, [Ling, Moebs and Sanny, §4.2, equation 4.1](https://openstax.org/books/university-physics-volume-2/pages/4-2-heat-engines) gives `work out = heat in − heat rejected`. Unlike the two blocks, this system exports work. Deciding what crosses the boundary changes the accounting.
 
@@ -88,5 +88,7 @@ For a modern cyclic engine with heat input and rejected heat both counted as pos
 At the next disagreement that invites an immediate correction, notice how old your information is. Ask whether the other person's position has changed since you formed your reply. A fair restatement may uncover a change that a faster rebuttal would have missed. This is an analogy worth trying for its own ethical purpose. Neither participant has to accept the other's target, and a quieter exchange is no proof that either was right.
 
 Return to [scale, structure and emergence](scale.md) to see how a steady quantity can also arise from averaging many independent contributions, with no controller at all.
+
+Try [testing a population threshold against its graph](equilibrium.md#the-graph-and-the-paragraph-disagree). Compare [Stewart’s pulley and Bain’s question about the cost of pleasure](energy.md).
 
 Sources checked 1 January 2027.

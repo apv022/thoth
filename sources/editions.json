@@ -538,7 +538,10 @@
         "Religion",
         "Sikh historical literature"
       ]
-    ]
+    ],
+    "replaces": {
+      "date": ""
+    }
   },
   "suraj-prakash-raas1-9-witness": {
     "tags": [
@@ -550,7 +553,10 @@
         "Religion",
         "Sikh historical literature"
       ]
-    ]
+    ],
+    "replaces": {
+      "date": ""
+    }
   },
   "historyofsikhsfr01cunn": {
     "tags": [
@@ -575,6 +581,13 @@
         "Historical Sikh translations"
       ]
     ]
+  },
+  "7297": {
+    "edition": "Project Gutenberg #7297 — George Thibaut, commentary by Rāmānuja. Part III, Oxford, Clarendon Press, 1904. Sacred Books of the East 48.",
+    "evidence": "Series and imprints at https://catalogue.bnf.fr/ark%3A/12148/cb311737792 and https://ci.nii.ac.jp/ncid/BA12170001",
+    "replaces": {
+      "edition": "Project Gutenberg #7297"
+    }
   },
   "69243": {
     "tags": [
@@ -623,6 +636,13 @@
         "Ancient and philosophical psychology"
       ]
     ]
+  },
+  "16295": {
+    "edition": "Project Gutenberg #16295 — George Thibaut, commentary by Śaṅkara. Part I, Oxford, Clarendon Press, 1890. Sacred Books of the East 34. The digital subtitle confuses part and series volume.",
+    "evidence": "Series and imprints at https://catalogue.bnf.fr/ark%3A/12148/cb311737792 and https://ci.nii.ac.jp/ncid/BA12170001",
+    "replaces": {
+      "edition": "Project Gutenberg #16295"
+    }
   },
   "1232": {
     "tags": [
@@ -679,6 +699,12 @@
         "Ancient and philosophical psychology"
       ]
     ]
+  },
+  "34572": {
+    "edition": "Project Gutenberg #34572 — Paul Brönnle, fourth impression, London, John Murray, 1910. Abridged. See the introduction, p. 11, and the story from p. 29.",
+    "replaces": {
+      "edition": "Project Gutenberg #34572"
+    }
   },
   "1998": {
     "tags": [
@@ -850,7 +876,18 @@
         "Esotericism",
         "Jewish Kabbalah"
       ]
-    ]
+    ],
+    "replaces": {
+      "title": "Sepher Yetzirah: The Bok of Formation, and the Thirty Two Paths of Wisdom ...",
+      "edition": "Theosophical Pub. Society"
+    }
+  },
+  "15489": {
+    "edition": "Project Gutenberg #15489 — New York, James A. McCann, 1920. André Tridon introduction. The title credits M. D. Eder. Chapters I–III overlap Eder’s On Dreams, IV–IX draw on A. A. Brill’s The Interpretation of Dreams. Compare Gutenberg 75333 and 66048.",
+    "evidence": "Title page, chapter openings and the comparison in studies/compilations.md. See checklist under 1920 at https://michael-edmonds.com/u-s-editions-of-freuds-books-first-published-before-1925/",
+    "replaces": {
+      "edition": "Project Gutenberg #15489"
+    }
   },
   "20239": {
     "reviewed": "2027-01-01",
@@ -862,8 +899,8 @@
         null
       ]
     ],
-    "parts": 18,
-    "bytes": 332117,
+    "parts": 72,
+    "bytes": 14264748,
     "tags": [
       [
         "Mathematics",
@@ -875,8 +912,9 @@
       ]
     ],
     "evidence": "OPF omits translators. Title and preface identify Morgan (d. 1910), Howard (d. 1925) from X.13, and Warren (d. 1917). https://dbcs.rutgers.edu/all-scholars/8954-morgan-morris-hicky · https://www.amacad.org/person/albert-andrew-howard · https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570609654",
-    "edition": "Project Gutenberg #20239 — Harvard University Press, 1914. Morris Hicky Morgan’s translation, completed from X.13 by A. A. Howard. Illustrations directed by H. Langford Warren.",
-    "sha256": "525e224ff17197f884fd55c67710816c1bfe958bedd3619d2b207781f7b92b53",
+    "images": 124,
+    "edition": "Project Gutenberg #20239 — Harvard University Press, 1914. Morris Hicky Morgan’s translation, completed from X.13 by A. A. Howard. Illustrations directed by H. Langford Warren. Illustrated EPUB.",
+    "sha256": "875be7d9d4358c2d959ab4c86288fe42207f54ad3ddb13cc9a94f2603bcf8606",
     "credits": {
       "translator": "Morris Hicky Morgan; Albert Andrew Howard"
     }
@@ -901,8 +939,8 @@
         "1916"
       ]
     ],
-    "parts": 36,
-    "bytes": 638585,
+    "parts": 46,
+    "bytes": 1240578,
     "tags": [
       [
         "Mathematics",
@@ -914,7 +952,8 @@
       ]
     ],
     "evidence": "Ancient authors. Faventinus is an additional contributor. Rose (d. 1916) edited this printing.",
-    "edition": "Project Gutenberg #51812 — Latin. Valentin Rose, ed., 2nd ed., Leipzig, Teubner, 1899. Includes Faventinus."
+    "images": 13,
+    "edition": "Project Gutenberg #51812 — Latin. Valentin Rose, ed., 2nd ed., Leipzig, Teubner, 1899. Includes Faventinus. Illustrated EPUB."
   },
   "38033": {
     "reviewed": "2027-01-01",
@@ -941,22 +980,9 @@
       ]
     ],
     "parts": 13,
-    "bytes": 158581,
-    "edition": "Project Gutenberg #17001 — Digital edition 1, 4 November 2005. Date of electronic setting, original work by D. N. Lehmer."
-  },
-  "68662": {
-    "reviewed": "2027-01-01",
-    "rdf_sha256": "8846e58caa77d795a93bed6061b86d90e21079dcc154eadee825b74a62faa8fc",
-    "contributors": [
-      [
-        "creator",
-        "De Morgan, Augustus",
-        "1871"
-      ]
-    ],
-    "parts": 31,
-    "bytes": 294926,
-    "edition": "Project Gutenberg #68662 — London, Walton and Maberly, 1858 printing."
+    "bytes": 560409,
+    "images": 59,
+    "edition": "Project Gutenberg #17001 — Digital edition 1, 4 November 2005. Date of electronic setting, original work by D. N. Lehmer. Illustrated EPUB."
   },
   "math33283": {
     "reviewed": "2027-01-01",
@@ -982,8 +1008,9 @@
       ]
     ],
     "parts": 15,
-    "bytes": 212484,
-    "edition": "Project Gutenberg #28696 — Part I, Elementary. Macmillan, 1897, fourth edition."
+    "bytes": 372695,
+    "images": 319,
+    "edition": "Project Gutenberg #28696 — Part I, Elementary. Macmillan, 1897, fourth edition. Illustrated EPUB."
   },
   "41654": {
     "reviewed": "2027-01-01",
@@ -996,8 +1023,9 @@
       ]
     ],
     "parts": 27,
-    "bytes": 287799,
-    "edition": "Project Gutenberg #41654 — George Allen & Unwin, 1920, second edition. Library of Philosophy, ed. J. H. Muirhead."
+    "bytes": 1252157,
+    "images": 316,
+    "edition": "Project Gutenberg #41654 — George Allen & Unwin, 1920, second edition. Library of Philosophy, ed. J. H. Muirhead. Illustrated EPUB."
   },
   "math57359": {
     "reviewed": "2027-01-01",
@@ -1138,8 +1166,8 @@
         "1703"
       ]
     ],
-    "parts": 70,
-    "bytes": 483181,
+    "parts": 220,
+    "bytes": 8302019,
     "tags": [
       [
         "Natural science",
@@ -1150,7 +1178,8 @@
         "Biology"
       ]
     ],
-    "edition": "Project Gutenberg #15491 — London, 1665. Includes Hooke’s numbered observations and plates."
+    "images": 88,
+    "edition": "Project Gutenberg #15491 — London, 1665. Includes Hooke’s numbered observations and plates. Illustrated EPUB."
   },
   "1228": {
     "reviewed": "2027-01-01",
@@ -1187,7 +1216,7 @@
       ]
     ],
     "parts": 27,
-    "bytes": 534144,
+    "bytes": 1538795,
     "tags": [
       [
         "Natural science",
@@ -1198,7 +1227,8 @@
         "Biology"
       ]
     ],
-    "edition": "Project Gutenberg #14558 — Macmillan, 1889, with preface to the second edition."
+    "images": 40,
+    "edition": "Project Gutenberg #14558 — Macmillan, 1889, with preface to the second edition. Illustrated EPUB."
   },
   "40854": {
     "reviewed": "2027-01-01",
@@ -1210,8 +1240,8 @@
         "1884"
       ]
     ],
-    "parts": 6,
-    "bytes": 107153,
+    "parts": 7,
+    "bytes": 356502,
     "tags": [
       [
         "Natural science",
@@ -1223,37 +1253,8 @@
       ]
     ],
     "evidence": "Erich von Tschermak (d. 1962), editor on the title page. https://dnalc.cshl.edu/view/16224-Biography-6-Erich-von-Tschermak-Seysenegg-1871-1962-.html",
-    "edition": "Project Gutenberg #40854 — Two German papers (1866, 1870), ed. Erich von Tschermak. Leipzig, 1911, second edition."
-  },
-  "69362": {
-    "reviewed": "2027-01-01",
-    "rdf_sha256": "32f4cbf2eed6b5753629a4b244b34950e7a2046e544c9d65263d0f3b452dad2f",
-    "contributors": [
-      [
-        "creator",
-        "Bateson, William",
-        "1926"
-      ],
-      [
-        "creator",
-        "Mendel, Gregor",
-        "1884"
-      ]
-    ],
-    "parts": 15,
-    "bytes": 287194,
-    "tags": [
-      [
-        "Natural science",
-        "Evolution and heredity"
-      ],
-      [
-        "Natural science",
-        "Biology"
-      ]
-    ],
-    "evidence": "Preface p. vii and note 23 credit the Royal Horticultural Society rendering of the included papers. No individual attribution there.",
-    "edition": "Project Gutenberg #69362 — Cambridge, 1902. Includes Mendel in a revised Royal Horticultural Society translation. See preface p. vii and note 23."
+    "images": 4,
+    "edition": "Project Gutenberg #40854 — Two German papers (1866, 1870), ed. Erich von Tschermak. Leipzig, 1911, second edition. Illustrated EPUB."
   },
   "33224": {
     "reviewed": "2027-01-01",
@@ -1265,9 +1266,10 @@
         "1875"
       ]
     ],
-    "parts": 59,
-    "bytes": 1203820,
-    "edition": "Project Gutenberg #33224 — New York, 1854 revised edition. Includes preface to the ninth edition."
+    "parts": 61,
+    "bytes": 8945518,
+    "images": 131,
+    "edition": "Project Gutenberg #33224 — New York, 1854 revised edition. Includes preface to the ninth edition. Illustrated EPUB."
   },
   "79490": {
     "reviewed": "2027-01-01",
@@ -1280,8 +1282,9 @@
       ]
     ],
     "parts": 3,
-    "bytes": 142688,
-    "edition": "Project Gutenberg #79490 — Bakerian lecture of 12 November 1801. Philosophical Transactions 92 (1802), pp. 12–48."
+    "bytes": 460354,
+    "images": 25,
+    "edition": "Project Gutenberg #79490 — Bakerian lecture of 12 November 1801. Philosophical Transactions 92 (1802), pp. 12–48. Illustrated EPUB."
   },
   "14000": {
     "reviewed": "2027-01-01",
@@ -1294,8 +1297,9 @@
       ]
     ],
     "parts": 11,
-    "bytes": 243440,
-    "edition": "Project Gutenberg #14000 — Six lectures of 1872–73. Longmans, Green, 1906, sixth impression."
+    "bytes": 1445500,
+    "images": 60,
+    "edition": "Project Gutenberg #14000 — Six lectures of 1872–73. Longmans, Green, 1906, sixth impression. Illustrated EPUB."
   },
   "33810": {
     "reviewed": "2027-01-01",
@@ -1312,11 +1316,12 @@
         "1916"
       ]
     ],
-    "parts": 24,
-    "bytes": 470404,
+    "parts": 252,
+    "bytes": 10228281,
     "evidence": "RDF adp rather than creator. Title explicitly attributes the work to William Gilbert (d. 1603).",
-    "edition": "Project Gutenberg #33810 — William Gilbert of Colchester, English by Silvanus P. Thompson. Chiswick Press, London, 1900.",
-    "sha256": "a6124dfb29c6215e4b374cd8271c0606f7ccdb9fbbead01ad009ab39f25ab394",
+    "images": 131,
+    "edition": "Project Gutenberg #33810 — William Gilbert of Colchester, English by Silvanus P. Thompson. Chiswick Press, London, 1900. Illustrated EPUB.",
+    "sha256": "2024cfeba1e609040a336d8a170578ebf33dfde55f322a7ba2c86ca945cf2a08",
     "credits": {
       "author": "William Gilbert"
     }
@@ -1332,27 +1337,9 @@
       ]
     ],
     "parts": 6,
-    "bytes": 112391,
-    "edition": "Project Gutenberg #13476 — New York, 1892. Lecture to the Institution of Electrical Engineers."
-  },
-  "66078": {
-    "reviewed": "2027-01-01",
-    "rdf_sha256": "de1a0629ac7e017582c341258ca0825f2d3f021a11d1d49e25c4bbde2b684282",
-    "contributors": [
-      [
-        "creator",
-        "Kater, Henry",
-        "1835"
-      ],
-      [
-        "creator",
-        "Lardner, Dionysius",
-        "1859"
-      ]
-    ],
-    "parts": 29,
-    "bytes": 352699,
-    "edition": "Project Gutenberg #66078 — London, 1852, revised edition by Henry Kater and Dionysius Lardner."
+    "bytes": 894876,
+    "images": 35,
+    "edition": "Project Gutenberg #13476 — New York, 1892. Lecture to the Institution of Electrical Engineers. Illustrated EPUB."
   },
   "35916": {
     "reviewed": "2027-01-01",
@@ -1364,9 +1351,10 @@
         "1903"
       ]
     ],
-    "parts": 23,
-    "bytes": 453236,
-    "edition": "Project Gutenberg #35916 — New York, 1886, second revised edition."
+    "parts": 27,
+    "bytes": 12649968,
+    "images": 176,
+    "edition": "Project Gutenberg #35916 — New York, 1886, second revised edition. Illustrated EPUB."
   },
   "4238": {
     "reviewed": "2027-01-01",
@@ -1408,22 +1396,9 @@
       ]
     ],
     "parts": 19,
-    "bytes": 423095,
-    "edition": "Project Gutenberg #78610 — Wiley, 1897, second revised edition. Translated and edited by R. H. Thurston. Includes H. Carnot and William Thomson."
-  },
-  "69053": {
-    "reviewed": "2027-01-01",
-    "rdf_sha256": "555300c43cd61884f6b246446ace987f014bdf8b852deeb34e467689ca73b926",
-    "contributors": [
-      [
-        "creator",
-        "Stewart, Balfour",
-        "1887"
-      ]
-    ],
-    "parts": 23,
-    "bytes": 260841,
-    "edition": "Project Gutenberg #69053 — New York, D. Appleton, 1875. International Scientific Series VII."
+    "bytes": 1559446,
+    "images": 26,
+    "edition": "Project Gutenberg #78610 — Wiley, 1897, second revised edition. Translated and edited by R. H. Thurston. Includes H. Carnot and William Thomson. Illustrated EPUB."
   },
   "math50992": {
     "reviewed": "2027-01-01",
@@ -1472,28 +1447,10 @@
         "1813"
       ]
     ],
-    "parts": 18,
-    "bytes": 354352,
-    "edition": "Project Gutenberg #30775 — Edinburgh, 1790, English by Robert Kerr."
-  },
-  "14474": {
-    "reviewed": "2027-01-01",
-    "rdf_sha256": "dd31a413df96873b3ce26ca1aa402c3bac2cc454503dc3ab7bdf76c777240af7",
-    "contributors": [
-      [
-        "creator",
-        "Faraday, Michael",
-        "1867"
-      ],
-      [
-        "edt",
-        "Crookes, William",
-        "1919"
-      ]
-    ],
-    "parts": 5,
-    "bytes": 199340,
-    "edition": "Project Gutenberg #14474 — Lectures edited by William Crookes. Chatto & Windus, 1908 impression."
+    "parts": 44,
+    "bytes": 10184416,
+    "images": 53,
+    "edition": "Project Gutenberg #30775 — Edinburgh, 1790, English by Robert Kerr. Illustrated EPUB."
   },
   "78513": {
     "reviewed": "2027-01-01",
@@ -1511,22 +1468,9 @@
       ]
     ],
     "parts": 3,
-    "bytes": 82602,
-    "edition": "Project Gutenberg #78513 — Ernest Rutherford and Harriet T. Brooks, Ottawa, 1901. Historical paper."
-  },
-  "64693": {
-    "reviewed": "2027-01-01",
-    "rdf_sha256": "1c7d4d9f4f361d798ae0d4123903789541e5ea96b43fccba6a6d80379178ddbd",
-    "contributors": [
-      [
-        "creator",
-        "Rutherford, Ernest",
-        "1937"
-      ]
-    ],
-    "parts": 47,
-    "bytes": 583120,
-    "edition": "Project Gutenberg #64693 — Cambridge, 1905, second edition. Cambridge Physical Series."
+    "bytes": 181429,
+    "images": 21,
+    "edition": "Project Gutenberg #78513 — Ernest Rutherford and Harriet T. Brooks, Ottawa, 1901. Historical paper. Illustrated EPUB."
   },
   "19395": {
     "reviewed": "2027-01-01",
@@ -1539,8 +1483,9 @@
       ]
     ],
     "parts": 4,
-    "bytes": 116901,
-    "edition": "Project Gutenberg #19395 — New York, Charles Scribner’s Sons, 1922. Illustrated."
+    "bytes": 2116379,
+    "images": 42,
+    "edition": "Project Gutenberg #19395 — New York, Charles Scribner’s Sons, 1922. Illustrated. Illustrated EPUB."
   },
   "79177": {
     "reviewed": "2027-01-01",
@@ -1553,8 +1498,9 @@
       ]
     ],
     "parts": 41,
-    "bytes": 813011,
-    "edition": "Project Gutenberg #79177 — Adam & Charles Black, 1903."
+    "bytes": 10036323,
+    "images": 82,
+    "edition": "Project Gutenberg #79177 — Adam & Charles Black, 1903. Illustrated EPUB."
   },
   "22157": {
     "reviewed": "2027-01-01",
@@ -1566,9 +1512,10 @@
         "1934"
       ]
     ],
-    "parts": 6,
-    "bytes": 126557,
-    "edition": "Project Gutenberg #22157 — Lund, 1921. Lectures on stellar statistics."
+    "parts": 10,
+    "bytes": 2505405,
+    "images": 9,
+    "edition": "Project Gutenberg #22157 — Lund, 1921. Lectures on stellar statistics. Illustrated EPUB."
   },
   "math29782": {
     "reviewed": "2027-01-01",
@@ -1595,7 +1542,7 @@
       ]
     ],
     "parts": 31,
-    "bytes": 377488,
+    "bytes": 1400193,
     "tags": [
       [
         "Natural science",
@@ -1606,7 +1553,8 @@
         "Philosophy of science"
       ]
     ],
-    "edition": "Project Gutenberg #72963 — Gifford lectures, 1927. Macmillan, 1929 imprint, copyright 1928."
+    "images": 81,
+    "edition": "Project Gutenberg #72963 — Gifford lectures, 1927. Macmillan, 1929 imprint, copyright 1928. Illustrated EPUB."
   },
   "41563": {
     "reviewed": "2027-01-01",
@@ -1771,7 +1719,7 @@
       ]
     ],
     "parts": 6,
-    "bytes": 125219,
+    "bytes": 900564,
     "tags": [
       [
         "Language & ideas",
@@ -1782,7 +1730,8 @@
         "Linguistics"
       ]
     ],
-    "edition": "Project Gutenberg #13111 — 1910. Lectures on voice and speech at the Royal Institution and King’s College."
+    "images": 19,
+    "edition": "Project Gutenberg #13111 — 1910. Lectures on voice and speech at the Royal Institution and King’s College. Illustrated EPUB."
   },
   "6480": {
     "reviewed": "2027-01-01",
@@ -2012,8 +1961,9 @@
       ]
     ],
     "parts": 22,
-    "bytes": 538892,
-    "edition": "Project Gutenberg #35420 — London, Longmans, Green, Reader, and Dyer, 1868, seventh edition, vol. I."
+    "bytes": 579688,
+    "images": 2,
+    "edition": "Project Gutenberg #35420 — London, Longmans, Green, Reader, and Dyer, 1868, seventh edition, vol. I. Illustrated EPUB."
   },
   "35421": {
     "reviewed": "2027-01-01",
@@ -2028,35 +1978,6 @@
     "parts": 20,
     "bytes": 533747,
     "edition": "Project Gutenberg #35421 — London, Longmans, Green, Reader, and Dyer, 1868, seventh edition, vol. II."
-  },
-  "56852": {
-    "reviewed": "2027-01-01",
-    "rdf_sha256": "6954e451e9bd42b728faac75f754e722bda0d2ac6ca4c78a50c40d9750e4b7d9",
-    "contributors": [
-      [
-        "creator",
-        "Bergson, Henri",
-        "1941"
-      ],
-      [
-        "trl",
-        "Pogson, Frank Lubecki",
-        "1910"
-      ]
-    ],
-    "parts": 18,
-    "bytes": 301445,
-    "tags": [
-      [
-        "Philosophy",
-        "Time and consciousness"
-      ],
-      [
-        "Psychology",
-        "Consciousness"
-      ]
-    ],
-    "edition": "Project Gutenberg #56852 — London, George Allen, 1913. Authorized translation by F. L. Pogson."
   },
   "53430": {
     "reviewed": "2027-01-01",
@@ -2192,8 +2113,9 @@
       ]
     ],
     "parts": 17,
-    "bytes": 331034,
-    "edition": "Project Gutenberg #17815 — London, Kegan Paul, Trench, 1887. Third edition."
+    "bytes": 390659,
+    "images": 8,
+    "edition": "Project Gutenberg #17815 — London, Kegan Paul, Trench, 1887. Third edition. Illustrated EPUB."
   },
   "36297": {
     "reviewed": "2027-01-01",
@@ -2205,8 +2127,8 @@
         "1967"
       ]
     ],
-    "parts": 11,
-    "bytes": 214305,
+    "parts": 16,
+    "bytes": 3687029,
     "tags": [
       [
         "Psychology",
@@ -2217,7 +2139,8 @@
         "Waves and optics"
       ]
     ],
-    "edition": "Project Gutenberg #36297 — New York, D. Van Nostrand, 1922. Illustrated."
+    "images": 110,
+    "edition": "Project Gutenberg #36297 — New York, D. Van Nostrand, 1922. Illustrated. Illustrated EPUB."
   },
   "3751": {
     "reviewed": "2027-01-01",
@@ -2244,8 +2167,9 @@
       ]
     ],
     "parts": 19,
-    "bytes": 314521,
-    "edition": "Project Gutenberg #39300 — New York, Macmillan, October 1929 reprint of the 1922 text."
+    "bytes": 3572000,
+    "images": 72,
+    "edition": "Project Gutenberg #39300 — New York, Macmillan, October 1929 reprint of the 1922 text. Illustrated EPUB."
   },
   "20842": {
     "reviewed": "2027-01-01",
@@ -2277,8 +2201,9 @@
       ]
     ],
     "parts": 5,
-    "bytes": 143559,
-    "edition": "Project Gutenberg #27683 — Hodder and Stoughton. The Century Co. copyright notices give 1904 and 1908."
+    "bytes": 298760,
+    "images": 5,
+    "edition": "Project Gutenberg #27683 — Hodder and Stoughton. The Century Co. copyright notices give 1904 and 1908. Illustrated EPUB."
   },
   "39508": {
     "reviewed": "2027-01-01",
@@ -2296,7 +2221,7 @@
       ]
     ],
     "parts": 15,
-    "bytes": 378040,
+    "bytes": 999897,
     "tags": [
       [
         "Psychology",
@@ -2307,7 +2232,8 @@
         "Waves and optics"
       ]
     ],
-    "edition": "Project Gutenberg #39508 — Open Court, 1898, third edition, revised and enlarged. Translation by Thomas J. McCormack."
+    "images": 60,
+    "edition": "Project Gutenberg #39508 — Open Court, 1898, third edition, revised and enlarged. Translation by Thomas J. McCormack. Illustrated EPUB."
   },
   "77725": {
     "reviewed": "2027-01-01",
@@ -2325,7 +2251,7 @@
       ]
     ],
     "parts": 14,
-    "bytes": 320303,
+    "bytes": 1340718,
     "tags": [
       [
         "Psychology",
@@ -2336,7 +2262,8 @@
         "Waves and optics"
       ]
     ],
-    "edition": "Project Gutenberg #77725 — Longmans, Green, 1908 Silver Library reprint. Second series, translated by Edmund Atkinson."
+    "images": 20,
+    "edition": "Project Gutenberg #77725 — Longmans, Green, 1908 Silver Library reprint. Second series, translated by Edmund Atkinson. Illustrated EPUB."
   },
   "74123": {
     "reviewed": "2027-01-01",
@@ -2349,8 +2276,9 @@
       ]
     ],
     "parts": 53,
-    "bytes": 485014,
-    "edition": "Project Gutenberg #74123 — German. Munich, Josef Kösel and Friedrich Pustet, 1923. Third revised edition."
+    "bytes": 1790394,
+    "images": 18,
+    "edition": "Project Gutenberg #74123 — German. Munich, Josef Kösel and Friedrich Pustet, 1923. Third revised edition. Illustrated EPUB."
   },
   "8547": {
     "reviewed": "2027-01-01",
@@ -2393,8 +2321,9 @@
       ]
     ],
     "parts": 12,
-    "bytes": 257290,
-    "edition": "Project Gutenberg #14657 — Jewish Publication Society of America, copyright 1910. Norman Bentwich’s historical interpretation."
+    "bytes": 446706,
+    "images": 104,
+    "edition": "Project Gutenberg #14657 — Jewish Publication Society of America, copyright 1910. Norman Bentwich’s historical interpretation. Illustrated EPUB."
   },
   "77576": {
     "reviewed": "2027-01-01",
@@ -2575,7 +2504,7 @@
       ]
     ],
     "parts": 6,
-    "bytes": 170130,
+    "bytes": 1497763,
     "tags": [
       [
         "Religion",
@@ -2587,8 +2516,9 @@
       ]
     ],
     "evidence": "The title page explicitly credits Simon Ockley (d. 1720). https://authorities.loc.gov/authority/n85089693?searchFields=lccn",
-    "edition": "Project Gutenberg #16831 — Ḥayy ibn Yaqẓān. Simon Ockley’s 1708 translation from Arabic. Includes the translator’s framing.",
-    "sha256": "f00fe2d727c740d41d43d4d67edb1244ccf3727132726f42b53d7b17d7421479",
+    "images": 13,
+    "edition": "Project Gutenberg #16831 — Ḥayy ibn Yaqẓān. Simon Ockley’s 1708 translation from Arabic. Includes the translator’s framing. Illustrated EPUB.",
+    "sha256": "da79994de48dfec846e5925a34105cb5cd83f0e1fc011d0ee3d1ed3c96128e05",
     "credits": {
       "translator": "Simon Ockley"
     }
@@ -2604,7 +2534,7 @@
       ]
     ],
     "parts": 34,
-    "bytes": 681945,
+    "bytes": 772166,
     "tags": [
       [
         "Religion",
@@ -2616,7 +2546,8 @@
       ]
     ],
     "evidence": "Printed matter records a 1966 reprint. The Cambridge issue was first issued in 1930 with a preface dated 1 November 1929. The reviewed Gutenberg text carries the US public-domain declaration.",
-    "edition": "Project Gutenberg #37985 — Cambridge University Press, 1966 reprint of the 1930 issue. First edition 1907. See Nicholson’s 1929 preface on corrections and supplementary matter."
+    "images": 8,
+    "edition": "Project Gutenberg #37985 — Cambridge University Press, 1966 reprint of the 1930 issue. First edition 1907. See Nicholson’s 1929 preface on corrections and supplementary matter. Illustrated EPUB."
   },
   "70136": {
     "reviewed": "2027-01-01",
@@ -2727,5 +2658,127 @@
       ]
     ],
     "edition": "Project Gutenberg #1004 — Complete English translation by Henry Wadsworth Longfellow, released 1 August 1997. Print exemplar unspecified."
+  },
+  "55264": {
+    "reviewed": "2027-01-01",
+    "rdf_sha256": "65eb7ff1b6351fdcb4e50d1e57b759d3887f780a842a548414c87f35947355e7",
+    "contributors": [
+      [
+        "creator",
+        "Thompson, D'Arcy Wentworth",
+        "1948"
+      ]
+    ],
+    "parts": 57,
+    "bytes": 9472094,
+    "tags": [
+      [
+        "Natural science",
+        "Growth and form"
+      ],
+      [
+        "Natural science",
+        "Biology"
+      ],
+      [
+        "Mathematics",
+        "Geometry"
+      ]
+    ],
+    "epub3": true,
+    "images": 384,
+    "edition": "Project Gutenberg #55264 — Cambridge University Press, 1917. First edition with diagrams of growth and transformation. Illustrated EPUB."
+  },
+  "20426": {
+    "reviewed": "2027-01-01",
+    "rdf_sha256": "5da48ed38d629f3d3528ac8292d5374a36d405e1e02f01c269edf8983d48d2d6",
+    "contributors": [
+      [
+        "creator",
+        "Russell, E. S. (Edward Stuart)",
+        "1954"
+      ]
+    ],
+    "parts": 27,
+    "bytes": 1112446,
+    "tags": [
+      [
+        "Natural science",
+        "Growth and form"
+      ],
+      [
+        "Natural science",
+        "Biology"
+      ],
+      [
+        "Language & ideas",
+        "History of ideas"
+      ]
+    ],
+    "images": 29,
+    "edition": "Project Gutenberg #20426 — London, John Murray, 1916. Historical study of animal morphology. Illustrated EPUB."
+  },
+  "26908": {
+    "reviewed": "2027-01-01",
+    "rdf_sha256": "7a4e2ab2d5cce544891e8fc72a5e5cd7b66d07684a5d3b21aa4cae434903a0be",
+    "contributors": [
+      [
+        "creator",
+        "Marcet, Mrs. (Jane Haldimand)",
+        "1858"
+      ]
+    ],
+    "parts": 48,
+    "bytes": 1937818,
+    "images": 44,
+    "edition": "Project Gutenberg #26908 — Fifth edition, two volumes, London, Longman, Hurst, Rees, Orme & Brown, 1817. Published anonymously. Read as history of chemistry. The demonstrations are not safe laboratory instructions. Illustrated EPUB."
+  },
+  "math26839": {
+    "reviewed": "2027-01-01",
+    "rdf_sha256": "51a23c0eaab46e97812c73f60c37df882c564547bbf762867757b21536fdba74",
+    "contributors": [
+      [
+        "creator",
+        "Ball, W. W. Rouse (Walter William Rouse)",
+        "1925"
+      ]
+    ],
+    "parts": 375,
+    "bytes": 3086814
+  },
+  "5000": {
+    "reviewed": "2027-01-01",
+    "rdf_sha256": "4e43dc65198e5d8760685cb8a068c5da67ffe576f2158491598a85bcfda9a8e2",
+    "contributors": [
+      [
+        "creator",
+        "Leonardo, da Vinci",
+        "1519"
+      ],
+      [
+        "trl",
+        "Richter, Jean Paul",
+        "1937"
+      ]
+    ],
+    "parts": 31,
+    "bytes": 674601,
+    "tags": [
+      [
+        "Language & ideas",
+        "History of ideas"
+      ],
+      [
+        "Mathematics",
+        "Sacred geometry"
+      ]
+    ],
+    "evidence": "Title and opening credits of both volumes. For §§332, 343, 798, 929 and 1000 consult the numbered notes. Distinguish the 1883 Richter edition under a different title at https://ci.nii.ac.jp/ncid/BA60803357",
+    "edition": "Project Gutenberg #5000 — Leonardo da Vinci. Both volumes in Jean Paul Richter’s translation, labeled 1888 in this digital text. Plate references without the illustrations. Text updated 3 June 2026."
+  },
+  "hermetica0003walt": {
+    "replaces": {
+      "edition": "Oxford at the Clarendon press"
+    }
   }
 }

@@ -36,6 +36,10 @@ function citation(parent, label, href) {
     const params = new URLSearchParams({book:book.id});
     // PDF counters cannot be transferred between different digital copies.
     if (book.format === 'pdf' && sourceKey(book.url) === sourceKey(file) && /^page=[1-9]\d*$/.test(id)) params.set('page',id.slice(5));
+    if (id && Object.hasOwn(book.sections || {},id)) {
+      params.set('page',book.sections[id]);
+      params.set('anchor',id);
+    }
     const local = link('Read locally ↗', '/?' + params);
     local.className = 'local';
     local.setAttribute('aria-label','Read locally · ' + label);
@@ -100,7 +104,7 @@ function read() {
   }
   document.title = page.title + ' · Thoth';
   let target;
-  for (const {type,text,section} of page.blocks) {
+  for (const {type,text,section,plain} of page.blocks) {
     let element;
     if (type === 'ol' || type === 'ul') {
       if (article.lastElementChild?.localName !== type) article.append(make(type));
@@ -115,7 +119,7 @@ function read() {
       element.id = 'section-' + section;
       if (section === id) target = element;
       if (type === 'h2') {
-        const a = link(text,route(file,section));
+        const a = link(plain,route(file,section));
         if (section === id) a.setAttribute('aria-current','location');
         $('headings').append(a);
       }
@@ -148,7 +152,7 @@ function search() {
   let matches = 0;
   for (const [file,page] of pages) {
     const found = new Set();
-    for (const {text,section} of page.blocks) {
+    for (const {plain:text,section} of page.blocks) {
       const pos = fold(text).indexOf(q);
       if (pos < 0 || found.has(section)) continue;
       found.add(section);
@@ -167,9 +171,23 @@ async function openGuides() {
   const response = await fetch('/guides.json',{cache:'no-store'});
   if (!response.ok) throw Error();
   const data = await response.json();
+  if (data.setup) {
+    $('workspace').href='/library';
+    $('workspace').textContent='Get books';
+  }
   for (const [file,source] of Object.entries(data.pages)) {
     const parts = blocks(source);
     pages.set(file,{source,blocks:parts,title:parts[0].text});
+  }
+  // Match the words a reader sees, without Markdown destinations or the
+  // host-specific shortcuts added beside citations below.
+  for (const page of pages.values()) {
+    for (const part of page.blocks) {
+      const sample = make('span');
+      inline(sample,part.text);
+      part.plain = sample.textContent;
+    }
+    page.title = page.blocks[0].plain;
   }
   for (const book of data.available) {
     // An archive item can contain more than one manuscript. Only its
